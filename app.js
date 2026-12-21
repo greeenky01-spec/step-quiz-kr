@@ -4,6 +4,7 @@
   const QUESTIONS_URL = "./questions.json";
   const GAS_EXEC_URL =
     "https://script.google.com/macros/s/AKfycbxR-o3cEY7nRCgX29_fG07tUBUKG37jkvk_oq0VQBe3JO-veO5kaTW-Gz40XBwdQUwp/exec";
+  const GEMINI_APP_URL = "https://gemini.google.com/app";
   const BUNDLE_SIZE = 5;
   const MATH_GRADES = ["1-1", "1-2", "2-1", "2-2"];
 
@@ -24,7 +25,11 @@
     isAnswered: false,
     bundleFinalized: false,
     isFlushingLogs: false,
-    pendingFlushRequested: false
+    pendingFlushRequested: false,
+    currentSpeechText: "",
+    activeRecognition: null,
+    cancelCurrentRecognition: null,
+    geminiPreviewTimer: null
   };
 
   const dom = {};
@@ -67,6 +72,14 @@
     dom.quizStepText = document.getElementById("quiz-step-text");
     dom.quizQuestion = document.getElementById("quiz-question");
     dom.quizPronunciation = document.getElementById("quiz-pronunciation");
+    dom.voiceArea = document.getElementById("voice-area");
+    dom.ttsBtn = document.getElementById("tts-btn");
+    dom.ttsBtnLabel = document.getElementById("tts-btn-label");
+    dom.sttBtn = document.getElementById("stt-btn");
+    dom.sttBtnLabel = document.getElementById("stt-btn-label");
+    dom.voiceStatus = document.getElementById("voice-status");
+    dom.voiceStatusMain = document.getElementById("voice-status-main");
+    dom.voiceStatusSub = document.getElementById("voice-status-sub");
     dom.hintToggleBtn = document.getElementById("hint-toggle-btn");
     dom.hintToggleLabel = document.getElementById("hint-toggle-label");
     dom.hintBox = document.getElementById("hint-box");
@@ -75,6 +88,11 @@
     dom.feedbackBox = document.getElementById("feedback-box");
     dom.feedbackExplain = document.getElementById("feedback-explain");
     dom.nextQuestionBtn = document.getElementById("next-question-btn");
+    dom.geminiBtn = document.getElementById("gemini-btn");
+    dom.geminiStatus = document.getElementById("gemini-status");
+    dom.geminiStatusText = document.getElementById("gemini-status-text");
+    dom.geminiPromptPreview = document.getElementById("gemini-prompt-preview");
+    dom.geminiFallbackLink = document.getElementById("gemini-fallback-link");
     dom.restBtn = document.getElementById("rest-btn");
 
     dom.completeUnitLabel = document.getElementById("complete-unit-label");
@@ -105,9 +123,14 @@
     });
 
     dom.hintToggleBtn.addEventListener("click", toggleHint);
+    dom.ttsBtn.addEventListener("click", handleTtsClick);
+    dom.sttBtn.addEventListener("click", handleSttClick);
     dom.nextQuestionBtn.addEventListener("click", handleNextQuestion);
+    dom.geminiBtn.addEventListener("click", handleGeminiClick);
     dom.restBtn.addEventListener("click", returnToHome);
     dom.completeHomeBtn.addEventListener("click", returnToHome);
+
+    window.addEventListener("pagehide", stopSpeechActivities);
 
     window.addEventListener("online", () => {
       flushPendingLogs();
@@ -414,6 +437,7 @@
 
     state.isHintOpen = false;
     state.isAnswered = false;
+    stopSpeechActivities();
 
     dom.quizUnitTag.textContent = getQuizUnitTag(bundle);
     dom.quizStepText.textContent = `${state.questionIndex + 1} / ${total}`;
@@ -434,6 +458,8 @@
       dom.quizPronunciation.classList.add("is-hidden");
     }
 
+    setupEnglishVoiceArea(question);
+
     dom.hintText.textContent = question.hint || "";
     dom.hintBox.classList.add("is-hidden");
     dom.hintToggleBtn.setAttribute("aria-expanded", "false");
@@ -441,6 +467,7 @@
 
     dom.feedbackBox.classList.add("is-hidden");
     dom.feedbackExplain.textContent = "";
+    resetGeminiStatus();
 
     renderChoices(question);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -495,6 +522,245 @@
       : "힌트 먼저 보기";
   }
 
+  /* 영어 전용 음성 보조 (TTS / 선택형 STT) */
+  function isTtsSupported() {
+    return (
+      typeof window !== "undefined" &&
+      "speechSynthesis" in window &&
+      typeof window.SpeechSynthesisUtterance !== "undefined"
+    );
+  }
+
+  function getSpeechRecognitionApi() {
+    if (typeof window === "undefined") return null;
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+
+  function extractEnglishSpeechText(question) {
+    if (!question || question.subject !== "en") return "";
+    if (
+      typeof question.speechText === "string" &&
+      question.speechText.trim() !== ""
+    ) {
+      return question.speechText.trim();
+    }
+
+    const raw = typeof question.question === "string" ? question.question : "";
+    const quotePatterns = [/"([^"]+)"/g, /“([^”]+)”/g, /‘([^’]+)’/g, /'([^']+)'/g];
+    for (let i = 0; i < quotePatterns.length; i += 1) {
+      const regex = quotePatterns[i];
+      let match = regex.exec(raw);
+      while (match) {
+        const candidate = match[1].trim();
+        if (/[A-Za-z]/.test(candidate)) {
+          return candidate;
+        }
+        match = regex.exec(raw);
+      }
+    }
+
+    const fallbackMatch = raw.match(/[A-Za-z][A-Za-z0-9\s'.,!?-]*/);
+    return fallbackMatch ? fallbackMatch[0].trim() : "";
+  }
+
+  function setupEnglishVoiceArea(question) {
+    hideVoiceStatus();
+    resetSttButton();
+    dom.ttsBtn.classList.remove("is-speaking");
+
+    if (!question || question.subject !== "en") {
+      state.currentSpeechText = "";
+      dom.voiceArea.classList.add("is-hidden");
+      dom.ttsBtn.classList.add("is-hidden");
+      return;
+    }
+
+    const speechText = extractEnglishSpeechText(question);
+    state.currentSpeechText = speechText;
+    dom.voiceArea.classList.remove("is-hidden");
+
+    const showTts = isTtsSupported() && speechText !== "";
+    dom.ttsBtn.classList.toggle("is-hidden", !showTts);
+  }
+
+  function handleTtsClick() {
+    if (!isTtsSupported() || !state.currentSpeechText) return;
+
+    if (state.cancelCurrentRecognition) {
+      state.cancelCurrentRecognition();
+      hideVoiceStatus();
+    }
+
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new window.SpeechSynthesisUtterance(
+        state.currentSpeechText
+      );
+      utterance.lang = "en-US";
+      utterance.rate = 0.85;
+
+      utterance.onstart = () => {
+        dom.ttsBtn.classList.add("is-speaking");
+      };
+      utterance.onend = () => {
+        dom.ttsBtn.classList.remove("is-speaking");
+      };
+      utterance.onerror = () => {
+        dom.ttsBtn.classList.remove("is-speaking");
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } catch (_) {
+      dom.ttsBtn.classList.remove("is-speaking");
+    }
+  }
+
+  function handleSttClick() {
+    if (state.cancelCurrentRecognition) {
+      state.cancelCurrentRecognition();
+      hideVoiceStatus();
+      return;
+    }
+
+    const SpeechRecognitionApi = getSpeechRecognitionApi();
+    if (!SpeechRecognitionApi) {
+      showVoiceStatus("버튼으로만 풀어도 괜찮아요", "");
+      return;
+    }
+
+    if (isTtsSupported()) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (_) {
+        // 음성 정지 예외는 무시합니다.
+      }
+      dom.ttsBtn.classList.remove("is-speaking");
+    }
+
+    try {
+      const recognition = new SpeechRecognitionApi();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.continuous = false;
+
+      let receivedResult = false;
+      let handledError = false;
+      let cancelledByApp = false;
+
+      state.activeRecognition = recognition;
+      state.cancelCurrentRecognition = () => {
+        cancelledByApp = true;
+        state.activeRecognition = null;
+        state.cancelCurrentRecognition = null;
+        resetSttButton();
+        try {
+          recognition.abort();
+        } catch (_) {
+          // 중단 예외는 조용히 넘깁니다.
+        }
+      };
+
+      dom.sttBtn.classList.add("is-listening");
+      dom.sttBtnLabel.textContent = "듣고 있어요...";
+      showVoiceStatus("영어로 천천히 말해 보세요", "");
+
+      recognition.onresult = (event) => {
+        if (cancelledByApp || state.activeRecognition !== recognition) return;
+
+        const firstResult = event && event.results && event.results[0];
+        const firstAlternative = firstResult && firstResult[0];
+        const transcript =
+          firstAlternative && typeof firstAlternative.transcript === "string"
+            ? firstAlternative.transcript.trim()
+            : "";
+
+        if (transcript) {
+          receivedResult = true;
+          showVoiceStatus("잘 시도해 봤어요", `들린 말: ${transcript}`);
+        }
+      };
+
+      recognition.onnomatch = () => {
+        if (
+          cancelledByApp ||
+          state.activeRecognition !== recognition ||
+          receivedResult
+        ) {
+          return;
+        }
+        handledError = true;
+        showVoiceStatus("버튼으로만 풀어도 괜찮아요", "");
+      };
+
+      recognition.onerror = () => {
+        if (cancelledByApp || state.activeRecognition !== recognition) return;
+        handledError = true;
+        state.activeRecognition = null;
+        state.cancelCurrentRecognition = null;
+        resetSttButton();
+        showVoiceStatus("버튼으로만 풀어도 괜찮아요", "");
+      };
+
+      recognition.onend = () => {
+        if (state.activeRecognition === recognition) {
+          state.activeRecognition = null;
+          state.cancelCurrentRecognition = null;
+          resetSttButton();
+        }
+        if (!cancelledByApp && !receivedResult && !handledError) {
+          showVoiceStatus("버튼으로만 풀어도 괜찮아요", "");
+        }
+      };
+
+      recognition.start();
+    } catch (_) {
+      state.activeRecognition = null;
+      state.cancelCurrentRecognition = null;
+      resetSttButton();
+      showVoiceStatus("버튼으로만 풀어도 괜찮아요", "");
+    }
+  }
+
+  function showVoiceStatus(mainText, subText) {
+    dom.voiceStatusMain.textContent = mainText;
+    if (subText) {
+      dom.voiceStatusSub.textContent = subText;
+      dom.voiceStatusSub.classList.remove("is-hidden");
+    } else {
+      dom.voiceStatusSub.textContent = "";
+      dom.voiceStatusSub.classList.add("is-hidden");
+    }
+    dom.voiceStatus.classList.remove("is-hidden");
+  }
+
+  function hideVoiceStatus() {
+    dom.voiceStatusMain.textContent = "";
+    dom.voiceStatusSub.textContent = "";
+    dom.voiceStatusSub.classList.add("is-hidden");
+    dom.voiceStatus.classList.add("is-hidden");
+  }
+
+  function resetSttButton() {
+    dom.sttBtn.classList.remove("is-listening");
+    dom.sttBtnLabel.textContent = "따라 말해 보기 (선택)";
+  }
+
+  function stopSpeechActivities() {
+    if (state.cancelCurrentRecognition) {
+      state.cancelCurrentRecognition();
+    }
+    if (isTtsSupported()) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (_) {
+        // 음성 정지 예외는 무시합니다.
+      }
+    }
+    dom.ttsBtn.classList.remove("is-speaking");
+    resetSttButton();
+  }
+
   function handleChoiceSelect(selectedIndex) {
     if (state.isAnswered || !state.currentBundle) return;
     state.isAnswered = true;
@@ -522,8 +788,111 @@
       state.questionIndex >= state.currentBundle.questions.length - 1;
     dom.nextQuestionBtn.textContent = isLast ? "다 확인했어요" : "다음 한 문제";
     dom.feedbackBox.classList.remove("is-hidden");
+    resetGeminiStatus();
 
     dom.feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  /* Gemini 추가 설명 도우미 */
+  function buildGeminiPrompt(question) {
+    const qText =
+      question && typeof question.question === "string"
+        ? question.question.trim()
+        : "";
+    if (question && question.subject === "en") {
+      return `이 영어 단어(또는 숙어)의 뜻과 아주 쉬운 짧은 예문 1개만 알려 줘: ${qText}`;
+    }
+    return `중학교 기초 눈높이로 이 문제를 아주 쉽게 2~3줄로만 풀어 줘: ${qText}`;
+  }
+
+  async function copyTextSafely(text) {
+    if (
+      typeof navigator !== "undefined" &&
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === "function"
+    ) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // 클립보드 API가 제한된 경우 대체 복사를 시도합니다.
+      }
+    }
+
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return Boolean(ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function handleGeminiClick() {
+    if (!state.currentBundle) return;
+    const question = state.currentBundle.questions[state.questionIndex];
+    if (!question) return;
+
+    const promptText = buildGeminiPrompt(question);
+    clearGeminiPreviewTimer();
+
+    const copied = await copyTextSafely(promptText);
+
+    let openThrew = false;
+    try {
+      window.open(GEMINI_APP_URL, "_blank", "noopener,noreferrer");
+    } catch (_) {
+      openThrew = true;
+    }
+
+    dom.geminiStatus.classList.remove("is-hidden");
+    dom.geminiFallbackLink.classList.toggle("is-hidden", !openThrew);
+
+    if (copied) {
+      dom.geminiStatusText.textContent =
+        "질문이 복사됐어요. 열린 창에 붙여 넣어 보세요!";
+      dom.geminiPromptPreview.textContent = "";
+      dom.geminiPromptPreview.classList.add("is-hidden");
+    } else {
+      dom.geminiStatusText.textContent =
+        "열린 창에 아래 질문을 입력하거나 길게 눌러 복사해 보세요.";
+      dom.geminiPromptPreview.textContent = promptText;
+      dom.geminiPromptPreview.classList.remove("is-hidden");
+
+      state.geminiPreviewTimer = window.setTimeout(() => {
+        dom.geminiPromptPreview.textContent = "";
+        dom.geminiPromptPreview.classList.add("is-hidden");
+      }, 15000);
+    }
+
+    dom.geminiStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function clearGeminiPreviewTimer() {
+    if (state.geminiPreviewTimer !== null) {
+      window.clearTimeout(state.geminiPreviewTimer);
+      state.geminiPreviewTimer = null;
+    }
+  }
+
+  function resetGeminiStatus() {
+    clearGeminiPreviewTimer();
+    dom.geminiStatusText.textContent = "";
+    dom.geminiPromptPreview.textContent = "";
+    dom.geminiPromptPreview.classList.add("is-hidden");
+    dom.geminiFallbackLink.classList.add("is-hidden");
+    dom.geminiStatus.classList.add("is-hidden");
   }
 
   function handleNextQuestion() {
@@ -544,6 +913,8 @@
   function finalizeBundle() {
     if (!state.currentBundle || state.bundleFinalized) return;
     state.bundleFinalized = true;
+    stopSpeechActivities();
+    resetGeminiStatus();
 
     const bundle = state.currentBundle;
     const updatedStamps = incrementLeafStamps();
@@ -564,6 +935,8 @@
   }
 
   function returnToHome() {
+    stopSpeechActivities();
+    resetGeminiStatus();
     updateResumeButton();
     renderStampCount();
     showView("home");

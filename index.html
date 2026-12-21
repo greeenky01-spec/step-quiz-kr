@@ -143,6 +143,35 @@
         <h2 id="quiz-question" class="quiz-question"></h2>
         <p id="quiz-pronunciation" class="quiz-pronunciation is-hidden"></p>
 
+        <!-- 영어 전용 음성 보조 (선택) -->
+        <div id="voice-area" class="voice-area is-hidden">
+          <div class="voice-btn-row">
+            <button id="tts-btn" type="button" class="voice-btn voice-tts-btn is-hidden">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <span id="tts-btn-label">발음 듣기</span>
+            </button>
+
+            <button id="stt-btn" type="button" class="voice-btn voice-stt-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="11" rx="3"/>
+                <path d="M5 10v1a7 7 0 0 0 14 0v-1"/>
+                <path d="M12 18v4"/>
+                <path d="M8 22h8"/>
+              </svg>
+              <span id="stt-btn-label">따라 말해 보기 (선택)</span>
+            </button>
+          </div>
+
+          <div id="voice-status" class="voice-status is-hidden" aria-live="polite">
+            <p id="voice-status-main" class="voice-status-main"></p>
+            <p id="voice-status-sub" class="voice-status-sub is-hidden"></p>
+          </div>
+        </div>
+
         <div class="hint-area">
           <button id="hint-toggle-btn" type="button" class="hint-btn" aria-expanded="false" aria-controls="hint-box">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -172,6 +201,19 @@
           </div>
           <p id="feedback-explain" class="feedback-explain"></p>
           <button id="next-question-btn" type="button" class="btn-primary">다음 한 문제</button>
+
+          <button id="gemini-btn" type="button" class="gemini-btn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+            </svg>
+            <span>더 쉽게 설명 보기 (Gemini)</span>
+          </button>
+
+          <div id="gemini-status" class="gemini-status is-hidden" aria-live="polite">
+            <p id="gemini-status-text" class="gemini-status-text"></p>
+            <p id="gemini-prompt-preview" class="gemini-prompt-preview is-hidden"></p>
+            <a id="gemini-fallback-link" class="gemini-fallback-link is-hidden" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini 새 탭 열기</a>
+          </div>
         </div>
       </article>
 
