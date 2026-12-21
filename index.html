@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#8FA89B">
+  <meta name="description" content="부담 없이 하루 한 묶음씩 확인하는 무료 기초 퀴즈">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>기초 한걸음 퀴즈</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 홈 화면 -->
+    <main id="home-view" class="view is-active" aria-label="홈 화면">
+      <header class="home-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3C7.2 4.5 4.5 8.8 4.5 13.5c0 3.7 2.8 6.8 6.5 7.4.6.1 1.4.1 2 0 3.7-.6 6.5-3.7 6.5-7.4C19.5 8.8 16.8 4.5 12 3z"/>
+              <path d="M12 7v13"/>
+              <path d="M12 12l3.2-2.4"/>
+              <path d="M12 15l-3.2-2.4"/>
+            </svg>
+          </span>
+          <h1 class="brand-title">기초 한걸음 퀴즈</h1>
+        </div>
+
+        <div class="stamp-pill" aria-label="누적 잎사귀 스탬프">
+          <svg class="leaf-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M17.5 3.5C11.5 3.5 6 8.2 6 14.5c0 2 .6 3.7 1.6 5.1-.4.6-.9 1.2-1.5 1.7a.75.75 0 1 0 1 1.1c.7-.6 1.3-1.3 1.8-2.1 1.2.8 2.6 1.2 4.1 1.2 4.7 0 8.5-3.8 8.5-8.5 0-3.2-1-6.5-4-9.5zM10.2 17.5c.8-2.4 2.7-4.8 5.8-6.4a.75.75 0 0 0-.7-1.3c-3.3 1.7-5.4 4.2-6.4 6.8-.5-.7-.9-1.6-.9-2.6 0-4.7 4-8.2 8.7-8.5 2 2.3 2.8 4.9 2.8 7.5 0 3.9-3.1 7-7 7-.8 0-1.6-.2-2.3-.5z"/>
+          </svg>
+          <span>잎사귀 <strong id="home-stamp-count">0</strong></span>
+        </div>
+      </header>
+
+      <p class="home-intro">하루에 5문제씩, 내 속도로 천천히 확인해요.</p>
+
+      <section id="load-notice" class="notice-card is-hidden" aria-live="polite">
+        <p id="load-notice-text" class="notice-text">문제를 불러오는 중이에요.</p>
+        <button id="retry-load-btn" type="button" class="btn-secondary is-hidden">다시 불러오기</button>
+      </section>
+
+      <!-- 이어보기 버튼 -->
+      <section class="section-block" aria-label="이어보기">
+        <button id="resume-btn" type="button" class="resume-btn">
+          <span class="resume-main">
+            <span class="resume-label">이어보기</span>
+            <span id="resume-subtitle" class="resume-subtitle">중1-1 · 소인수분해 (1~5번)</span>
+          </span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 6l6 6-6 6"/>
+            </svg>
+          </span>
+        </button>
+      </section>
+
+      <!-- 수학 카드 (기본 접힘) -->
+      <section class="subject-card" aria-label="수학 단원 선택">
+        <button id="math-toggle-btn" type="button" class="card-header-btn" aria-expanded="false" aria-controls="math-panel">
+          <span class="card-header-left">
+            <span class="subject-badge math-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 7h10"/>
+                <path d="M12 4v6"/>
+                <path d="M7 16h10"/>
+              </svg>
+            </span>
+            <span class="card-title-group">
+              <span class="card-title">수학 · 1-1 ~ 2-2</span>
+              <span class="card-desc">눌러서 학년별 단원을 펼쳐 보세요</span>
+            </span>
+          </span>
+          <span class="chevron-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </span>
+        </button>
+
+        <div id="math-panel" class="card-panel is-hidden">
+          <div id="grade-chips" class="grade-chips" role="tablist" aria-label="수학 학년 선택">
+            <button type="button" class="grade-chip is-selected" data-grade="1-1" role="tab" aria-selected="true">1-1</button>
+            <button type="button" class="grade-chip" data-grade="1-2" role="tab" aria-selected="false">1-2</button>
+            <button type="button" class="grade-chip" data-grade="2-1" role="tab" aria-selected="false">2-1</button>
+            <button type="button" class="grade-chip" data-grade="2-2" role="tab" aria-selected="false">2-2</button>
+          </div>
+          <div id="math-unit-list" class="unit-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 영어 왕초보 별도 카드 -->
+      <section class="subject-card" aria-label="영어 왕초보 선택">
+        <button id="en-toggle-btn" type="button" class="card-header-btn" aria-expanded="false" aria-controls="en-panel">
+          <span class="card-header-left">
+            <span class="subject-badge en-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16"/>
+                <path d="M7 12h10"/>
+                <path d="M9 18h6"/>
+              </svg>
+            </span>
+            <span class="card-title-group">
+              <span class="card-title">영어 · 왕초보 (5개씩)</span>
+              <span class="card-desc">쉬운 말과 한글 발음을 함께 봐요</span>
+            </span>
+          </span>
+          <span class="chevron-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </span>
+        </button>
+
+        <div id="en-panel" class="card-panel is-hidden">
+          <div id="en-unit-list" class="unit-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 퀴즈 카드 화면 -->
+    <section id="quiz-view" class="view" aria-label="퀴즈 화면" hidden>
+      <header class="quiz-header">
+        <span id="quiz-unit-tag" class="unit-tag">중1-1 · 소인수분해</span>
+        <div class="step-indicator" aria-live="polite">
+          <span id="quiz-step-dots" class="step-dots" aria-hidden="true"></span>
+          <span id="quiz-step-text" class="step-text">1 / 5</span>
+        </div>
+      </header>
+
+      <article class="quiz-card">
+        <h2 id="quiz-question" class="quiz-question"></h2>
+        <p id="quiz-pronunciation" class="quiz-pronunciation is-hidden"></p>
+
+        <div class="hint-area">
+          <button id="hint-toggle-btn" type="button" class="hint-btn" aria-expanded="false" aria-controls="hint-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6"/>
+              <path d="M10 21h4"/>
+              <path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.5 1.5 2.4h4.6c.2-.9.8-1.8 1.5-2.4A6 6 0 0 0 12 3z"/>
+            </svg>
+            <span id="hint-toggle-label">힌트 먼저 보기</span>
+          </button>
+
+          <div id="hint-box" class="hint-box is-hidden" aria-live="polite">
+            <p id="hint-text" class="hint-text"></p>
+          </div>
+        </div>
+
+        <div id="choices-list" class="choices-list" role="group" aria-label="보기 선택"></div>
+
+        <!-- 문제별 확인 영역 -->
+        <div id="feedback-box" class="feedback-box is-hidden" aria-live="polite">
+          <div class="feedback-title-row">
+            <span class="feedback-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </span>
+            <p class="feedback-title">같이 확인해 봤어요</p>
+          </div>
+          <p id="feedback-explain" class="feedback-explain"></p>
+          <button id="next-question-btn" type="button" class="btn-primary">다음 한 문제</button>
+        </div>
+      </article>
+
+      <footer class="quiz-footer">
+        <button id="rest-btn" type="button" class="rest-btn">여기까지 쉬기</button>
+      </footer>
+    </section>
+
+    <!-- 5문제 한 묶음 완료 화면 -->
+    <section id="complete-view" class="view" aria-label="묶음 완료 화면" hidden>
+      <div class="complete-card">
+        <div class="complete-leaf-wrap" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+            <circle cx="32" cy="32" r="30" fill="#EBF0EC"/>
+            <path d="M32 14c-10 3-17 12-17 22 0 7.5 5.6 13.8 13 15.2 1.4.3 2.8.3 4 .3s2.6 0 4-.3c7.4-1.4 13-7.7 13-15.2 0-10-7-19-17-22z" fill="#8FA89B"/>
+            <path d="M32 20v29" stroke="#F7F6F2" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M32 32l6.5-5" stroke="#F7F6F2" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M32 38l-6.5-5" stroke="#F7F6F2" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <span id="complete-unit-label" class="complete-unit-label">소인수분해 (1~5번)</span>
+        <h2 class="complete-title">잎사귀 스탬프 +1</h2>
+        <p id="complete-total-stamps" class="complete-stamps">지금까지 모은 잎사귀 1개</p>
+        <p class="complete-quiet-note">완료 표시가 기록돼요</p>
+
+        <button id="complete-home-btn" type="button" class="btn-primary">홈으로 가기</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
