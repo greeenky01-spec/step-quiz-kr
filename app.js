@@ -12,7 +12,8 @@
     stamps: "stepQuizLeafStamps",
     lastSession: "stepQuizLastSession",
     completedBundles: "stepQuizCompletedBundles",
-    pendingLogs: "pendingLogs"
+    pendingLogs: "pendingLogs",
+    reviewIds: "stepQuizReviewIds"
   };
 
   const state = {
@@ -27,6 +28,9 @@
     isFlushingLogs: false,
     pendingFlushRequested: false,
     currentSpeechText: "",
+    reviewSpeechText: "",
+    reviewItems: [],
+    reviewIndex: 0,
     activeRecognition: null,
     cancelCurrentRecognition: null,
     geminiPreviewTimer: null
@@ -48,6 +52,7 @@
   function cacheDom() {
     dom.homeView = document.getElementById("home-view");
     dom.quizView = document.getElementById("quiz-view");
+    dom.reviewView = document.getElementById("review-view");
     dom.completeView = document.getElementById("complete-view");
 
     dom.homeStampCount = document.getElementById("home-stamp-count");
@@ -57,6 +62,10 @@
 
     dom.resumeBtn = document.getElementById("resume-btn");
     dom.resumeSubtitle = document.getElementById("resume-subtitle");
+
+    dom.reviewHomeSection = document.getElementById("review-home-section");
+    dom.reviewHomeBtn = document.getElementById("review-home-btn");
+    dom.reviewHomeTitle = document.getElementById("review-home-title");
 
     dom.mathToggleBtn = document.getElementById("math-toggle-btn");
     dom.mathPanel = document.getElementById("math-panel");
@@ -89,11 +98,28 @@
     dom.feedbackExplain = document.getElementById("feedback-explain");
     dom.nextQuestionBtn = document.getElementById("next-question-btn");
     dom.geminiBtn = document.getElementById("gemini-btn");
+    dom.reviewToggleBtn = document.getElementById("review-toggle-btn");
     dom.geminiStatus = document.getElementById("gemini-status");
     dom.geminiStatusText = document.getElementById("gemini-status-text");
     dom.geminiPromptPreview = document.getElementById("gemini-prompt-preview");
     dom.geminiFallbackLink = document.getElementById("gemini-fallback-link");
     dom.restBtn = document.getElementById("rest-btn");
+
+    dom.reviewUnitTag = document.getElementById("review-unit-tag");
+    dom.reviewStepDots = document.getElementById("review-step-dots");
+    dom.reviewStepText = document.getElementById("review-step-text");
+    dom.reviewCard = document.getElementById("review-card");
+    dom.reviewQuestion = document.getElementById("review-question");
+    dom.reviewPronunciation = document.getElementById("review-pronunciation");
+    dom.reviewTtsWrap = document.getElementById("review-tts-wrap");
+    dom.reviewTtsBtn = document.getElementById("review-tts-btn");
+    dom.reviewChoicesList = document.getElementById("review-choices-list");
+    dom.reviewExplain = document.getElementById("review-explain");
+    dom.reviewUnderstoodBtn = document.getElementById("review-understood-btn");
+    dom.reviewNextBtn = document.getElementById("review-next-btn");
+    dom.reviewEmptyCard = document.getElementById("review-empty-card");
+    dom.reviewEmptyHomeBtn = document.getElementById("review-empty-home-btn");
+    dom.reviewRestBtn = document.getElementById("review-rest-btn");
 
     dom.completeUnitLabel = document.getElementById("complete-unit-label");
     dom.completeTotalStamps = document.getElementById("complete-total-stamps");
@@ -103,6 +129,7 @@
   function bindEvents() {
     dom.retryLoadBtn.addEventListener("click", loadQuestions);
     dom.resumeBtn.addEventListener("click", handleResumeClick);
+    dom.reviewHomeBtn.addEventListener("click", startReviewMode);
 
     dom.mathToggleBtn.addEventListener("click", () => {
       toggleAccordion(dom.mathToggleBtn, dom.mathPanel);
@@ -127,7 +154,13 @@
     dom.sttBtn.addEventListener("click", handleSttClick);
     dom.nextQuestionBtn.addEventListener("click", handleNextQuestion);
     dom.geminiBtn.addEventListener("click", handleGeminiClick);
+    dom.reviewToggleBtn.addEventListener("click", handleReviewToggleClick);
     dom.restBtn.addEventListener("click", returnToHome);
+    dom.reviewTtsBtn.addEventListener("click", handleReviewTtsClick);
+    dom.reviewUnderstoodBtn.addEventListener("click", handleReviewUnderstood);
+    dom.reviewNextBtn.addEventListener("click", handleReviewNext);
+    dom.reviewEmptyHomeBtn.addEventListener("click", returnToHome);
+    dom.reviewRestBtn.addEventListener("click", returnToHome);
     dom.completeHomeBtn.addEventListener("click", returnToHome);
 
     window.addEventListener("pagehide", stopSpeechActivities);
@@ -171,6 +204,7 @@
       setLoadNotice(false, "", false);
       dom.resumeBtn.disabled = false;
       renderHomeLists();
+      renderReviewHomeCard();
       updateResumeButton();
     } catch (_) {
       setLoadNotice(
@@ -473,8 +507,9 @@
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  function renderStepDots(total, currentIndex) {
-    dom.quizStepDots.textContent = "";
+  function renderStepDots(total, currentIndex, targetEl) {
+    const container = targetEl || dom.quizStepDots;
+    container.textContent = "";
     for (let i = 0; i < total; i += 1) {
       const dot = document.createElement("span");
       dot.className = "step-dot";
@@ -483,7 +518,7 @@
       } else if (i === currentIndex) {
         dot.classList.add("is-current");
       }
-      dom.quizStepDots.appendChild(dot);
+      container.appendChild(dot);
     }
   }
 
@@ -583,8 +618,8 @@
     dom.ttsBtn.classList.toggle("is-hidden", !showTts);
   }
 
-  function handleTtsClick() {
-    if (!isTtsSupported() || !state.currentSpeechText) return;
+  function speakEnglishText(text, btnEl) {
+    if (!isTtsSupported() || !text) return;
 
     if (state.cancelCurrentRecognition) {
       state.cancelCurrentRecognition();
@@ -593,26 +628,32 @@
 
     try {
       window.speechSynthesis.cancel();
-      const utterance = new window.SpeechSynthesisUtterance(
-        state.currentSpeechText
-      );
+      const utterance = new window.SpeechSynthesisUtterance(text);
       utterance.lang = "en-US";
       utterance.rate = 0.85;
 
       utterance.onstart = () => {
-        dom.ttsBtn.classList.add("is-speaking");
+        if (btnEl) btnEl.classList.add("is-speaking");
       };
       utterance.onend = () => {
-        dom.ttsBtn.classList.remove("is-speaking");
+        if (btnEl) btnEl.classList.remove("is-speaking");
       };
       utterance.onerror = () => {
-        dom.ttsBtn.classList.remove("is-speaking");
+        if (btnEl) btnEl.classList.remove("is-speaking");
       };
 
       window.speechSynthesis.speak(utterance);
     } catch (_) {
-      dom.ttsBtn.classList.remove("is-speaking");
+      if (btnEl) btnEl.classList.remove("is-speaking");
     }
+  }
+
+  function handleTtsClick() {
+    speakEnglishText(state.currentSpeechText, dom.ttsBtn);
+  }
+
+  function handleReviewTtsClick() {
+    speakEnglishText(state.reviewSpeechText, dom.reviewTtsBtn);
   }
 
   function handleSttClick() {
@@ -758,6 +799,9 @@
       }
     }
     dom.ttsBtn.classList.remove("is-speaking");
+    if (dom.reviewTtsBtn) {
+      dom.reviewTtsBtn.classList.remove("is-speaking");
+    }
     resetSttButton();
   }
 
@@ -787,10 +831,184 @@
     const isLast =
       state.questionIndex >= state.currentBundle.questions.length - 1;
     dom.nextQuestionBtn.textContent = isLast ? "다 확인했어요" : "다음 한 문제";
+    updateReviewToggleButton(question.id);
     dom.feedbackBox.classList.remove("is-hidden");
     resetGeminiStatus();
 
     dom.feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  /* 직접 체크하는 '다시 보기' 기능 (localStorage 전용, GAS 전송 없음) */
+  function getValidReviewQuestions() {
+    const savedIds = getReviewIds();
+    if (savedIds.length === 0 || state.questions.length === 0) return [];
+    const byId = new Map();
+    state.questions.forEach((q) => {
+      if (q && q.id) {
+        byId.set(String(q.id), q);
+      }
+    });
+    const list = [];
+    savedIds.forEach((id) => {
+      const found = byId.get(id);
+      if (found) {
+        list.push(found);
+      }
+    });
+    return list;
+  }
+
+  function renderReviewHomeCard() {
+    if (!dom.reviewHomeSection || !dom.reviewHomeTitle) return;
+    const items = getValidReviewQuestions();
+    if (items.length === 0) {
+      dom.reviewHomeSection.classList.add("is-hidden");
+      return;
+    }
+    dom.reviewHomeTitle.textContent = `다시 보기 (${items.length}개)`;
+    dom.reviewHomeSection.classList.remove("is-hidden");
+  }
+
+  function updateReviewToggleButton(questionId) {
+    if (!dom.reviewToggleBtn) return;
+    const isSaved = Boolean(questionId) && getReviewIds().includes(String(questionId));
+    dom.reviewToggleBtn.classList.toggle("is-saved", isSaved);
+    dom.reviewToggleBtn.setAttribute("aria-pressed", String(isSaved));
+  }
+
+  function handleReviewToggleClick() {
+    if (!state.currentBundle) return;
+    const question = state.currentBundle.questions[state.questionIndex];
+    if (!question || !question.id) return;
+
+    const qId = String(question.id);
+    const ids = getReviewIds();
+    const existingIdx = ids.indexOf(qId);
+    if (existingIdx >= 0) {
+      ids.splice(existingIdx, 1);
+    } else {
+      ids.push(qId);
+    }
+    saveReviewIds(ids);
+    updateReviewToggleButton(qId);
+    renderReviewHomeCard();
+  }
+
+  function startReviewMode() {
+    state.reviewItems = getValidReviewQuestions();
+    state.reviewIndex = 0;
+    stopSpeechActivities();
+    showView("review");
+    renderCurrentReviewQuestion();
+  }
+
+  function renderCurrentReviewQuestion() {
+    stopSpeechActivities();
+    const total = state.reviewItems.length;
+
+    if (total === 0) {
+      dom.reviewUnitTag.textContent = "다시 보기";
+      dom.reviewStepText.textContent = "완료";
+      dom.reviewStepDots.textContent = "";
+      dom.reviewCard.classList.add("is-hidden");
+      dom.reviewEmptyCard.classList.remove("is-hidden");
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    if (state.reviewIndex >= total || state.reviewIndex < 0) {
+      state.reviewIndex = 0;
+    }
+
+    dom.reviewEmptyCard.classList.add("is-hidden");
+    dom.reviewCard.classList.remove("is-hidden");
+
+    const q = state.reviewItems[state.reviewIndex];
+    dom.reviewUnitTag.textContent = getQuizUnitTag({
+      subject: q.subject,
+      grade: q.grade,
+      unitName: q.unitName
+    });
+    dom.reviewStepText.textContent = `${state.reviewIndex + 1} / ${total}`;
+    renderStepDots(total, state.reviewIndex, dom.reviewStepDots);
+
+    dom.reviewQuestion.textContent = q.question || "";
+
+    if (
+      q.subject === "en" &&
+      typeof q.pronunciation === "string" &&
+      q.pronunciation.trim() !== ""
+    ) {
+      const cleanPron = q.pronunciation.trim().replace(/^\((.+)\)$/, "$1");
+      dom.reviewPronunciation.textContent = `(${cleanPron})`;
+      dom.reviewPronunciation.classList.remove("is-hidden");
+    } else {
+      dom.reviewPronunciation.textContent = "";
+      dom.reviewPronunciation.classList.add("is-hidden");
+    }
+
+    const speechText = extractEnglishSpeechText(q);
+    state.reviewSpeechText = speechText;
+    const showTts = q.subject === "en" && isTtsSupported() && speechText !== "";
+    dom.reviewTtsWrap.classList.toggle("is-hidden", !showTts);
+
+    renderReviewChoices(q);
+    dom.reviewExplain.textContent = q.explain || "";
+    dom.reviewNextBtn.classList.toggle("is-hidden", total <= 1);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function renderReviewChoices(question) {
+    dom.reviewChoicesList.textContent = "";
+    const choices = Array.isArray(question.choices) ? question.choices : [];
+    const answerIdx = Number(question.answerIndex);
+
+    choices.forEach((choiceText, idx) => {
+      const item = document.createElement("div");
+      item.className = "choice-btn is-static";
+      if (idx === answerIdx) {
+        item.classList.add("is-key-choice");
+      }
+
+      const label = document.createElement("span");
+      label.className = "choice-label";
+      label.textContent = choiceText;
+
+      const badge = document.createElement("span");
+      badge.className = "choice-badge";
+      badge.setAttribute("aria-hidden", "true");
+      if (idx === answerIdx) {
+        badge.appendChild(createSoftCheckSvg());
+      }
+
+      item.appendChild(label);
+      item.appendChild(badge);
+      dom.reviewChoicesList.appendChild(item);
+    });
+  }
+
+  function handleReviewUnderstood() {
+    if (state.reviewItems.length === 0) return;
+    const current = state.reviewItems[state.reviewIndex];
+    if (current && current.id) {
+      const targetId = String(current.id);
+      const updatedIds = getReviewIds().filter((id) => id !== targetId);
+      saveReviewIds(updatedIds);
+    }
+
+    state.reviewItems.splice(state.reviewIndex, 1);
+    if (state.reviewIndex >= state.reviewItems.length) {
+      state.reviewIndex = 0;
+    }
+
+    renderReviewHomeCard();
+    renderCurrentReviewQuestion();
+  }
+
+  function handleReviewNext() {
+    if (state.reviewItems.length <= 1) return;
+    state.reviewIndex = (state.reviewIndex + 1) % state.reviewItems.length;
+    renderCurrentReviewQuestion();
   }
 
   /* Gemini 추가 설명 도우미 */
@@ -923,6 +1141,7 @@
 
     renderStampCount();
     renderHomeLists();
+    renderReviewHomeCard();
     updateResumeButton();
 
     dom.completeUnitLabel.textContent = `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
@@ -937,6 +1156,7 @@
   function returnToHome() {
     stopSpeechActivities();
     resetGeminiStatus();
+    renderReviewHomeCard();
     updateResumeButton();
     renderStampCount();
     showView("home");
@@ -947,6 +1167,7 @@
     const map = {
       home: dom.homeView,
       quiz: dom.quizView,
+      review: dom.reviewView,
       complete: dom.completeView
     };
 
@@ -1123,6 +1344,36 @@
     savePendingLogs(list);
   }
 
+  function getReviewIds() {
+    const list = readStorageJson(STORAGE_KEYS.reviewIds, []);
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    const clean = [];
+    list.forEach((item) => {
+      if (typeof item === "string" || typeof item === "number") {
+        const val = String(item).trim();
+        if (val && !seen.has(val)) {
+          seen.add(val);
+          clean.push(val);
+        }
+      }
+    });
+    return clean;
+  }
+
+  function saveReviewIds(list) {
+    const seen = new Set();
+    const clean = [];
+    (Array.isArray(list) ? list : []).forEach((item) => {
+      const val = String(item).trim();
+      if (val && !seen.has(val)) {
+        seen.add(val);
+        clean.push(val);
+      }
+    });
+    writeStorageJson(STORAGE_KEYS.reviewIds, clean);
+  }
+
   /* 인라인 SVG 생성 */
   function createArrowSvg() {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1147,7 +1398,7 @@
     svg.setAttribute("width", "22");
     svg.setAttribute("height", "22");
     svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "#5F7D6E");
+    svg.setAttribute("stroke", "#5C4B43");
     svg.setAttribute("stroke-width", "2.4");
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
