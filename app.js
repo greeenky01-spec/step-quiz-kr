@@ -222,6 +222,51 @@
     dom.retryLoadBtn.classList.toggle("is-hidden", !showRetry);
   }
 
+  function isEnglishSubject(subject) {
+    return subject === "english" || subject === "en";
+  }
+
+  function getAnswerIndex(question) {
+    if (!question) return -1;
+    if (
+      typeof question.answerIndex === "number" &&
+      Number.isInteger(question.answerIndex)
+    ) {
+      return question.answerIndex;
+    }
+    if (
+      question.answerIndex !== undefined &&
+      question.answerIndex !== null &&
+      question.answerIndex !== ""
+    ) {
+      const numeric = Number(question.answerIndex);
+      if (Number.isInteger(numeric)) {
+        return numeric;
+      }
+    }
+    if (
+      typeof question.answer === "string" &&
+      Array.isArray(question.choices)
+    ) {
+      return question.choices.indexOf(question.answer);
+    }
+    return -1;
+  }
+
+  function getQuestionExplanation(question) {
+    if (!question) return "";
+    if (
+      typeof question.explanation === "string" &&
+      question.explanation !== ""
+    ) {
+      return question.explanation;
+    }
+    if (typeof question.explain === "string") {
+      return question.explain;
+    }
+    return "";
+  }
+
   function buildBundles(questions) {
     const unitMap = new Map();
 
@@ -243,8 +288,8 @@
     });
 
     const sortedUnits = Array.from(unitMap.values()).sort((a, b) => {
-      if (a.subject !== b.subject) {
-        return a.subject === "math" ? -1 : 1;
+      if (isEnglishSubject(a.subject) !== isEnglishSubject(b.subject)) {
+        return isEnglishSubject(a.subject) ? 1 : -1;
       }
       const gradeIdxA = MATH_GRADES.indexOf(a.grade);
       const gradeIdxB = MATH_GRADES.indexOf(b.grade);
@@ -267,6 +312,12 @@
         const startNum = i + 1;
         const endNum = i + chunk.length;
         const id = `${unit.subject}::${unit.grade}::${unit.unitOrder}::${unit.unitName}::${bundleIndex}`;
+        const firstLabel =
+          chunk[0] && typeof chunk[0].bundleLabel === "string"
+            ? chunk[0].bundleLabel.trim()
+            : "";
+        const bundleLabel =
+          firstLabel || `${unit.unitName} (${startNum}~${endNum}번)`;
 
         bundles.push({
           id,
@@ -274,6 +325,7 @@
           grade: unit.grade,
           unitOrder: unit.unitOrder,
           unitName: unit.unitName,
+          bundleLabel,
           bundleIndex,
           startNum,
           endNum,
@@ -330,7 +382,7 @@
   }
 
   function renderEnglishUnitList() {
-    const bundles = state.bundles.filter((b) => b.subject === "en");
+    const bundles = state.bundles.filter((b) => isEnglishSubject(b.subject));
     dom.enUnitList.textContent = "";
 
     if (bundles.length === 0) {
@@ -360,9 +412,10 @@
 
     const title = document.createElement("span");
     title.className = "unit-btn-title";
+    const label = bundle.bundleLabel || `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
     title.textContent = showOrder
-      ? `${bundle.unitOrder}. ${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`
-      : `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
+      ? `${bundle.unitOrder}. ${label}`
+      : label;
 
     const meta = document.createElement("span");
     meta.className = "unit-btn-meta";
@@ -397,13 +450,16 @@
     const target = resolveResumeTarget();
     const { bundle, questionIndex, hasSaved } = target;
     const prefix = getTagPrefix(bundle);
+    const label =
+      bundle.bundleLabel ||
+      `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
 
     if (hasSaved && questionIndex > 0) {
-      dom.resumeSubtitle.textContent = `${prefix} · ${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번) · ${questionIndex + 1}번부터`;
+      dom.resumeSubtitle.textContent = `${prefix} · ${label} · ${questionIndex + 1}번부터`;
     } else if (hasSaved) {
-      dom.resumeSubtitle.textContent = `${prefix} · ${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
+      dom.resumeSubtitle.textContent = `${prefix} · ${label}`;
     } else {
-      dom.resumeSubtitle.textContent = `${prefix} · ${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)부터 시작`;
+      dom.resumeSubtitle.textContent = `${prefix} · ${label}부터 시작`;
     }
   }
 
@@ -456,10 +512,10 @@
     if (bundle.subject === "math") {
       return `중${bundle.grade} · ${bundle.unitName}`;
     }
-    if (bundle.grade === "en-basic") {
-      return "영어 · 왕초보";
+    if (bundle.unitName) {
+      return `영어 · ${bundle.unitName}`;
     }
-    return `영어 · ${bundle.unitName}`;
+    return "영어 · 왕초보";
   }
 
   function renderCurrentQuestion() {
@@ -480,7 +536,7 @@
     dom.quizQuestion.textContent = question.question;
 
     if (
-      question.subject === "en" &&
+      isEnglishSubject(question.subject) &&
       typeof question.pronunciation === "string" &&
       question.pronunciation.trim() !== ""
     ) {
@@ -572,7 +628,7 @@
   }
 
   function extractEnglishSpeechText(question) {
-    if (!question || question.subject !== "en") return "";
+    if (!question || !isEnglishSubject(question.subject)) return "";
     if (
       typeof question.speechText === "string" &&
       question.speechText.trim() !== ""
@@ -603,7 +659,7 @@
     resetSttButton();
     dom.ttsBtn.classList.remove("is-speaking");
 
-    if (!question || question.subject !== "en") {
+    if (!question || !isEnglishSubject(question.subject)) {
       state.currentSpeechText = "";
       dom.voiceArea.classList.add("is-hidden");
       dom.ttsBtn.classList.add("is-hidden");
@@ -810,7 +866,7 @@
     state.isAnswered = true;
 
     const question = state.currentBundle.questions[state.questionIndex];
-    const answerIdx = Number(question.answerIndex);
+    const answerIdx = getAnswerIndex(question);
     const buttons = dom.choicesList.querySelectorAll(".choice-btn");
 
     buttons.forEach((btn, idx) => {
@@ -827,7 +883,7 @@
       }
     });
 
-    dom.feedbackExplain.textContent = question.explain || "";
+    dom.feedbackExplain.textContent = getQuestionExplanation(question);
     const isLast =
       state.questionIndex >= state.currentBundle.questions.length - 1;
     dom.nextQuestionBtn.textContent = isLast ? "다 확인했어요" : "다음 한 문제";
@@ -935,7 +991,7 @@
     dom.reviewQuestion.textContent = q.question || "";
 
     if (
-      q.subject === "en" &&
+      isEnglishSubject(q.subject) &&
       typeof q.pronunciation === "string" &&
       q.pronunciation.trim() !== ""
     ) {
@@ -949,11 +1005,12 @@
 
     const speechText = extractEnglishSpeechText(q);
     state.reviewSpeechText = speechText;
-    const showTts = q.subject === "en" && isTtsSupported() && speechText !== "";
+    const showTts =
+      isEnglishSubject(q.subject) && isTtsSupported() && speechText !== "";
     dom.reviewTtsWrap.classList.toggle("is-hidden", !showTts);
 
     renderReviewChoices(q);
-    dom.reviewExplain.textContent = q.explain || "";
+    dom.reviewExplain.textContent = getQuestionExplanation(q);
     dom.reviewNextBtn.classList.toggle("is-hidden", total <= 1);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
@@ -961,7 +1018,7 @@
   function renderReviewChoices(question) {
     dom.reviewChoicesList.textContent = "";
     const choices = Array.isArray(question.choices) ? question.choices : [];
-    const answerIdx = Number(question.answerIndex);
+    const answerIdx = getAnswerIndex(question);
 
     choices.forEach((choiceText, idx) => {
       const item = document.createElement("div");
@@ -1017,7 +1074,7 @@
       question && typeof question.question === "string"
         ? question.question.trim()
         : "";
-    if (question && question.subject === "en") {
+    if (question && isEnglishSubject(question.subject)) {
       return `이 영어 단어(또는 숙어)의 뜻과 아주 쉬운 짧은 예문 1개만 알려 줘: ${qText}`;
     }
     return `중학교 기초 눈높이로 이 문제를 아주 쉽게 2~3줄로만 풀어 줘: ${qText}`;
@@ -1144,7 +1201,9 @@
     renderReviewHomeCard();
     updateResumeButton();
 
-    dom.completeUnitLabel.textContent = `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
+    dom.completeUnitLabel.textContent =
+      bundle.bundleLabel ||
+      `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
     dom.completeTotalStamps.textContent = `지금까지 모은 잎사귀 ${updatedStamps}개`;
     showView("complete");
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -1186,8 +1245,10 @@
   function createCompletionLog(bundle) {
     return {
       date: getLocalDateString(),
-      subject: bundle.subject === "en" ? "영어" : "수학",
-      unit: `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`,
+      subject: isEnglishSubject(bundle.subject) ? "영어" : "수학",
+      unit:
+        bundle.bundleLabel ||
+        `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`,
       status: "완료"
     };
   }
