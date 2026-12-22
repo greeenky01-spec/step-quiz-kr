@@ -252,10 +252,18 @@ a:focus-visible {
   background-color: var(--butter-yellow);
 }
 
-.btn-primary:active {
+.btn-primary:active:not(:disabled) {
   background-color: var(--butter-pressed);
   transform: translateY(1px);
   box-shadow: 0 1px 0 rgba(92, 75, 67, 0.14);
+}
+
+.btn-primary:disabled {
+  background-color: var(--butter-soft);
+  color: var(--cocoa-muted);
+  border-color: var(--border-soft);
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
 .btn-secondary {
@@ -421,6 +429,10 @@ a:focus-visible {
 
 .en-badge {
   background-color: var(--milk-pink);
+}
+
+.sage-badge {
+  background-color: var(--sage-green);
 }
 
 .card-title-group {
@@ -819,6 +831,35 @@ a:focus-visible {
 .choice-btn.is-tapped-other {
   background-color: #F8F3EB;
   border-color: #B49F92;
+}
+
+.choice-btn.is-confirm-target {
+  background-color: var(--butter-soft);
+  border: 2px dashed var(--cocoa);
+  box-shadow: 0 2px 0 rgba(92, 75, 67, 0.12);
+}
+
+.choice-confirm-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--butter-yellow);
+  border: 1.5px solid var(--cocoa);
+  color: var(--cocoa);
+  white-space: nowrap;
+}
+
+.confirm-guide-text {
+  margin: 2px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--butter-soft);
+  border: 1.5px solid var(--border-soft);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--cocoa);
+  text-align: center;
 }
 
 /* 확인/해설 말풍선 (세이지그린 강조) */

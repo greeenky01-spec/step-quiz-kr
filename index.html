@@ -127,67 +127,8 @@
         </button>
       </section>
 
-      <!-- 수학 카드 (기본 접힘) -->
-      <section class="subject-card" aria-label="수학 단원 선택">
-        <button id="math-toggle-btn" type="button" class="card-header-btn" aria-expanded="false" aria-controls="math-panel">
-          <span class="card-header-left">
-            <span class="subject-badge math-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 7h10"/>
-                <path d="M12 4v6"/>
-                <path d="M7 16h10"/>
-              </svg>
-            </span>
-            <span class="card-title-group">
-              <span class="card-title">수학 · 1-1 ~ 2-2</span>
-              <span class="card-desc">눌러서 학년별 단원을 펼쳐 보세요</span>
-            </span>
-          </span>
-          <span class="chevron-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9l6 6 6-6"/>
-            </svg>
-          </span>
-        </button>
-
-        <div id="math-panel" class="card-panel is-hidden">
-          <div id="grade-chips" class="grade-chips" role="tablist" aria-label="수학 학년 선택">
-            <button type="button" class="grade-chip is-selected" data-grade="1-1" role="tab" aria-selected="true">1-1</button>
-            <button type="button" class="grade-chip" data-grade="1-2" role="tab" aria-selected="false">1-2</button>
-            <button type="button" class="grade-chip" data-grade="2-1" role="tab" aria-selected="false">2-1</button>
-            <button type="button" class="grade-chip" data-grade="2-2" role="tab" aria-selected="false">2-2</button>
-          </div>
-          <div id="math-unit-list" class="unit-list" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- 영어 왕초보 별도 카드 -->
-      <section class="subject-card subject-card-pink" aria-label="영어 왕초보 선택">
-        <button id="en-toggle-btn" type="button" class="card-header-btn" aria-expanded="false" aria-controls="en-panel">
-          <span class="card-header-left">
-            <span class="subject-badge en-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 6h16"/>
-                <path d="M7 12h10"/>
-                <path d="M9 18h6"/>
-              </svg>
-            </span>
-            <span class="card-title-group">
-              <span class="card-title">영어 · 왕초보 (5개씩)</span>
-              <span class="card-desc">쉬운 말과 한글 발음을 함께 봐요</span>
-            </span>
-          </span>
-          <span class="chevron-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9l6 6 6-6"/>
-            </svg>
-          </span>
-        </button>
-
-        <div id="en-panel" class="card-panel is-hidden">
-          <div id="en-unit-list" class="unit-list" aria-live="polite"></div>
-        </div>
-      </section>
+      <!-- 과목별 단원 선택 (questions.json 기반 자동 생성) -->
+      <div id="subject-cards-container" aria-label="과목별 단원 선택"></div>
     </main>
 
     <!-- 퀴즈 카드 화면 -->
@@ -258,9 +199,10 @@
                 <path d="M20 6L9 17l-5-5"/>
               </svg>
             </span>
-            <p class="feedback-title">같이 확인해 봤어요</p>
+            <p id="feedback-title" class="feedback-title">같이 확인해 봤어요</p>
           </div>
           <p id="feedback-explain" class="feedback-explain"></p>
+          <p id="confirm-guide-text" class="confirm-guide-text is-hidden">정답을 직접 눌러 확인해요</p>
           <button id="next-question-btn" type="button" class="btn-primary">다음 한 문제</button>
 
           <div class="feedback-helper-row">
@@ -429,9 +371,9 @@
         </div>
 
         <span id="complete-unit-label" class="complete-unit-label">소인수분해 (1~5번)</span>
-        <h2 class="complete-title">잎사귀 스탬프 +1</h2>
+        <h2 id="complete-title" class="complete-title">잎사귀 스탬프 +1</h2>
         <p id="complete-total-stamps" class="complete-stamps">지금까지 모은 잎사귀 1개</p>
-        <p class="complete-quiet-note">완료 표시가 기록돼요</p>
+        <p id="complete-quiet-note" class="complete-quiet-note">완료 표시가 기록돼요</p>
 
         <button id="complete-home-btn" type="button" class="btn-primary">홈으로 가기</button>
       </div>

@@ -6,24 +6,51 @@
     "https://script.google.com/macros/s/AKfycbxR-o3cEY7nRCgX29_fG07tUBUKG37jkvk_oq0VQBe3JO-veO5kaTW-Gz40XBwdQUwp/exec";
   const GEMINI_APP_URL = "https://gemini.google.com/app";
   const BUNDLE_SIZE = 5;
-  const MATH_GRADES = ["1-1", "1-2", "2-1", "2-2"];
+  const COOLDOWN_SECONDS = 3;
+  const DEFAULT_MATH_GRADES = ["1-1", "1-2", "2-1", "2-2"];
+
+  const SUBJECT_DISPLAY_MAP = {
+    math: "수학",
+    수학: "수학",
+    en: "영어",
+    english: "영어",
+    영어: "영어",
+    science: "과학",
+    과학: "과학",
+    korean: "국어",
+    국어: "국어",
+    social: "사회",
+    사회: "사회",
+    history: "역사",
+    역사: "역사"
+  };
 
   const STORAGE_KEYS = {
     stamps: "stepQuizLeafStamps",
     lastSession: "stepQuizLastSession",
     completedBundles: "stepQuizCompletedBundles",
     pendingLogs: "pendingLogs",
-    reviewIds: "stepQuizReviewIds"
+    reviewIds: "stepQuizReviewIds",
+    autoReviewQueue: "stepQuizAutoReviewQueue"
   };
 
   const state = {
     questions: [],
     bundles: [],
-    selectedGrade: "1-1",
+    subjectGroups: [],
+    expandedSubjects: new Set(),
+    selectedGradesBySubject: {},
     currentBundle: null,
+    sessionQuestions: [],
+    firstTryResults: [],
     questionIndex: 0,
+    currentRenderedChoices: [],
+    currentAnswerRenderedIdx: -1,
+    hasFirstAttempt: false,
+    answerConfirmed: false,
     isHintOpen: false,
-    isAnswered: false,
+    isCooldownActive: false,
+    cooldownTimerId: null,
     bundleFinalized: false,
     isFlushingLogs: false,
     pendingFlushRequested: false,
@@ -67,14 +94,9 @@
     dom.reviewHomeBtn = document.getElementById("review-home-btn");
     dom.reviewHomeTitle = document.getElementById("review-home-title");
 
-    dom.mathToggleBtn = document.getElementById("math-toggle-btn");
-    dom.mathPanel = document.getElementById("math-panel");
-    dom.gradeChips = document.getElementById("grade-chips");
-    dom.mathUnitList = document.getElementById("math-unit-list");
-
-    dom.enToggleBtn = document.getElementById("en-toggle-btn");
-    dom.enPanel = document.getElementById("en-panel");
-    dom.enUnitList = document.getElementById("en-unit-list");
+    dom.subjectCardsContainer = document.getElementById(
+      "subject-cards-container"
+    );
 
     dom.quizUnitTag = document.getElementById("quiz-unit-tag");
     dom.quizStepDots = document.getElementById("quiz-step-dots");
@@ -95,7 +117,9 @@
     dom.hintText = document.getElementById("hint-text");
     dom.choicesList = document.getElementById("choices-list");
     dom.feedbackBox = document.getElementById("feedback-box");
+    dom.feedbackTitle = document.getElementById("feedback-title");
     dom.feedbackExplain = document.getElementById("feedback-explain");
+    dom.confirmGuideText = document.getElementById("confirm-guide-text");
     dom.nextQuestionBtn = document.getElementById("next-question-btn");
     dom.geminiBtn = document.getElementById("gemini-btn");
     dom.reviewToggleBtn = document.getElementById("review-toggle-btn");
@@ -122,7 +146,9 @@
     dom.reviewRestBtn = document.getElementById("review-rest-btn");
 
     dom.completeUnitLabel = document.getElementById("complete-unit-label");
+    dom.completeTitle = document.getElementById("complete-title");
     dom.completeTotalStamps = document.getElementById("complete-total-stamps");
+    dom.completeQuietNote = document.getElementById("complete-quiet-note");
     dom.completeHomeBtn = document.getElementById("complete-home-btn");
   }
 
@@ -130,24 +156,6 @@
     dom.retryLoadBtn.addEventListener("click", loadQuestions);
     dom.resumeBtn.addEventListener("click", handleResumeClick);
     dom.reviewHomeBtn.addEventListener("click", startReviewMode);
-
-    dom.mathToggleBtn.addEventListener("click", () => {
-      toggleAccordion(dom.mathToggleBtn, dom.mathPanel);
-    });
-
-    dom.enToggleBtn.addEventListener("click", () => {
-      toggleAccordion(dom.enToggleBtn, dom.enPanel);
-    });
-
-    dom.gradeChips.addEventListener("click", (event) => {
-      const chip = event.target.closest(".grade-chip");
-      if (!chip) return;
-      const grade = chip.dataset.grade;
-      if (!grade) return;
-      state.selectedGrade = grade;
-      updateGradeChipSelection();
-      renderMathUnitList();
-    });
 
     dom.hintToggleBtn.addEventListener("click", toggleHint);
     dom.ttsBtn.addEventListener("click", handleTtsClick);
@@ -163,7 +171,10 @@
     dom.reviewRestBtn.addEventListener("click", returnToHome);
     dom.completeHomeBtn.addEventListener("click", returnToHome);
 
-    window.addEventListener("pagehide", stopSpeechActivities);
+    window.addEventListener("pagehide", () => {
+      stopSpeechActivities();
+      clearNextCooldownTimer();
+    });
 
     window.addEventListener("online", () => {
       flushPendingLogs();
@@ -201,6 +212,7 @@
 
       state.questions = data;
       state.bundles = buildBundles(data);
+      state.subjectGroups = buildSubjectGroups(state.bundles);
       setLoadNotice(false, "", false);
       dom.resumeBtn.disabled = false;
       renderHomeLists();
@@ -222,8 +234,35 @@
     dom.retryLoadBtn.classList.toggle("is-hidden", !showRetry);
   }
 
+  /* 과목명/스키마 자동 호환 유틸리티 */
+  function getSubjectDisplayName(subject) {
+    const raw = String(subject || "").trim();
+    if (!raw) return "기타";
+    const lower = raw.toLowerCase();
+    if (SUBJECT_DISPLAY_MAP[lower]) {
+      return SUBJECT_DISPLAY_MAP[lower];
+    }
+    return raw;
+  }
+
   function isEnglishSubject(subject) {
-    return subject === "english" || subject === "en";
+    return getSubjectDisplayName(subject) === "영어";
+  }
+
+  function isMathSubject(subject) {
+    return getSubjectDisplayName(subject) === "수학";
+  }
+
+  function formatGradeTag(subjectDisplay, grade) {
+    const g = String(grade || "").trim();
+    if (!g) return "";
+    if (/^\d+-\d+$/.test(g)) {
+      return `중${g}`;
+    }
+    if (g === "basic" || g === "en-basic") {
+      return isEnglishSubject(subjectDisplay) ? "왕초보" : "";
+    }
+    return g;
   }
 
   function getAnswerIndex(question) {
@@ -267,37 +306,69 @@
     return "";
   }
 
+  function getQuestionUnitLabel(question) {
+    if (!question) return "";
+    if (
+      typeof question.bundleLabel === "string" &&
+      question.bundleLabel.trim() !== ""
+    ) {
+      return question.bundleLabel.trim();
+    }
+    return String(question.unitName || "").trim();
+  }
+
+  function makeQuestionSummary(text) {
+    const clean = String(text || "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (clean.length <= 35) return clean;
+    return `${clean.slice(0, 34)}…`;
+  }
+
   function buildBundles(questions) {
     const unitMap = new Map();
 
     questions.forEach((item) => {
-      if (!item || !item.subject || !item.grade || !item.unitName) return;
+      if (!item || !item.subject || !item.unitName) return;
+      const subjectDisplay = getSubjectDisplayName(item.subject);
+      const grade = item.grade ? String(item.grade) : "공통";
       const unitOrder = Number(item.unitOrder) || 0;
-      const unitKey = `${item.subject}::${item.grade}::${unitOrder}::${item.unitName}`;
+      const unitKey = `${subjectDisplay}::${grade}::${unitOrder}::${item.unitName}`;
 
       if (!unitMap.has(unitKey)) {
         unitMap.set(unitKey, {
           subject: item.subject,
-          grade: item.grade,
+          subjectDisplay,
+          grade,
           unitOrder,
-          unitName: item.unitName,
+          unitName: String(item.unitName),
           items: []
         });
       }
       unitMap.get(unitKey).items.push(item);
     });
 
+    const subjectOrderHint = ["수학", "영어", "과학", "국어", "사회", "역사"];
+
     const sortedUnits = Array.from(unitMap.values()).sort((a, b) => {
-      if (isEnglishSubject(a.subject) !== isEnglishSubject(b.subject)) {
-        return isEnglishSubject(a.subject) ? 1 : -1;
+      if (a.subjectDisplay !== b.subjectDisplay) {
+        const idxA = subjectOrderHint.indexOf(a.subjectDisplay);
+        const idxB = subjectOrderHint.indexOf(b.subjectDisplay);
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        if (idxA !== -1) return -1;
+        if (idxB !== -1) return 1;
+        return a.subjectDisplay.localeCompare(b.subjectDisplay, "ko");
       }
-      const gradeIdxA = MATH_GRADES.indexOf(a.grade);
-      const gradeIdxB = MATH_GRADES.indexOf(b.grade);
+
+      const gradeIdxA = DEFAULT_MATH_GRADES.indexOf(a.grade);
+      const gradeIdxB = DEFAULT_MATH_GRADES.indexOf(b.grade);
       if (gradeIdxA !== gradeIdxB) {
-        if (gradeIdxA === -1) return 1;
-        if (gradeIdxB === -1) return -1;
-        return gradeIdxA - gradeIdxB;
+        if (gradeIdxA !== -1 && gradeIdxB !== -1) return gradeIdxA - gradeIdxB;
+        if (gradeIdxA !== -1) return -1;
+        if (gradeIdxB !== -1) return 1;
+        return a.grade.localeCompare(b.grade, "ko");
       }
+
       if (a.unitOrder !== b.unitOrder) {
         return a.unitOrder - b.unitOrder;
       }
@@ -322,6 +393,7 @@
         bundles.push({
           id,
           subject: unit.subject,
+          subjectDisplay: unit.subjectDisplay,
           grade: unit.grade,
           unitOrder: unit.unitOrder,
           unitName: unit.unitName,
@@ -337,66 +409,255 @@
     return bundles;
   }
 
+  function buildSubjectGroups(bundles) {
+    const map = new Map();
+
+    bundles.forEach((bundle) => {
+      const key = bundle.subjectDisplay;
+      if (!map.has(key)) {
+        map.set(key, {
+          subjectDisplay: key,
+          gradesSet: new Set(),
+          bundles: []
+        });
+      }
+      const group = map.get(key);
+      group.gradesSet.add(bundle.grade);
+      group.bundles.push(bundle);
+    });
+
+    return Array.from(map.values()).map((group) => {
+      const foundGrades = Array.from(group.gradesSet);
+      let grades = foundGrades;
+
+      if (isMathSubject(group.subjectDisplay)) {
+        const combined = [...DEFAULT_MATH_GRADES];
+        foundGrades.forEach((g) => {
+          if (!combined.includes(g)) combined.push(g);
+        });
+        grades = combined;
+      }
+
+      return {
+        subjectDisplay: group.subjectDisplay,
+        grades,
+        bundles: group.bundles
+      };
+    });
+  }
+
   function renderHomeLists() {
-    updateGradeChipSelection();
-    renderMathUnitList();
-    renderEnglishUnitList();
+    renderSubjectCards();
   }
 
-  function toggleAccordion(btn, panel) {
-    const isExpanded = btn.getAttribute("aria-expanded") === "true";
-    btn.setAttribute("aria-expanded", String(!isExpanded));
-    panel.classList.toggle("is-hidden", isExpanded);
+  function getSubjectCardMeta(group, index) {
+    const name = group.subjectDisplay;
+    if (isMathSubject(name)) {
+      return {
+        title: "수학 · 1-1 ~ 2-2",
+        desc: "눌러서 학년별 단원을 펼쳐 보세요",
+        badgeClass: "math-badge",
+        iconType: "math",
+        showGradeChips: true
+      };
+    }
+
+    if (isEnglishSubject(name)) {
+      const onlyBasic =
+        group.grades.length === 1 &&
+        (group.grades[0] === "basic" || group.grades[0] === "en-basic");
+      return {
+        title: onlyBasic
+          ? "영어 · 왕초보 (5개씩)"
+          : `영어 · ${group.grades[0]} ~ ${group.grades[group.grades.length - 1]}`,
+        desc: "쉬운 말과 한글 발음을 함께 봐요",
+        badgeClass: "en-badge",
+        iconType: "english",
+        showGradeChips: group.grades.length > 1
+      };
+    }
+
+    const badgePool = ["sage-badge", "math-badge", "en-badge"];
+    const multiGrades = group.grades.length > 1;
+    return {
+      title: multiGrades
+        ? `${name} · ${group.grades[0]} ~ ${group.grades[group.grades.length - 1]}`
+        : `${name} (5개씩)`,
+      desc: multiGrades
+        ? "눌러서 학년별 단원을 펼쳐 보세요"
+        : "한 묶음씩 천천히 확인해요",
+      badgeClass: badgePool[index % badgePool.length],
+      iconType: "general",
+      showGradeChips: multiGrades
+    };
   }
 
-  function updateGradeChipSelection() {
-    const chips = dom.gradeChips.querySelectorAll(".grade-chip");
-    chips.forEach((chip) => {
-      const active = chip.dataset.grade === state.selectedGrade;
-      chip.classList.toggle("is-selected", active);
-      chip.setAttribute("aria-selected", String(active));
+  function renderSubjectCards() {
+    if (!dom.subjectCardsContainer) return;
+    dom.subjectCardsContainer.textContent = "";
+
+    const completedSet = new Set(getCompletedBundles());
+
+    state.subjectGroups.forEach((group, groupIdx) => {
+      const meta = getSubjectCardMeta(group, groupIdx);
+      const subjectKey = group.subjectDisplay;
+      const isExpanded = state.expandedSubjects.has(subjectKey);
+
+      if (
+        !state.selectedGradesBySubject[subjectKey] ||
+        !group.grades.includes(state.selectedGradesBySubject[subjectKey])
+      ) {
+        const firstActiveGrade =
+          group.bundles[0] && group.bundles[0].grade
+            ? group.bundles[0].grade
+            : group.grades[0] || "";
+        state.selectedGradesBySubject[subjectKey] = firstActiveGrade;
+      }
+
+      const section = document.createElement("section");
+      section.className = "subject-card";
+      section.setAttribute("aria-label", `${subjectKey} 단원 선택`);
+
+      const headerBtn = document.createElement("button");
+      headerBtn.type = "button";
+      headerBtn.className = "card-header-btn";
+      headerBtn.setAttribute("aria-expanded", String(isExpanded));
+
+      const panelId = `subject-panel-${groupIdx}`;
+      headerBtn.setAttribute("aria-controls", panelId);
+
+      const headerLeft = document.createElement("span");
+      headerLeft.className = "card-header-left";
+
+      const badge = document.createElement("span");
+      badge.className = `subject-badge ${meta.badgeClass}`;
+      badge.setAttribute("aria-hidden", "true");
+      badge.appendChild(createSubjectIconSvg(meta.iconType));
+
+      const titleGroup = document.createElement("span");
+      titleGroup.className = "card-title-group";
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "card-title";
+      titleSpan.textContent = meta.title;
+
+      const descSpan = document.createElement("span");
+      descSpan.className = "card-desc";
+      descSpan.textContent = meta.desc;
+
+      titleGroup.appendChild(titleSpan);
+      titleGroup.appendChild(descSpan);
+      headerLeft.appendChild(badge);
+      headerLeft.appendChild(titleGroup);
+
+      const chevron = document.createElement("span");
+      chevron.className = "chevron-icon";
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.appendChild(createChevronSvg());
+
+      headerBtn.appendChild(headerLeft);
+      headerBtn.appendChild(chevron);
+
+      const panel = document.createElement("div");
+      panel.id = panelId;
+      panel.className = isExpanded ? "card-panel" : "card-panel is-hidden";
+
+      headerBtn.addEventListener("click", () => {
+        if (state.expandedSubjects.has(subjectKey)) {
+          state.expandedSubjects.delete(subjectKey);
+          headerBtn.setAttribute("aria-expanded", "false");
+          panel.classList.add("is-hidden");
+        } else {
+          state.expandedSubjects.add(subjectKey);
+          headerBtn.setAttribute("aria-expanded", "true");
+          panel.classList.remove("is-hidden");
+        }
+      });
+
+      const unitList = document.createElement("div");
+      unitList.className = "unit-list";
+      unitList.setAttribute("aria-live", "polite");
+
+      if (meta.showGradeChips) {
+        const chipsWrap = document.createElement("div");
+        chipsWrap.className = "grade-chips";
+        chipsWrap.setAttribute("role", "tablist");
+        chipsWrap.setAttribute("aria-label", `${subjectKey} 학년 선택`);
+
+        const renderGradeChipsAndUnits = () => {
+          const activeGrade = state.selectedGradesBySubject[subjectKey];
+          const chipBtns = chipsWrap.querySelectorAll(".grade-chip");
+          chipBtns.forEach((chip) => {
+            const active = chip.dataset.grade === activeGrade;
+            chip.classList.toggle("is-selected", active);
+            chip.setAttribute("aria-selected", String(active));
+          });
+
+          const filtered = group.bundles.filter((b) => b.grade === activeGrade);
+          renderUnitButtonsInto(
+            unitList,
+            filtered,
+            completedSet,
+            true,
+            "준비 중인 학년이에요. 곧 천천히 채워질 예정이에요."
+          );
+        };
+
+        group.grades.forEach((grade) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "grade-chip";
+          chip.dataset.grade = grade;
+          chip.setAttribute("role", "tab");
+          chip.textContent = grade;
+          chip.addEventListener("click", () => {
+            state.selectedGradesBySubject[subjectKey] = grade;
+            renderGradeChipsAndUnits();
+          });
+          chipsWrap.appendChild(chip);
+        });
+
+        panel.appendChild(chipsWrap);
+        panel.appendChild(unitList);
+        renderGradeChipsAndUnits();
+      } else {
+        const showOrder = isMathSubject(subjectKey);
+        renderUnitButtonsInto(
+          unitList,
+          group.bundles,
+          completedSet,
+          showOrder,
+          "준비 중인 단원이에요."
+        );
+        panel.appendChild(unitList);
+      }
+
+      section.appendChild(headerBtn);
+      section.appendChild(panel);
+      dom.subjectCardsContainer.appendChild(section);
     });
   }
 
-  function renderMathUnitList() {
-    const bundles = state.bundles.filter(
-      (b) => b.subject === "math" && b.grade === state.selectedGrade
-    );
-
-    dom.mathUnitList.textContent = "";
+  function renderUnitButtonsInto(
+    container,
+    bundles,
+    completedSet,
+    showOrder,
+    emptyText
+  ) {
+    container.textContent = "";
 
     if (bundles.length === 0) {
       const empty = document.createElement("p");
       empty.className = "empty-grade-note";
-      empty.textContent = "준비 중인 학년이에요. 곧 천천히 채워질 예정이에요.";
-      dom.mathUnitList.appendChild(empty);
+      empty.textContent = emptyText;
+      container.appendChild(empty);
       return;
     }
 
-    const completedSet = new Set(getCompletedBundles());
     bundles.forEach((bundle) => {
-      dom.mathUnitList.appendChild(
-        createUnitButton(bundle, completedSet.has(bundle.id), true)
-      );
-    });
-  }
-
-  function renderEnglishUnitList() {
-    const bundles = state.bundles.filter((b) => isEnglishSubject(b.subject));
-    dom.enUnitList.textContent = "";
-
-    if (bundles.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "empty-grade-note";
-      empty.textContent = "준비 중인 단원이에요.";
-      dom.enUnitList.appendChild(empty);
-      return;
-    }
-
-    const completedSet = new Set(getCompletedBundles());
-    bundles.forEach((bundle) => {
-      dom.enUnitList.appendChild(
-        createUnitButton(bundle, completedSet.has(bundle.id), false)
+      container.appendChild(
+        createUnitButton(bundle, completedSet.has(bundle.id), showOrder)
       );
     });
   }
@@ -412,10 +673,10 @@
 
     const title = document.createElement("span");
     title.className = "unit-btn-title";
-    const label = bundle.bundleLabel || `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
-    title.textContent = showOrder
-      ? `${bundle.unitOrder}. ${label}`
-      : label;
+    const label =
+      bundle.bundleLabel ||
+      `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
+    title.textContent = showOrder ? `${bundle.unitOrder}. ${label}` : label;
 
     const meta = document.createElement("span");
     meta.className = "unit-btn-meta";
@@ -469,67 +730,206 @@
       const found = state.bundles.find((b) => b.id === saved.bundleId);
       if (found) {
         const idx = Number(saved.questionIndex);
+        const expectedLen = Array.isArray(saved.sessionQuestionIds)
+          ? saved.sessionQuestionIds.length
+          : found.questions.length;
         const safeIdx =
-          Number.isInteger(idx) && idx >= 0 && idx < found.questions.length
-            ? idx
-            : 0;
-        return { bundle: found, questionIndex: safeIdx, hasSaved: true };
+          Number.isInteger(idx) && idx >= 0 && idx < expectedLen ? idx : 0;
+        return {
+          bundle: found,
+          questionIndex: safeIdx,
+          hasSaved: true,
+          savedSession: saved
+        };
       }
     }
 
     return {
       bundle: state.bundles[0],
       questionIndex: 0,
-      hasSaved: false
+      hasSaved: false,
+      savedSession: null
     };
   }
 
   function handleResumeClick() {
     if (state.bundles.length === 0) return;
-    const { bundle, questionIndex } = resolveResumeTarget();
-    startBundle(bundle, questionIndex);
+    const { bundle, questionIndex, savedSession } = resolveResumeTarget();
+    startBundle(bundle, questionIndex, savedSession);
   }
 
-  function startBundle(bundle, startIndex) {
+  function startBundle(bundle, startIndex, savedSession) {
     state.currentBundle = bundle;
-    state.questionIndex = startIndex;
     state.bundleFinalized = false;
 
-    saveLastSession(bundle.id, startIndex);
+    const restored = tryRestoreSessionQuestions(bundle, startIndex, savedSession);
+    if (restored) {
+      state.sessionQuestions = restored.questions;
+      state.firstTryResults = restored.firstTryResults;
+      state.questionIndex = startIndex;
+    } else {
+      state.sessionQuestions = buildSessionQuestionsWithAutoReview(bundle);
+      state.firstTryResults = [];
+      state.questionIndex = 0;
+    }
+
+    persistCurrentSession();
     updateResumeButton();
     showView("quiz");
     renderCurrentQuestion();
   }
 
-  function getTagPrefix(bundle) {
-    if (bundle.subject === "math") {
-      return `중${bundle.grade}`;
+  function tryRestoreSessionQuestions(bundle, startIndex, savedSession) {
+    if (
+      startIndex <= 0 ||
+      !savedSession ||
+      !Array.isArray(savedSession.sessionQuestionIds) ||
+      savedSession.sessionQuestionIds.length === 0
+    ) {
+      return null;
     }
-    return "영어";
+
+    const byId = new Map();
+    state.questions.forEach((q) => {
+      if (q && q.id) byId.set(String(q.id), q);
+    });
+
+    const bundleIdSet = new Set(bundle.questions.map((q) => String(q.id)));
+    const restoredList = [];
+    for (let i = 0; i < savedSession.sessionQuestionIds.length; i += 1) {
+      const qId = String(savedSession.sessionQuestionIds[i]);
+      const found = byId.get(qId);
+      if (!found) return null;
+      restoredList.push(
+        Object.assign({}, found, { _isMixedReview: !bundleIdSet.has(qId) })
+      );
+    }
+
+    if (startIndex >= restoredList.length) return null;
+
+    const savedResults = Array.isArray(savedSession.firstTryResults)
+      ? savedSession.firstTryResults.slice(0, restoredList.length)
+      : [];
+
+    return { questions: restoredList, firstTryResults: savedResults };
   }
 
-  function getQuizUnitTag(bundle) {
-    if (bundle.subject === "math") {
-      return `중${bundle.grade} · ${bundle.unitName}`;
+  /* 복습 대기열에서 최대 1~2문제를 묶음 앞부분에 자연스럽게 섞기 */
+  function buildSessionQuestionsWithAutoReview(bundle) {
+    const queue = getAutoReviewQueue().filter(
+      (item) => item && item.status === "복습 중" && item.questionId
+    );
+    const baseQuestions = bundle.questions.map((q) =>
+      Object.assign({}, q, { _isMixedReview: false })
+    );
+
+    if (queue.length === 0) {
+      return baseQuestions;
     }
-    if (bundle.unitName) {
-      return `영어 · ${bundle.unitName}`;
+
+    const byId = new Map();
+    state.questions.forEach((q) => {
+      if (q && q.id) byId.set(String(q.id), q);
+    });
+
+    const bundleIdSet = new Set(bundle.questions.map((q) => String(q.id)));
+    const candidates = [];
+    queue.forEach((item) => {
+      const q = byId.get(String(item.questionId));
+      if (q && !bundleIdSet.has(String(q.id))) {
+        candidates.push(q);
+      }
+    });
+
+    if (candidates.length === 0) {
+      return baseQuestions;
     }
-    return "영어 · 왕초보";
+
+    const targetSubject = getSubjectDisplayName(bundle.subject);
+    const sameSubject = candidates.filter(
+      (q) => getSubjectDisplayName(q.subject) === targetSubject
+    );
+    const pool = sameSubject.length > 0 ? sameSubject : candidates;
+    const picked = pool
+      .slice(0, 2)
+      .map((q) => Object.assign({}, q, { _isMixedReview: true }));
+
+    // 묶음 앞부분에 자연스럽게 섞어서 배치 (0번, 2번 위치 등)
+    const merged = [];
+    if (picked.length === 1) {
+      merged.push(picked[0], ...baseQuestions);
+    } else if (picked.length >= 2) {
+      merged.push(picked[0]);
+      if (baseQuestions.length > 0) {
+        merged.push(baseQuestions[0]);
+      }
+      merged.push(picked[1]);
+      merged.push(...baseQuestions.slice(1));
+    }
+    return merged;
+  }
+
+  function persistCurrentSession() {
+    if (!state.currentBundle) return;
+    saveLastSession({
+      bundleId: state.currentBundle.id,
+      questionIndex: state.questionIndex,
+      sessionQuestionIds: state.sessionQuestions.map((q) => String(q.id)),
+      firstTryResults: state.firstTryResults
+    });
+  }
+
+  function getTagPrefix(bundle) {
+    const subjectDisplay = getSubjectDisplayName(bundle.subject);
+    const gradeTag = formatGradeTag(subjectDisplay, bundle.grade);
+    if (isMathSubject(subjectDisplay)) {
+      return gradeTag || subjectDisplay;
+    }
+    if (gradeTag && gradeTag !== "왕초보") {
+      return `${subjectDisplay} · ${gradeTag}`;
+    }
+    return subjectDisplay;
+  }
+
+  function getQuizUnitTag(item) {
+    const subjectDisplay = getSubjectDisplayName(item.subject);
+    const gradeTag = formatGradeTag(subjectDisplay, item.grade);
+    const unitName = String(item.unitName || "").trim();
+
+    if (isMathSubject(subjectDisplay)) {
+      return gradeTag ? `${gradeTag} · ${unitName}` : `수학 · ${unitName}`;
+    }
+    if (unitName) {
+      return gradeTag && gradeTag !== "왕초보"
+        ? `${subjectDisplay} · ${gradeTag} · ${unitName}`
+        : `${subjectDisplay} · ${unitName}`;
+    }
+    return gradeTag ? `${subjectDisplay} · ${gradeTag}` : subjectDisplay;
   }
 
   function renderCurrentQuestion() {
     const bundle = state.currentBundle;
-    if (!bundle) return;
+    if (!bundle || state.sessionQuestions.length === 0) return;
 
-    const total = bundle.questions.length;
-    const question = bundle.questions[state.questionIndex];
+    const total = state.sessionQuestions.length;
+    const question = state.sessionQuestions[state.questionIndex];
 
     state.isHintOpen = false;
-    state.isAnswered = false;
+    state.hasFirstAttempt = false;
+    state.answerConfirmed = false;
+    state.isCooldownActive = false;
+    clearNextCooldownTimer();
     stopSpeechActivities();
 
-    dom.quizUnitTag.textContent = getQuizUnitTag(bundle);
+    if (question._isMixedReview) {
+      const subjectDisplay = getSubjectDisplayName(question.subject);
+      dom.quizUnitTag.textContent = `다시 만나는 문제 · ${subjectDisplay}`;
+      dom.quizUnitTag.classList.add("unit-tag-pink");
+    } else {
+      dom.quizUnitTag.textContent = getQuizUnitTag(question);
+      dom.quizUnitTag.classList.remove("unit-tag-pink");
+    }
+
     dom.quizStepText.textContent = `${state.questionIndex + 1} / ${total}`;
     renderStepDots(total, state.questionIndex);
 
@@ -540,7 +940,9 @@
       typeof question.pronunciation === "string" &&
       question.pronunciation.trim() !== ""
     ) {
-      const cleanPron = question.pronunciation.trim().replace(/^\((.+)\)$/, "$1");
+      const cleanPron = question.pronunciation
+        .trim()
+        .replace(/^\((.+)\)$/, "$1");
       dom.quizPronunciation.textContent = `(${cleanPron})`;
       dom.quizPronunciation.classList.remove("is-hidden");
     } else {
@@ -556,10 +958,13 @@
     dom.hintToggleLabel.textContent = "힌트 먼저 보기";
 
     dom.feedbackBox.classList.add("is-hidden");
+    dom.feedbackTitle.textContent = "같이 확인해 봤어요";
     dom.feedbackExplain.textContent = "";
+    dom.confirmGuideText.classList.add("is-hidden");
+    dom.nextQuestionBtn.disabled = false;
     resetGeminiStatus();
 
-    renderChoices(question);
+    renderShuffledChoices(question);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
@@ -578,19 +983,41 @@
     }
   }
 
-  function renderChoices(question) {
+  function shuffleArray(items) {
+    const arr = items.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  /* (c) 보기 순서 랜덤 섞기 (2지선다·3지선다 이상 모두 자동 대응) */
+  function renderShuffledChoices(question) {
     dom.choicesList.textContent = "";
     const choices = Array.isArray(question.choices) ? question.choices : [];
+    const origAnswerIdx = getAnswerIndex(question);
 
-    choices.forEach((choiceText, index) => {
+    const prepared = choices.map((text, idx) => ({
+      text,
+      isAnswer: idx === origAnswerIdx
+    }));
+    const shuffled = shuffleArray(prepared);
+
+    state.currentRenderedChoices = shuffled;
+    state.currentAnswerRenderedIdx = shuffled.findIndex((c) => c.isAnswer);
+
+    shuffled.forEach((choiceItem, renderedIdx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
-      btn.dataset.index = String(index);
+      btn.dataset.index = String(renderedIdx);
 
       const label = document.createElement("span");
       label.className = "choice-label";
-      label.textContent = choiceText;
+      label.textContent = choiceItem.text;
 
       const badge = document.createElement("span");
       badge.className = "choice-badge";
@@ -598,7 +1025,7 @@
 
       btn.appendChild(label);
       btn.appendChild(badge);
-      btn.addEventListener("click", () => handleChoiceSelect(index));
+      btn.addEventListener("click", () => handleChoiceSelect(renderedIdx));
 
       dom.choicesList.appendChild(btn);
     });
@@ -637,7 +1064,12 @@
     }
 
     const raw = typeof question.question === "string" ? question.question : "";
-    const quotePatterns = [/"([^"]+)"/g, /“([^”]+)”/g, /‘([^’]+)’/g, /'([^']+)'/g];
+    const quotePatterns = [
+      /"([^"]+)"/g,
+      /“([^”]+)”/g,
+      /‘([^’]+)’/g,
+      /'([^']+)'/g
+    ];
     for (let i = 0; i < quotePatterns.length; i += 1) {
       const regex = quotePatterns[i];
       let match = regex.exec(raw);
@@ -861,40 +1293,236 @@
     resetSttButton();
   }
 
-  function handleChoiceSelect(selectedIndex) {
-    if (state.isAnswered || !state.currentBundle) return;
-    state.isAnswered = true;
+  /* 선택 처리: 첫 시도 확인 + (d) 정답 직접 클릭 필수 + (b) 3초 숨고르기 */
+  function handleChoiceSelect(selectedRenderedIdx) {
+    if (state.answerConfirmed || !state.currentBundle) return;
 
-    const question = state.currentBundle.questions[state.questionIndex];
-    const answerIdx = getAnswerIndex(question);
+    const question = state.sessionQuestions[state.questionIndex];
+    if (!question) return;
+
+    const answerRenderedIdx = state.currentAnswerRenderedIdx;
+    const isAnswerClick = selectedRenderedIdx === answerRenderedIdx;
     const buttons = dom.choicesList.querySelectorAll(".choice-btn");
+
+    if (!state.hasFirstAttempt) {
+      state.hasFirstAttempt = true;
+      state.firstTryResults[state.questionIndex] = isAnswerClick;
+      persistCurrentSession();
+      processFirstAttemptForAutoReview(question, isAnswerClick);
+
+      dom.feedbackExplain.textContent = getQuestionExplanation(question);
+      updateReviewToggleButton(question.id);
+      resetGeminiStatus();
+
+      if (isAnswerClick) {
+        lockAndHighlightConfirmedAnswer(buttons, answerRenderedIdx);
+      } else {
+        // 첫 선택이 정답과 다를 때: 정답 보기를 직접 한 번 더 눌러 확인하도록 유도
+        buttons.forEach((btn, idx) => {
+          const badge = btn.querySelector(".choice-badge");
+          if (idx === answerRenderedIdx) {
+            btn.disabled = false;
+            btn.classList.add("is-confirm-target");
+            if (badge) {
+              badge.textContent = "";
+              const pill = document.createElement("span");
+              pill.className = "choice-confirm-pill";
+              pill.textContent = "눌러 확인";
+              badge.appendChild(pill);
+            }
+          } else {
+            btn.disabled = true;
+            if (idx === selectedRenderedIdx) {
+              btn.classList.add("is-tapped-other");
+            }
+          }
+        });
+
+        state.answerConfirmed = false;
+        dom.feedbackTitle.textContent = "다시 한 번 볼게요";
+        dom.confirmGuideText.textContent = "정답을 직접 눌러 확인해요";
+        dom.confirmGuideText.classList.remove("is-hidden");
+        dom.nextQuestionBtn.disabled = true;
+        dom.nextQuestionBtn.textContent = "정답을 직접 눌러 확인해요";
+        dom.feedbackBox.classList.remove("is-hidden");
+        dom.feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      return;
+    }
+
+    // 첫 선택 이후 정답 확인 클릭 처리
+    if (isAnswerClick) {
+      lockAndHighlightConfirmedAnswer(buttons, answerRenderedIdx);
+    }
+  }
+
+  function lockAndHighlightConfirmedAnswer(buttons, answerRenderedIdx) {
+    state.answerConfirmed = true;
 
     buttons.forEach((btn, idx) => {
       btn.disabled = true;
-      const badge = btn.querySelector(".choice-badge");
-
-      if (idx === answerIdx) {
+      btn.classList.remove("is-confirm-target");
+      if (idx === answerRenderedIdx) {
         btn.classList.add("is-key-choice");
+        const badge = btn.querySelector(".choice-badge");
         if (badge) {
+          badge.textContent = "";
           badge.appendChild(createSoftCheckSvg());
         }
-      } else if (idx === selectedIndex) {
-        btn.classList.add("is-tapped-other");
       }
     });
 
-    dom.feedbackExplain.textContent = getQuestionExplanation(question);
-    const isLast =
-      state.questionIndex >= state.currentBundle.questions.length - 1;
-    dom.nextQuestionBtn.textContent = isLast ? "다 확인했어요" : "다음 한 문제";
-    updateReviewToggleButton(question.id);
+    dom.feedbackTitle.textContent = "같이 확인해 봤어요";
+    dom.confirmGuideText.classList.add("is-hidden");
     dom.feedbackBox.classList.remove("is-hidden");
-    resetGeminiStatus();
-
+    startNextButtonCooldown();
     dom.feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  /* 직접 체크하는 '다시 보기' 기능 (localStorage 전용, GAS 전송 없음) */
+  function startNextButtonCooldown() {
+    clearNextCooldownTimer();
+    const isLast =
+      state.questionIndex >= state.sessionQuestions.length - 1;
+    const readyLabel = isLast ? "다 확인했어요" : "다음 한 문제";
+
+    let remaining = COOLDOWN_SECONDS;
+    state.isCooldownActive = true;
+    dom.nextQuestionBtn.disabled = true;
+    dom.nextQuestionBtn.textContent = `${readyLabel} (${remaining}...)`;
+
+    state.cooldownTimerId = window.setInterval(() => {
+      remaining -= 1;
+      if (remaining > 0) {
+        dom.nextQuestionBtn.textContent = `${readyLabel} (${remaining}...)`;
+      } else {
+        clearNextCooldownTimer();
+        state.isCooldownActive = false;
+        dom.nextQuestionBtn.disabled = false;
+        dom.nextQuestionBtn.textContent = readyLabel;
+      }
+    }, 1000);
+  }
+
+  function clearNextCooldownTimer() {
+    if (state.cooldownTimerId !== null) {
+      window.clearInterval(state.cooldownTimerId);
+      state.cooldownTimerId = null;
+    }
+    state.isCooldownActive = false;
+  }
+
+  /* 1. 자동 반복 복습 루프 (localStorage + GAS review_upsert) */
+  function processFirstAttemptForAutoReview(question, isFirstChoiceMatch) {
+    if (!question || !question.id) return;
+
+    const qId = String(question.id);
+    const today = getLocalDateString();
+    const queue = getAutoReviewQueue();
+    const existingIdx = queue.findIndex((item) => item.questionId === qId);
+
+    if (!isFirstChoiceMatch) {
+      const entry = {
+        questionId: qId,
+        subject: getSubjectDisplayName(question.subject),
+        unit: getQuestionUnitLabel(question),
+        summary: makeQuestionSummary(question.question),
+        streak: 0,
+        lastCorrectDate: "",
+        status: "복습 중"
+      };
+
+      if (existingIdx >= 0) {
+        queue[existingIdx] = entry;
+      } else {
+        queue.push(entry);
+      }
+      saveAutoReviewQueue(queue);
+
+      enqueueAndSendLog({
+        action: "review_upsert",
+        date: today,
+        subject: entry.subject,
+        unit: entry.unit,
+        questionId: entry.questionId,
+        summary: entry.summary,
+        streak: 0,
+        status: "복습 중"
+      });
+      return;
+    }
+
+    // 첫 시도에 정답인 경우: 복습 대기 중인 문제만 streak 갱신 및 졸업 판정
+    if (existingIdx < 0) return;
+    const existing = queue[existingIdx];
+    if (!existing || existing.status !== "복습 중") return;
+
+    const prevStreak = Number(existing.streak) || 0;
+    const subjectName = getSubjectDisplayName(
+      existing.subject || question.subject
+    );
+    const unitLabel = existing.unit || getQuestionUnitLabel(question);
+    const summaryText =
+      existing.summary || makeQuestionSummary(question.question);
+
+    if (existing.lastCorrectDate === today) {
+      // 같은 날 여러 번 맞춰도 streak는 최대 1만 유지
+      if (prevStreak === 0) {
+        existing.streak = 1;
+        existing.status = "복습 중";
+        saveAutoReviewQueue(queue);
+
+        enqueueAndSendLog({
+          action: "review_upsert",
+          date: today,
+          subject: subjectName,
+          unit: unitLabel,
+          questionId: qId,
+          summary: summaryText,
+          streak: 1,
+          status: "복습 중"
+        });
+      }
+      return;
+    }
+
+    if (prevStreak >= 1) {
+      // 서로 다른 날짜 2회 연속 첫 시도 정답 -> 졸업 처리 후 대기열 제거
+      queue.splice(existingIdx, 1);
+      saveAutoReviewQueue(queue);
+
+      enqueueAndSendLog({
+        action: "review_upsert",
+        date: today,
+        subject: subjectName,
+        unit: unitLabel,
+        questionId: qId,
+        summary: summaryText,
+        streak: 2,
+        status: "졸업"
+      });
+    } else {
+      existing.streak = 1;
+      existing.lastCorrectDate = today;
+      existing.status = "복습 중";
+      existing.subject = subjectName;
+      existing.unit = unitLabel;
+      existing.summary = summaryText;
+      saveAutoReviewQueue(queue);
+
+      enqueueAndSendLog({
+        action: "review_upsert",
+        date: today,
+        subject: subjectName,
+        unit: unitLabel,
+        questionId: qId,
+        summary: summaryText,
+        streak: 1,
+        status: "복습 중"
+      });
+    }
+  }
+
+  /* 직접 체크하는 '다시 보기' 기능 (stepQuizReviewIds, GAS 전송 없음) */
   function getValidReviewQuestions() {
     const savedIds = getReviewIds();
     if (savedIds.length === 0 || state.questions.length === 0) return [];
@@ -927,14 +1555,15 @@
 
   function updateReviewToggleButton(questionId) {
     if (!dom.reviewToggleBtn) return;
-    const isSaved = Boolean(questionId) && getReviewIds().includes(String(questionId));
+    const isSaved =
+      Boolean(questionId) && getReviewIds().includes(String(questionId));
     dom.reviewToggleBtn.classList.toggle("is-saved", isSaved);
     dom.reviewToggleBtn.setAttribute("aria-pressed", String(isSaved));
   }
 
   function handleReviewToggleClick() {
     if (!state.currentBundle) return;
-    const question = state.currentBundle.questions[state.questionIndex];
+    const question = state.sessionQuestions[state.questionIndex];
     if (!question || !question.id) return;
 
     const qId = String(question.id);
@@ -953,6 +1582,7 @@
   function startReviewMode() {
     state.reviewItems = getValidReviewQuestions();
     state.reviewIndex = 0;
+    clearNextCooldownTimer();
     stopSpeechActivities();
     showView("review");
     renderCurrentReviewQuestion();
@@ -980,11 +1610,7 @@
     dom.reviewCard.classList.remove("is-hidden");
 
     const q = state.reviewItems[state.reviewIndex];
-    dom.reviewUnitTag.textContent = getQuizUnitTag({
-      subject: q.subject,
-      grade: q.grade,
-      unitName: q.unitName
-    });
+    dom.reviewUnitTag.textContent = getQuizUnitTag(q);
     dom.reviewStepText.textContent = `${state.reviewIndex + 1} / ${total}`;
     renderStepDots(total, state.reviewIndex, dom.reviewStepDots);
 
@@ -1116,7 +1742,7 @@
 
   async function handleGeminiClick() {
     if (!state.currentBundle) return;
-    const question = state.currentBundle.questions[state.questionIndex];
+    const question = state.sessionQuestions[state.questionIndex];
     if (!question) return;
 
     const promptText = buildGeminiPrompt(question);
@@ -1171,12 +1797,18 @@
   }
 
   function handleNextQuestion() {
-    if (!state.currentBundle || !state.isAnswered) return;
+    if (
+      !state.currentBundle ||
+      !state.answerConfirmed ||
+      state.isCooldownActive
+    ) {
+      return;
+    }
 
     const nextIndex = state.questionIndex + 1;
-    if (nextIndex < state.currentBundle.questions.length) {
+    if (nextIndex < state.sessionQuestions.length) {
       state.questionIndex = nextIndex;
-      saveLastSession(state.currentBundle.id, nextIndex);
+      persistCurrentSession();
       updateResumeButton();
       renderCurrentQuestion();
       return;
@@ -1188,13 +1820,39 @@
   function finalizeBundle() {
     if (!state.currentBundle || state.bundleFinalized) return;
     state.bundleFinalized = true;
+    clearNextCooldownTimer();
     stopSpeechActivities();
     resetGeminiStatus();
 
     const bundle = state.currentBundle;
-    const updatedStamps = incrementLeafStamps();
-    markBundleCompleted(bundle.id);
-    saveLastSession(bundle.id, 0);
+    const totalCount = state.sessionQuestions.length;
+    const firstTryCount = state.sessionQuestions.reduce(
+      (sum, _, idx) => sum + (state.firstTryResults[idx] === true ? 1 : 0),
+      0
+    );
+    const firstTryPass = `${firstTryCount}/${totalCount}`;
+
+    const alreadyClaimed = getCompletedBundles().includes(bundle.id);
+    if (!alreadyClaimed) {
+      const updatedStamps = incrementLeafStamps();
+      markBundleCompleted(bundle.id);
+      dom.completeTitle.textContent = "잎사귀 스탬프 +1";
+      dom.completeTotalStamps.textContent = `지금까지 모은 잎사귀 ${updatedStamps}개`;
+      dom.completeQuietNote.textContent = "완료 표시가 기록돼요";
+    } else {
+      const currentStamps = getLeafStamps();
+      dom.completeTitle.textContent = "가볍게 다시 복습했어요!";
+      dom.completeTotalStamps.textContent = `지금까지 모은 잎사귀 ${currentStamps}개`;
+      dom.completeQuietNote.textContent =
+        "이미 받은 잎사귀예요, 가볍게 다시 복습했어요!";
+    }
+
+    saveLastSession({
+      bundleId: bundle.id,
+      questionIndex: 0,
+      sessionQuestionIds: [],
+      firstTryResults: []
+    });
 
     renderStampCount();
     renderHomeLists();
@@ -1204,15 +1862,15 @@
     dom.completeUnitLabel.textContent =
       bundle.bundleLabel ||
       `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`;
-    dom.completeTotalStamps.textContent = `지금까지 모은 잎사귀 ${updatedStamps}개`;
     showView("complete");
     window.scrollTo({ top: 0, behavior: "auto" });
 
-    const logEntry = createCompletionLog(bundle);
+    const logEntry = createCompletionLog(bundle, firstTryPass);
     enqueueAndSendLog(logEntry);
   }
 
   function returnToHome() {
+    clearNextCooldownTimer();
     stopSpeechActivities();
     resetGeminiStatus();
     renderReviewHomeCard();
@@ -1241,15 +1899,17 @@
     dom.homeStampCount.textContent = String(getLeafStamps());
   }
 
-  /* 완료 기록 생성 및 전송 / 오프라인 재전송 */
-  function createCompletionLog(bundle) {
+  /* Google Apps Script 전송 (complete / review_upsert) 및 오프라인 재전송 */
+  function createCompletionLog(bundle, firstTryPass) {
     return {
+      action: "complete",
       date: getLocalDateString(),
-      subject: isEnglishSubject(bundle.subject) ? "영어" : "수학",
+      subject: getSubjectDisplayName(bundle.subject),
       unit:
         bundle.bundleLabel ||
         `${bundle.unitName} (${bundle.startNum}~${bundle.endNum}번)`,
-      status: "완료"
+      status: "완료",
+      firstTryPass: String(firstTryPass || "0/0")
     };
   }
 
@@ -1262,11 +1922,26 @@
   }
 
   function sanitizeLogPayload(entry) {
+    if (entry && entry.action === "review_upsert") {
+      return {
+        action: "review_upsert",
+        date: String(entry.date || getLocalDateString()),
+        subject: getSubjectDisplayName(entry.subject),
+        unit: String(entry.unit || ""),
+        questionId: String(entry.questionId || ""),
+        summary: makeQuestionSummary(entry.summary || ""),
+        streak: Number.isFinite(Number(entry.streak)) ? Number(entry.streak) : 0,
+        status: entry.status === "졸업" ? "졸업" : "복습 중"
+      };
+    }
+
     return {
-      date: String(entry.date || getLocalDateString()),
-      subject: entry.subject === "영어" ? "영어" : "수학",
-      unit: String(entry.unit || ""),
-      status: "완료"
+      action: "complete",
+      date: String((entry && entry.date) || getLocalDateString()),
+      subject: getSubjectDisplayName(entry && entry.subject),
+      unit: String((entry && entry.unit) || ""),
+      status: "완료",
+      firstTryPass: String((entry && entry.firstTryPass) || "0/0")
     };
   }
 
@@ -1373,8 +2048,8 @@
     return readStorageJson(STORAGE_KEYS.lastSession, null);
   }
 
-  function saveLastSession(bundleId, questionIndex) {
-    writeStorageJson(STORAGE_KEYS.lastSession, { bundleId, questionIndex });
+  function saveLastSession(sessionData) {
+    writeStorageJson(STORAGE_KEYS.lastSession, sessionData);
   }
 
   function getCompletedBundles() {
@@ -1435,38 +2110,74 @@
     writeStorageJson(STORAGE_KEYS.reviewIds, clean);
   }
 
+  function getAutoReviewQueue() {
+    const list = readStorageJson(STORAGE_KEYS.autoReviewQueue, []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function saveAutoReviewQueue(list) {
+    writeStorageJson(STORAGE_KEYS.autoReviewQueue, Array.isArray(list) ? list : []);
+  }
+
   /* 인라인 SVG 생성 */
-  function createArrowSvg() {
+  function createSvgBase(width, height) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("width", "20");
-    svg.setAttribute("height", "20");
+    svg.setAttribute("width", String(width));
+    svg.setAttribute("height", String(height));
     svg.setAttribute("fill", "none");
     svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-width", "2.1");
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
+    return svg;
+  }
 
+  function createSvgPath(d) {
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", "M9 6l6 6-6 6");
-    svg.appendChild(path);
+    path.setAttribute("d", d);
+    return path;
+  }
+
+  function createSubjectIconSvg(iconType) {
+    const svg = createSvgBase(20, 20);
+    if (iconType === "math") {
+      svg.appendChild(createSvgPath("M7 7h10"));
+      svg.appendChild(createSvgPath("M12 4v6"));
+      svg.appendChild(createSvgPath("M7 16h10"));
+      return svg;
+    }
+    if (iconType === "english") {
+      svg.appendChild(createSvgPath("M4 6h16"));
+      svg.appendChild(createSvgPath("M7 12h10"));
+      svg.appendChild(createSvgPath("M9 18h6"));
+      return svg;
+    }
+    svg.appendChild(
+      createSvgPath(
+        "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"
+      )
+    );
+    return svg;
+  }
+
+  function createChevronSvg() {
+    const svg = createSvgBase(22, 22);
+    svg.appendChild(createSvgPath("M6 9l6 6 6-6"));
+    return svg;
+  }
+
+  function createArrowSvg() {
+    const svg = createSvgBase(20, 20);
+    svg.appendChild(createSvgPath("M9 6l6 6-6 6"));
     return svg;
   }
 
   function createSoftCheckSvg() {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("width", "22");
-    svg.setAttribute("height", "22");
-    svg.setAttribute("fill", "none");
+    const svg = createSvgBase(22, 22);
     svg.setAttribute("stroke", "#5C4B43");
     svg.setAttribute("stroke-width", "2.4");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
-
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", "M20 6L9 17l-5-5");
-    svg.appendChild(path);
+    svg.appendChild(createSvgPath("M20 6L9 17l-5-5"));
     return svg;
   }
 })();
