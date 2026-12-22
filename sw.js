@@ -1,4 +1,4 @@
-const CACHE_NAME = "step-quiz-kr-v7";
+const CACHE_NAME = "step-quiz-kr-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -13,7 +13,15 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) =>
+        Promise.all(
+          APP_SHELL.map((url) =>
+            cache
+              .add(new Request(url, { cache: "no-cache" }))
+              .catch(() => cache.add(url))
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -44,57 +52,45 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  const isQuestionsJson =
-    url.pathname.endsWith("/questions.json") ||
-    url.pathname === "questions.json";
+  event.respondWith(networkFirst(request));
+});
 
-  if (isQuestionsJson) {
-    event.respondWith(networkFirst(request, { cache: "no-cache" }));
-    return;
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  let networkResponse = null;
+
+  try {
+    const networkRequest = new Request(request.url, { cache: "no-cache" });
+    networkResponse = await fetch(networkRequest);
+    if (networkResponse && networkResponse.ok) {
+      await cache.put(request, networkResponse.clone());
+      return networkResponse;
+    }
+    if (networkResponse && networkResponse.status < 500) {
+      return networkResponse;
+    }
+  } catch (_) {
+    // 오프라인 또는 네트워크 연결이 불안정할 때만 캐시를 사용합니다.
+  }
+
+  const cached =
+    (await cache.match(request)) ||
+    (await cache.match(request, { ignoreSearch: true }));
+  if (cached) {
+    return cached;
   }
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      networkFirst(request).catch(() => caches.match("./index.html"))
-    );
-    return;
+    const shellFallback =
+      (await cache.match("./index.html")) || (await cache.match("./"));
+    if (shellFallback) {
+      return shellFallback;
+    }
   }
 
-  event.respondWith(staleWhileRevalidate(request));
-});
-
-async function networkFirst(request, fetchOptions) {
-  const cache = await caches.open(CACHE_NAME);
-  try {
-    const networkRequest = fetchOptions
-      ? new Request(request.url, fetchOptions)
-      : request;
-    const response = await fetch(networkRequest);
-    if (response && response.ok) {
-      await cache.put(request, response.clone());
-    }
-    return response;
-  } catch (err) {
-    const cached = await cache.match(request);
-    if (cached) {
-      return cached;
-    }
-    throw err;
+  if (networkResponse) {
+    return networkResponse;
   }
-}
 
-async function staleWhileRevalidate(request) {
-  const cache = await caches.open(CACHE_NAME);
-  const cached = await cache.match(request);
-
-  const networkPromise = fetch(request)
-    .then((response) => {
-      if (response && response.ok) {
-        cache.put(request, response.clone());
-      }
-      return response;
-    })
-    .catch(() => cached);
-
-  return cached || networkPromise;
+  return Response.error();
 }

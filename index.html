@@ -7,6 +7,7 @@
   <meta name="description" content="부담 없이 하루 한 묶음씩 확인하는 무료 기초 퀴즈">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta http-equiv="Cache-Control" content="no-cache">
   <title>기초 한걸음 퀴즈</title>
 
   <link rel="manifest" href="./manifest.json">
@@ -427,6 +428,34 @@
     </section>
   </div>
 
+  <script>
+    (function () {
+      if (!("serviceWorker" in navigator)) return;
+      var reloadGuardKey = "stepQuizSwReloadAt";
+      var hadController = Boolean(navigator.serviceWorker.controller);
+      var reloading = false;
+
+      window.__stepQuizTriggerSwReload = function () {
+        if (reloading) return;
+        var now = Date.now();
+        try {
+          var prev = parseInt(sessionStorage.getItem(reloadGuardKey) || "0", 10);
+          if (Number.isFinite(prev) && now - prev < 15000) return;
+          sessionStorage.setItem(reloadGuardKey, String(now));
+        } catch (_) {}
+        reloading = true;
+        window.location.reload();
+      };
+
+      if (!window.__stepQuizSwListenerAttached) {
+        window.__stepQuizSwListenerAttached = true;
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (!hadController) return;
+          window.__stepQuizTriggerSwReload();
+        });
+      }
+    })();
+  </script>
   <script src="./app.js" defer></script>
 </body>
 </html>

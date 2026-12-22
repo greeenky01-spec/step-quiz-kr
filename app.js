@@ -32,6 +32,8 @@
     역사: "역사"
   };
 
+  const SW_RELOAD_GUARD_KEY = "stepQuizSwReloadAt";
+
   const STORAGE_KEYS = {
     stamps: "stepQuizLeafStamps",
     roundLeaves: "stepQuizRoundLeaves",
@@ -40,6 +42,7 @@
     rewardConfig: "stepQuizRewardConfig",
     rewardRequested: "stepQuizRewardRequested",
     claimedTotalGoals: "stepQuizClaimedTotalGoals",
+    resetVersion: "stepQuizResetVersion",
     lastSession: "stepQuizLastSession",
     completedBundles: "stepQuizCompletedBundles",
     pendingLogs: "pendingLogs",
@@ -67,6 +70,10 @@
     bundleFinalized: false,
     isFlushingLogs: false,
     pendingFlushRequested: false,
+    isSyncingServer: false,
+    pendingSyncRequested: false,
+    swRegistration: null,
+    isReloadingForSwUpdate: false,
     currentSpeechText: "",
     reviewSpeechText: "",
     reviewItems: [],
@@ -88,7 +95,7 @@
     bindEvents();
     renderStampCount();
     registerServiceWorker();
-    syncWithServerOnStartup();
+    syncWithServer();
     loadQuestions();
   }
 
@@ -213,22 +220,81 @@
     });
 
     window.addEventListener("online", () => {
-      flushPendingLogs();
+      syncWithServer();
     });
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
-        flushPendingLogs();
+        checkForServiceWorkerUpdate();
+        syncWithServer();
       }
     });
   }
 
+  function triggerSwAutoReload() {
+    if (typeof window.__stepQuizTriggerSwReload === "function") {
+      window.__stepQuizTriggerSwReload();
+      return;
+    }
+    if (state.isReloadingForSwUpdate) {
+      return;
+    }
+
+    const now = Date.now();
+    try {
+      const prev = Number.parseInt(
+        sessionStorage.getItem(SW_RELOAD_GUARD_KEY) || "0",
+        10
+      );
+      if (Number.isFinite(prev) && now - prev < 15000) {
+        return;
+      }
+      sessionStorage.setItem(SW_RELOAD_GUARD_KEY, String(now));
+    } catch (_) {
+      // sessionStorage가 제한된 환경에서도 메모리 플래그로 무한 새로고침을 방지합니다.
+    }
+
+    state.isReloadingForSwUpdate = true;
+    window.location.reload();
+  }
+
+  function checkForServiceWorkerUpdate() {
+    if (
+      state.swRegistration &&
+      typeof state.swRegistration.update === "function"
+    ) {
+      state.swRegistration.update().catch(() => {
+        // 오프라인 상태에서도 앱 동작에는 영향을 주지 않습니다.
+      });
+    }
+  }
+
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {
-        // 오프라인 또는 미지원 환경에서도 앱은 정상 동작합니다.
+
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    if (!window.__stepQuizSwListenerAttached) {
+      window.__stepQuizSwListenerAttached = true;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController) {
+          return;
+        }
+        triggerSwAutoReload();
       });
+    }
+
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("./sw.js", { updateViaCache: "none" })
+        .then((registration) => {
+          state.swRegistration = registration;
+          registration.update().catch(() => {
+            // 업데이트 확인 중 네트워크 오류가 나도 조용히 넘어갑니다.
+          });
+        })
+        .catch(() => {
+          // 오프라인 또는 미지원 환경에서도 앱은 정상 동작합니다.
+        });
     });
   }
 
@@ -1970,13 +2036,8 @@
     });
   }
 
-  function handleResetQueryIfNeeded() {
+  function clearAppLocalStorageKeys() {
     try {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("reset") !== "1") {
-        return false;
-      }
-
       const keysToRemove = [];
       for (let i = 0; i < localStorage.length; i += 1) {
         const key = localStorage.key(i);
@@ -1990,7 +2051,42 @@
       keysToRemove.forEach((key) => {
         localStorage.removeItem(key);
       });
+    } catch (_) {
+      // 저장소 접근 제한 시에도 정상 진행합니다.
+    }
+  }
 
+  function resetInMemoryQuizState() {
+    clearNextCooldownTimer();
+    stopSpeechActivities();
+    resetGeminiStatus();
+    resetQuestionVisual(dom.questionVisual);
+    resetQuestionVisual(dom.reviewQuestionVisual);
+
+    state.expandedSubjects.clear();
+    state.selectedGradesBySubject = {};
+    state.currentBundle = null;
+    state.sessionQuestions = [];
+    state.firstTryResults = [];
+    state.questionIndex = 0;
+    state.currentRenderedChoices = [];
+    state.currentAnswerRenderedIdx = -1;
+    state.hasFirstAttempt = false;
+    state.answerConfirmed = false;
+    state.isHintOpen = false;
+    state.bundleFinalized = false;
+    state.reviewItems = [];
+    state.reviewIndex = 0;
+  }
+
+  function handleResetQueryIfNeeded() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("reset") !== "1") {
+        return false;
+      }
+
+      clearAppLocalStorageKeys();
       window.location.replace(window.location.pathname);
       return true;
     } catch (_) {
@@ -2209,14 +2305,55 @@
     }
   }
 
-  async function syncWithServerOnStartup() {
-    await flushPendingLogs();
-    await syncStateFromAppsScript();
+  async function syncWithServer() {
+    if (state.isSyncingServer) {
+      state.pendingSyncRequested = true;
+      return;
+    }
+
+    state.isSyncingServer = true;
+    try {
+      do {
+        state.pendingSyncRequested = false;
+
+        if (getPendingLogs().length > 0) {
+          const initialData = await fetchAppsScriptState();
+          if (initialData && isResetVersionAhead(initialData)) {
+            applyAppsScriptState(initialData);
+            continue;
+          }
+
+          await flushPendingLogs();
+          const latestData = await fetchAppsScriptState();
+          if (latestData) {
+            applyAppsScriptState(latestData);
+          }
+          continue;
+        }
+
+        const data = await fetchAppsScriptState();
+        if (data) {
+          applyAppsScriptState(data);
+        }
+      } while (state.pendingSyncRequested);
+    } finally {
+      state.isSyncingServer = false;
+    }
   }
 
-  async function syncStateFromAppsScript() {
+  function isResetVersionAhead(data) {
+    if (!data || data.ok !== true) return false;
+    const serverResetVersion = parseOptionalNonNegativeInt(data.resetVersion);
+    if (serverResetVersion === null) return false;
+    const storedResetVersionRaw = getStoredResetVersionRaw();
+    const prevResetVersion =
+      storedResetVersionRaw !== null ? storedResetVersionRaw : 0;
+    return serverResetVersion > prevResetVersion;
+  }
+
+  async function fetchAppsScriptState() {
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
-      return;
+      return null;
     }
 
     try {
@@ -2225,12 +2362,38 @@
         cache: "no-store"
       });
       if (!response.ok) {
-        return;
+        return null;
       }
 
       const data = await response.json();
       if (!data || data.ok !== true) {
-        return;
+        return null;
+      }
+
+      return data;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function applyAppsScriptState(data) {
+    try {
+      const serverResetVersion = parseOptionalNonNegativeInt(data.resetVersion);
+      const storedResetVersionRaw = getStoredResetVersionRaw();
+      const prevResetVersion =
+        storedResetVersionRaw !== null ? storedResetVersionRaw : 0;
+      const resetTriggered =
+        serverResetVersion !== null && serverResetVersion > prevResetVersion;
+
+      if (resetTriggered) {
+        clearAppLocalStorageKeys();
+        resetInMemoryQuizState();
+        setResetVersion(serverResetVersion);
+      } else if (
+        serverResetVersion !== null &&
+        storedResetVersionRaw === null
+      ) {
+        setResetVersion(serverResetVersion);
       }
 
       const storedConfig = getRewardConfig();
@@ -2251,22 +2414,25 @@
       saveRewardConfig(nextConfig);
 
       const prevRound = getRewardRound();
-      const roundAdvanced = serverRound > prevRound;
+      const roundAdvanced = !resetTriggered && serverRound > prevRound;
       if (roundAdvanced) {
         setRoundLeaves(0);
         setRewardRound(serverRound);
         clearRewardRequested();
-      } else if (localStorage.getItem(STORAGE_KEYS.rewardRound) === null) {
+      } else if (
+        resetTriggered ||
+        localStorage.getItem(STORAGE_KEYS.rewardRound) === null
+      ) {
         setRewardRound(serverRound);
       }
 
-      const hasPendingComplete = getPendingLogs().some(
-        (entry) => entry && entry.action === "complete"
-      );
+      const hasPendingComplete =
+        !resetTriggered &&
+        getPendingLogs().some((entry) => entry && entry.action === "complete");
 
       const serverRoundLeaves = parseOptionalNonNegativeInt(data.roundLeaves);
       if (serverRoundLeaves !== null) {
-        if (roundAdvanced || !hasPendingComplete) {
+        if (resetTriggered || roundAdvanced || !hasPendingComplete) {
           setRoundLeaves(serverRoundLeaves);
         } else {
           setRoundLeaves(Math.max(getRoundLeaves(), serverRoundLeaves));
@@ -2276,7 +2442,7 @@
       const serverTotalLeaves = parseOptionalNonNegativeInt(data.totalLeaves);
       if (serverTotalLeaves !== null) {
         setLeafStamps(
-          hasPendingComplete
+          !resetTriggered && hasPendingComplete
             ? Math.max(getLeafStamps(), serverTotalLeaves)
             : serverTotalLeaves
         );
@@ -2285,13 +2451,26 @@
       const serverTodayLeaves = parseOptionalNonNegativeInt(data.todayLeaves);
       if (serverTodayLeaves !== null) {
         setTodayLeaves(
-          hasPendingComplete
+          !resetTriggered && hasPendingComplete
             ? Math.max(getTodayLeaves(), serverTodayLeaves)
             : serverTodayLeaves
         );
       }
 
       renderStampCount();
+
+      if (resetTriggered) {
+        renderHomeLists();
+        renderReviewHomeCard();
+        updateResumeButton();
+        if (dom.homeView && !dom.homeView.classList.contains("is-active")) {
+          showView("home");
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+        if (state.questions.length > 0) {
+          loadQuestions();
+        }
+      }
     } catch (_) {
       // 오프라인이나 일시적 네트워크 문제에서는 localStorage 값을 그대로 유지합니다.
     }
@@ -2604,6 +2783,25 @@
       }
     });
     writeStorageJson(STORAGE_KEYS.claimedTotalGoals, Array.from(existing));
+  }
+
+  function getStoredResetVersionRaw() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.resetVersion);
+      return parseOptionalNonNegativeInt(raw);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function setResetVersion(versionNum) {
+    const next = toNonNegativeInt(versionNum, 0);
+    try {
+      localStorage.setItem(STORAGE_KEYS.resetVersion, String(next));
+    } catch (_) {
+      // 저장 공간 제한 시에도 화면에는 안전하게 반영합니다.
+    }
+    return next;
   }
 
   function getLastSession() {
