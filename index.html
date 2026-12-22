@@ -41,11 +41,11 @@
           <h1 class="brand-title">기초 한걸음 퀴즈</h1>
         </div>
 
-        <div class="stamp-pill" aria-label="누적 잎사귀 스탬프">
+        <div class="stamp-pill" aria-label="이번 회차 잎사귀 스탬프">
           <svg class="leaf-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
             <path d="M17.5 3.5C11.5 3.5 6 8.2 6 14.5c0 2 .6 3.7 1.6 5.1-.4.6-.9 1.2-1.5 1.7a.75.75 0 1 0 1 1.1c.7-.6 1.3-1.3 1.8-2.1 1.2.8 2.6 1.2 4.1 1.2 4.7 0 8.5-3.8 8.5-8.5 0-3.2-1-6.5-4-9.5z"/>
           </svg>
-          <span>잎사귀 <strong id="home-stamp-count">0</strong></span>
+          <span>잎사귀 <strong id="home-stamp-count">0 / 20</strong></span>
         </div>
       </header>
 
@@ -84,6 +84,48 @@
         </div>
         <p class="speech-bubble home-intro">하루에 5문제씩, 내 속도로 천천히 확인해요.</p>
       </div>
+
+      <!-- 이중 진행 바 (단기 20 / 누적 50·100) -->
+      <section class="progress-card" aria-label="잎사귀 진행 현황">
+        <div class="progress-row">
+          <div class="progress-label-row">
+            <span id="short-goal-label" class="progress-label">이번 회차 (1회차)</span>
+            <span id="short-progress-text" class="progress-value">0 / 20</span>
+          </div>
+          <div id="short-progress-track" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+            <div id="short-progress-fill" class="progress-fill progress-fill-sage"></div>
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <div class="progress-label-row">
+            <span class="progress-label">누적 잎사귀</span>
+            <span id="total-progress-text" class="progress-value">0 / 50</span>
+          </div>
+          <div id="total-progress-track" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0">
+            <div id="total-progress-fill" class="progress-fill progress-fill-butter"></div>
+          </div>
+        </div>
+
+        <p id="daily-cap-note" class="daily-cap-note">오늘 적립 0 / 2개</p>
+      </section>
+
+      <!-- 보상 수령 안내 카드 (목표 도달 시에만 표시) -->
+      <section id="reward-card" class="reward-card is-hidden" aria-live="polite">
+        <div class="reward-card-head">
+          <span class="reward-star-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 2.5l2.3 5.5 5.9.5-4.5 3.9 1.4 5.8-5.1-3.1-5.1 3.1 1.4-5.8-4.5-3.9 5.9-.5L12 2.5z"/>
+            </svg>
+          </span>
+          <div class="reward-copy">
+            <p id="reward-card-title" class="reward-card-title">목표 잎사귀를 모았어요!</p>
+            <p id="reward-card-desc" class="reward-card-desc">잘 모은 잎사귀 소식을 전해 볼까요?</p>
+          </div>
+        </div>
+        <button id="reward-claim-btn" type="button" class="btn-soft-pink">아빠한테 알리기</button>
+        <p id="reward-share-note" class="reward-share-note is-hidden"></p>
+      </section>
 
       <section id="load-notice" class="notice-card is-hidden" aria-live="polite">
         <p id="load-notice-text" class="notice-text">문제를 불러오는 중이에요.</p>

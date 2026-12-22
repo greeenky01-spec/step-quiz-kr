@@ -1,0 +1,98 @@
+name: Validate questions.json
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-questions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate questions.json schema, answers, safety, and SVGs
+        run: |
+          node -e '
+            const fs = require("fs");
+            const raw = fs.readFileSync("questions.json", "utf8");
+            const data = JSON.parse(raw);
+
+            if (!Array.isArray(data) || data.length === 0) {
+              throw new Error("questions.json must be a non-empty array.");
+            }
+
+            const forbidden = [
+              "오답",
+              "틀림",
+              "실패",
+              "발음 불량",
+              "정답률",
+              "점수",
+              "퍼센트",
+              "스트릭",
+              "연속 출석",
+              "랭킹",
+              "통계",
+              "타이머",
+              "카운트다운",
+              "✗",
+              "✕",
+              "❌"
+            ];
+
+            for (const word of forbidden) {
+              if (raw.includes(word)) {
+                throw new Error("Forbidden text found in questions.json: " + word);
+              }
+            }
+
+            let svgCount = 0;
+
+            data.forEach((item, idx) => {
+              const id = item && item.id ? item.id : `#${idx}`;
+              if (!item || typeof item !== "object") {
+                throw new Error(`Invalid item at ${id}`);
+              }
+              if (!Array.isArray(item.choices) || item.choices.length < 3) {
+                throw new Error(`Choices length < 3 at ${id}`);
+              }
+              const uniqueChoices = new Set(item.choices.map((c) => String(c).trim()));
+              if (uniqueChoices.size !== item.choices.length) {
+                throw new Error(`Duplicate choices at ${id}`);
+              }
+              if (
+                typeof item.answerIndex !== "number" ||
+                !Number.isInteger(item.answerIndex) ||
+                item.answerIndex < 0 ||
+                item.answerIndex >= item.choices.length
+              ) {
+                throw new Error(`Invalid answerIndex (${item.answerIndex}) at ${id}`);
+              }
+              if (
+                typeof item.answer === "string" &&
+                item.choices[item.answerIndex] !== item.answer
+              ) {
+                throw new Error(`answer mismatch with choices[answerIndex] at ${id}`);
+              }
+              if (item.svg !== undefined && item.svg !== null && String(item.svg).trim() !== "") {
+                svgCount += 1;
+                const svgTrim = String(item.svg).trim();
+                const svgLower = svgTrim.toLowerCase();
+                if (!svgLower.startsWith("<svg")) {
+                  throw new Error(`svg must start with <svg at ${id}`);
+                }
+                if (svgLower.includes("<script") || /\bon[a-z]+\s*=/i.test(svgTrim)) {
+                  throw new Error(`Unsafe script/event attribute in svg at ${id}`);
+                }
+              }
+            });
+
+            console.log(`Validated ${data.length} questions (SVGs: ${svgCount}, forbidden: 0, errors: 0).`);
+          '

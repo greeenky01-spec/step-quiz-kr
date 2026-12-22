@@ -211,6 +211,149 @@ a:focus-visible {
   transform: translateY(-50%) rotate(45deg);
 }
 
+/* 이중 진행 바 & 보상 안내 카드 */
+.progress-card {
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.progress-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--cocoa);
+}
+
+.progress-value {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--cocoa-muted);
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-pill);
+  transition: width 0.25s ease;
+}
+
+.progress-fill-sage {
+  background-color: #93C4A4;
+}
+
+.progress-fill-butter {
+  background-color: #F4C4CC;
+}
+
+.daily-cap-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--cocoa-muted);
+  text-align: right;
+}
+
+.reward-card {
+  background-color: var(--milk-pink-soft);
+  border: 2px solid var(--cocoa);
+  border-radius: var(--radius-xl);
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-puffy);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reward-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reward-star-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background-color: var(--butter-yellow);
+  border: 1.5px solid var(--cocoa);
+  color: var(--cocoa);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reward-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.reward-card-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--cocoa);
+}
+
+.reward-card-desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--cocoa-muted);
+}
+
+.btn-soft-pink:disabled {
+  background-color: var(--milk-pink-soft);
+  color: var(--cocoa-muted);
+  border-color: var(--border-soft);
+  box-shadow: none;
+  cursor: default;
+  transform: none;
+}
+
+.reward-share-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background-color: var(--surface-card);
+  border: 1.5px dashed var(--border-soft);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--cocoa);
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 /* 알림/오프라인 안내 */
 .notice-card {
   background-color: var(--surface-card);

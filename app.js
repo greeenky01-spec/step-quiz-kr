@@ -8,6 +8,13 @@
   const BUNDLE_SIZE = 5;
   const COOLDOWN_SECONDS = 3;
   const DEFAULT_MATH_GRADES = ["1-1", "1-2", "2-1", "2-2"];
+  const DEFAULT_REWARD_CONFIG = {
+    rewardRound: 1,
+    dailyCap: 2,
+    shortGoal: 20,
+    totalGoal1: 50,
+    totalGoal2: 100
+  };
 
   const SUBJECT_DISPLAY_MAP = {
     math: "수학",
@@ -27,6 +34,12 @@
 
   const STORAGE_KEYS = {
     stamps: "stepQuizLeafStamps",
+    roundLeaves: "stepQuizRoundLeaves",
+    rewardRound: "stepQuizRewardRound",
+    dailyLeaves: "stepQuizDailyLeaves",
+    rewardConfig: "stepQuizRewardConfig",
+    rewardRequested: "stepQuizRewardRequested",
+    claimedTotalGoals: "stepQuizClaimedTotalGoals",
     lastSession: "stepQuizLastSession",
     completedBundles: "stepQuizCompletedBundles",
     pendingLogs: "pendingLogs",
@@ -68,11 +81,14 @@
   document.addEventListener("DOMContentLoaded", init);
 
   function init() {
+    if (handleResetQueryIfNeeded()) {
+      return;
+    }
     cacheDom();
     bindEvents();
     renderStampCount();
     registerServiceWorker();
-    flushPendingLogs();
+    syncWithServerOnStartup();
     loadQuestions();
   }
 
@@ -83,6 +99,20 @@
     dom.completeView = document.getElementById("complete-view");
 
     dom.homeStampCount = document.getElementById("home-stamp-count");
+    dom.shortGoalLabel = document.getElementById("short-goal-label");
+    dom.shortProgressText = document.getElementById("short-progress-text");
+    dom.shortProgressTrack = document.getElementById("short-progress-track");
+    dom.shortProgressFill = document.getElementById("short-progress-fill");
+    dom.totalProgressText = document.getElementById("total-progress-text");
+    dom.totalProgressTrack = document.getElementById("total-progress-track");
+    dom.totalProgressFill = document.getElementById("total-progress-fill");
+    dom.dailyCapNote = document.getElementById("daily-cap-note");
+    dom.rewardCard = document.getElementById("reward-card");
+    dom.rewardCardTitle = document.getElementById("reward-card-title");
+    dom.rewardCardDesc = document.getElementById("reward-card-desc");
+    dom.rewardClaimBtn = document.getElementById("reward-claim-btn");
+    dom.rewardShareNote = document.getElementById("reward-share-note");
+
     dom.loadNotice = document.getElementById("load-notice");
     dom.loadNoticeText = document.getElementById("load-notice-text");
     dom.retryLoadBtn = document.getElementById("retry-load-btn");
@@ -159,6 +189,9 @@
     dom.retryLoadBtn.addEventListener("click", loadQuestions);
     dom.resumeBtn.addEventListener("click", handleResumeClick);
     dom.reviewHomeBtn.addEventListener("click", startReviewMode);
+    if (dom.rewardClaimBtn) {
+      dom.rewardClaimBtn.addEventListener("click", handleRewardClaimClick);
+    }
 
     dom.hintToggleBtn.addEventListener("click", toggleHint);
     dom.ttsBtn.addEventListener("click", handleTtsClick);
@@ -1860,19 +1893,31 @@
     );
     const firstTryPass = `${firstTryCount}/${totalCount}`;
 
+    const config = getRewardConfig();
     const alreadyClaimed = getCompletedBundles().includes(bundle.id);
-    if (!alreadyClaimed) {
-      const updatedStamps = incrementLeafStamps();
-      markBundleCompleted(bundle.id);
-      dom.completeTitle.textContent = "잎사귀 스탬프 +1";
-      dom.completeTotalStamps.textContent = `지금까지 모은 잎사귀 ${updatedStamps}개`;
-      dom.completeQuietNote.textContent = "완료 표시가 기록돼요";
-    } else {
-      const currentStamps = getLeafStamps();
+    const todayLeaves = getTodayLeaves();
+
+    if (alreadyClaimed) {
+      const currentRoundLeaves = getRoundLeaves();
+      const currentTotalStamps = getLeafStamps();
       dom.completeTitle.textContent = "가볍게 다시 복습했어요!";
-      dom.completeTotalStamps.textContent = `지금까지 모은 잎사귀 ${currentStamps}개`;
+      dom.completeTotalStamps.textContent = `이번 회차 ${currentRoundLeaves} / ${config.shortGoal} · 누적 잎사귀 ${currentTotalStamps}개`;
       dom.completeQuietNote.textContent =
         "이미 받은 잎사귀예요, 가볍게 다시 복습했어요!";
+    } else if (todayLeaves >= config.dailyCap) {
+      const currentRoundLeaves = getRoundLeaves();
+      const currentTotalStamps = getLeafStamps();
+      dom.completeTitle.textContent = "오늘 목표까지 다 채웠어요!";
+      dom.completeTotalStamps.textContent = `이번 회차 ${currentRoundLeaves} / ${config.shortGoal} · 누적 잎사귀 ${currentTotalStamps}개`;
+      dom.completeQuietNote.textContent = `오늘 잎사귀 ${config.dailyCap}개를 다 모았어요. 가볍게 복습했어요!`;
+    } else {
+      const updatedTotalStamps = incrementLeafStamps();
+      const updatedRoundLeaves = incrementRoundLeaves();
+      incrementTodayLeaves();
+      markBundleCompleted(bundle.id);
+      dom.completeTitle.textContent = "잎사귀 스탬프 +1";
+      dom.completeTotalStamps.textContent = `이번 회차 ${updatedRoundLeaves} / ${config.shortGoal} · 누적 잎사귀 ${updatedTotalStamps}개`;
+      dom.completeQuietNote.textContent = "완료 표시가 기록돼요";
     }
 
     saveLastSession({
@@ -1925,8 +1970,331 @@
     });
   }
 
+  function handleResetQueryIfNeeded() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("reset") !== "1") {
+        return false;
+      }
+
+      const keysToRemove = [];
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const key = localStorage.key(i);
+        if (
+          key &&
+          (key.startsWith("stepQuiz") || key === STORAGE_KEYS.pendingLogs)
+        ) {
+          keysToRemove.push(key);
+        }
+      }
+      keysToRemove.forEach((key) => {
+        localStorage.removeItem(key);
+      });
+
+      window.location.replace(window.location.pathname);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function getActiveRewardState() {
+    const config = getRewardConfig();
+    const rewardRound = getRewardRound();
+    const roundLeaves = getRoundLeaves();
+    const totalLeaves = getLeafStamps();
+    const todayLeaves = getTodayLeaves();
+    const claimedTotals = getClaimedTotalGoals();
+    const requested = getRewardRequested();
+    const alreadyRequested = Boolean(
+      requested && Number(requested.round) === rewardRound
+    );
+
+    const reachedRoundGoal = roundLeaves >= config.shortGoal;
+    const reachedTotalGoal2 =
+      totalLeaves >= config.totalGoal2 &&
+      !claimedTotals.includes(config.totalGoal2);
+    const reachedTotalGoal1 =
+      totalLeaves >= config.totalGoal1 &&
+      !claimedTotals.includes(config.totalGoal1);
+
+    const reachedTargets = [];
+    const newTotalGoals = [];
+    if (reachedRoundGoal) {
+      reachedTargets.push(`단기 ${config.shortGoal}개`);
+    }
+    if (reachedTotalGoal2) {
+      reachedTargets.push(`누적 ${config.totalGoal2}개`);
+      newTotalGoals.push(config.totalGoal2);
+    } else if (reachedTotalGoal1) {
+      reachedTargets.push(`누적 ${config.totalGoal1}개`);
+      newTotalGoals.push(config.totalGoal1);
+    }
+
+    const isEligible = alreadyRequested || reachedTargets.length > 0;
+    const requestType =
+      reachedTargets.join(" + ") ||
+      (requested && requested.requestType) ||
+      `단기 ${config.shortGoal}개`;
+
+    return {
+      config,
+      rewardRound,
+      roundLeaves,
+      totalLeaves,
+      todayLeaves,
+      alreadyRequested,
+      isEligible,
+      requestType,
+      newTotalGoals
+    };
+  }
+
   function renderStampCount() {
-    dom.homeStampCount.textContent = String(getLeafStamps());
+    const info = getActiveRewardState();
+    const { config, rewardRound, roundLeaves, totalLeaves, todayLeaves } = info;
+
+    if (dom.homeStampCount) {
+      dom.homeStampCount.textContent = `${roundLeaves} / ${config.shortGoal}`;
+    }
+
+    if (dom.shortGoalLabel) {
+      dom.shortGoalLabel.textContent = `이번 목표 (${rewardRound}회차)`;
+    }
+    if (dom.shortProgressText) {
+      dom.shortProgressText.textContent = `${roundLeaves} / ${config.shortGoal}`;
+    }
+    if (dom.shortProgressFill) {
+      const shortPct = Math.min(
+        100,
+        Math.round((roundLeaves / config.shortGoal) * 100)
+      );
+      dom.shortProgressFill.style.width = `${shortPct}%`;
+    }
+    if (dom.shortProgressTrack) {
+      dom.shortProgressTrack.setAttribute("aria-valuemax", String(config.shortGoal));
+      dom.shortProgressTrack.setAttribute(
+        "aria-valuenow",
+        String(Math.min(roundLeaves, config.shortGoal))
+      );
+    }
+
+    const currentTotalTarget =
+      totalLeaves >= config.totalGoal1 ? config.totalGoal2 : config.totalGoal1;
+    if (dom.totalProgressText) {
+      dom.totalProgressText.textContent = `${totalLeaves} / ${currentTotalTarget}`;
+    }
+    if (dom.totalProgressFill) {
+      const totalPct = Math.min(
+        100,
+        Math.round((totalLeaves / currentTotalTarget) * 100)
+      );
+      dom.totalProgressFill.style.width = `${totalPct}%`;
+    }
+    if (dom.totalProgressTrack) {
+      dom.totalProgressTrack.setAttribute(
+        "aria-valuemax",
+        String(currentTotalTarget)
+      );
+      dom.totalProgressTrack.setAttribute(
+        "aria-valuenow",
+        String(Math.min(totalLeaves, currentTotalTarget))
+      );
+    }
+
+    if (dom.dailyCapNote) {
+      if (todayLeaves >= config.dailyCap) {
+        dom.dailyCapNote.textContent = `오늘 잎사귀 ${config.dailyCap} / ${config.dailyCap}개 완료 · 더 풀어도 복습 기록은 쌓여요`;
+      } else if (todayLeaves > 0) {
+        dom.dailyCapNote.textContent = `오늘 모은 잎사귀 ${todayLeaves} / ${config.dailyCap}개`;
+      } else {
+        dom.dailyCapNote.textContent = `하루에 잎사귀를 최대 ${config.dailyCap}개까지 모을 수 있어요`;
+      }
+    }
+
+    renderRewardCardState(info);
+  }
+
+  function renderRewardCardState(rewardInfo) {
+    if (!dom.rewardCard) return;
+
+    const info = rewardInfo || getActiveRewardState();
+    const shouldShow = info.isEligible;
+    dom.rewardCard.hidden = !shouldShow;
+    dom.rewardCard.classList.toggle("is-hidden", !shouldShow);
+
+    if (!shouldShow) {
+      if (dom.rewardShareNote) {
+        dom.rewardShareNote.textContent = "";
+        dom.rewardShareNote.hidden = true;
+        dom.rewardShareNote.classList.add("is-hidden");
+      }
+      return;
+    }
+
+    if (dom.rewardCardTitle) {
+      dom.rewardCardTitle.textContent = info.alreadyRequested
+        ? `${info.rewardRound}회차 확인을 기다리는 중이에요`
+        : `${info.requestType} 목표를 채웠어요!`;
+    }
+    if (dom.rewardCardDesc) {
+      dom.rewardCardDesc.textContent = info.alreadyRequested
+        ? `지금까지 이번 회차 ${info.roundLeaves}개, 누적 ${info.totalLeaves}개를 모았어요.`
+        : `이번 회차 ${info.roundLeaves}개(누적 ${info.totalLeaves}개)를 차곡차곡 모았어요.`;
+    }
+    if (dom.rewardClaimBtn) {
+      dom.rewardClaimBtn.disabled = info.alreadyRequested;
+      dom.rewardClaimBtn.textContent = info.alreadyRequested
+        ? "요청했어요! 확인 중이에요"
+        : "아빠한테 알리기";
+    }
+  }
+
+  function showRewardShareNote(text) {
+    if (!dom.rewardShareNote) return;
+    dom.rewardShareNote.textContent = text;
+    dom.rewardShareNote.hidden = false;
+    dom.rewardShareNote.classList.remove("is-hidden");
+  }
+
+  async function handleRewardClaimClick() {
+    const info = getActiveRewardState();
+    if (!info.isEligible || info.alreadyRequested) {
+      return;
+    }
+
+    const { rewardRound, requestType, roundLeaves, totalLeaves, newTotalGoals } =
+      info;
+    const today = getLocalDateString();
+
+    saveRewardRequested({
+      round: rewardRound,
+      requestType,
+      date: today
+    });
+    if (newTotalGoals.length > 0) {
+      markTotalGoalsClaimed(newTotalGoals);
+    }
+
+    renderRewardCardState();
+
+    enqueueAndSendLog({
+      action: "reward_request",
+      date: today,
+      rewardRound,
+      requestType,
+      roundLeaves,
+      totalLeaves
+    });
+
+    const shareText = `잎사귀 ${roundLeaves}개 모았어요! (${rewardRound}회차) 확인해 주세요.`;
+
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ text: shareText });
+        showRewardShareNote("공유 창을 열었어요. 아빠한테 메시지를 보내 보세요!");
+        return;
+      } catch (_) {
+        // 공유 창을 닫았거나 미지원 환경이면 조용히 클립보드 복사로 이어갑니다.
+      }
+    }
+
+    const copied = await copyTextSafely(shareText);
+    if (copied) {
+      showRewardShareNote(
+        `문구가 복사됐어요. 카톡에 붙여 넣어 알려 주세요! (${shareText})`
+      );
+    } else {
+      showRewardShareNote(`아래 문구를 복사해 알려 주세요: ${shareText}`);
+    }
+  }
+
+  async function syncWithServerOnStartup() {
+    await flushPendingLogs();
+    await syncStateFromAppsScript();
+  }
+
+  async function syncStateFromAppsScript() {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return;
+    }
+
+    try {
+      const response = await fetch(GAS_EXEC_URL, {
+        method: "GET",
+        cache: "no-store"
+      });
+      if (!response.ok) {
+        return;
+      }
+
+      const data = await response.json();
+      if (!data || data.ok !== true) {
+        return;
+      }
+
+      const storedConfig = getRewardConfig();
+      const serverRound = toPositiveInt(
+        data.rewardRound,
+        storedConfig.rewardRound
+      );
+      const nextConfig = {
+        rewardRound: serverRound,
+        dailyCap: toPositiveInt(data.dailyCap, storedConfig.dailyCap),
+        shortGoal: toPositiveInt(data.shortGoal, storedConfig.shortGoal),
+        totalGoal1: toPositiveInt(data.totalGoal1, storedConfig.totalGoal1),
+        totalGoal2: toPositiveInt(data.totalGoal2, storedConfig.totalGoal2)
+      };
+      if (nextConfig.totalGoal2 < nextConfig.totalGoal1) {
+        nextConfig.totalGoal2 = nextConfig.totalGoal1;
+      }
+      saveRewardConfig(nextConfig);
+
+      const prevRound = getRewardRound();
+      const roundAdvanced = serverRound > prevRound;
+      if (roundAdvanced) {
+        setRoundLeaves(0);
+        setRewardRound(serverRound);
+        clearRewardRequested();
+      } else if (localStorage.getItem(STORAGE_KEYS.rewardRound) === null) {
+        setRewardRound(serverRound);
+      }
+
+      const hasPendingComplete = getPendingLogs().some(
+        (entry) => entry && entry.action === "complete"
+      );
+
+      const serverRoundLeaves = parseOptionalNonNegativeInt(data.roundLeaves);
+      if (serverRoundLeaves !== null) {
+        if (roundAdvanced || !hasPendingComplete) {
+          setRoundLeaves(serverRoundLeaves);
+        } else {
+          setRoundLeaves(Math.max(getRoundLeaves(), serverRoundLeaves));
+        }
+      }
+
+      const serverTotalLeaves = parseOptionalNonNegativeInt(data.totalLeaves);
+      if (serverTotalLeaves !== null) {
+        setLeafStamps(
+          hasPendingComplete
+            ? Math.max(getLeafStamps(), serverTotalLeaves)
+            : serverTotalLeaves
+        );
+      }
+
+      const serverTodayLeaves = parseOptionalNonNegativeInt(data.todayLeaves);
+      if (serverTodayLeaves !== null) {
+        setTodayLeaves(
+          hasPendingComplete
+            ? Math.max(getTodayLeaves(), serverTodayLeaves)
+            : serverTodayLeaves
+        );
+      }
+
+      renderStampCount();
+    } catch (_) {
+      // 오프라인이나 일시적 네트워크 문제에서는 localStorage 값을 그대로 유지합니다.
+    }
   }
 
   /* Google Apps Script 전송 (complete / review_upsert) 및 오프라인 재전송 */
@@ -1962,6 +2330,17 @@
         summary: makeQuestionSummary(entry.summary || ""),
         streak: Number.isFinite(Number(entry.streak)) ? Number(entry.streak) : 0,
         status: entry.status === "졸업" ? "졸업" : "복습 중"
+      };
+    }
+
+    if (entry && entry.action === "reward_request") {
+      return {
+        action: "reward_request",
+        date: String(entry.date || getLocalDateString()),
+        rewardRound: toPositiveInt(entry.rewardRound, 1),
+        requestType: String(entry.requestType || "short"),
+        roundLeaves: toNonNegativeInt(entry.roundLeaves, 0),
+        totalLeaves: toNonNegativeInt(entry.totalLeaves, 0)
       };
     }
 
@@ -2054,24 +2433,177 @@
     }
   }
 
+  function toNonNegativeInt(value, fallback) {
+    const num = Number.parseInt(String(value ?? ""), 10);
+    return Number.isFinite(num) && num >= 0 ? num : fallback;
+  }
+
+  function toPositiveInt(value, fallback) {
+    const num = Number.parseInt(String(value ?? ""), 10);
+    return Number.isFinite(num) && num >= 1 ? num : fallback;
+  }
+
+  function parseOptionalNonNegativeInt(value) {
+    if (value === null || value === undefined || value === "") {
+      return null;
+    }
+    const num = Number.parseInt(String(value), 10);
+    return Number.isFinite(num) && num >= 0 ? num : null;
+  }
+
   function getLeafStamps() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.stamps);
-      const count = Number.parseInt(raw || "0", 10);
-      return Number.isFinite(count) && count >= 0 ? count : 0;
+      return toNonNegativeInt(raw, 0);
     } catch (_) {
       return 0;
     }
   }
 
-  function incrementLeafStamps() {
-    const next = getLeafStamps() + 1;
+  function setLeafStamps(count) {
+    const next = toNonNegativeInt(count, 0);
     try {
       localStorage.setItem(STORAGE_KEYS.stamps, String(next));
     } catch (_) {
       // 저장 공간 제한 시에도 화면에는 안전하게 반영합니다.
     }
     return next;
+  }
+
+  function incrementLeafStamps() {
+    return setLeafStamps(getLeafStamps() + 1);
+  }
+
+  function getRoundLeaves() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.roundLeaves);
+      if (raw === null || raw === "") {
+        return getLeafStamps();
+      }
+      return toNonNegativeInt(raw, 0);
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function setRoundLeaves(count) {
+    const next = toNonNegativeInt(count, 0);
+    try {
+      localStorage.setItem(STORAGE_KEYS.roundLeaves, String(next));
+    } catch (_) {
+      // 저장 공간 제한 시에도 화면에는 안전하게 반영합니다.
+    }
+    return next;
+  }
+
+  function incrementRoundLeaves() {
+    return setRoundLeaves(getRoundLeaves() + 1);
+  }
+
+  function getRewardRound() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.rewardRound);
+      return toPositiveInt(raw, DEFAULT_REWARD_CONFIG.rewardRound);
+    } catch (_) {
+      return DEFAULT_REWARD_CONFIG.rewardRound;
+    }
+  }
+
+  function setRewardRound(roundNum) {
+    const next = toPositiveInt(roundNum, DEFAULT_REWARD_CONFIG.rewardRound);
+    try {
+      localStorage.setItem(STORAGE_KEYS.rewardRound, String(next));
+    } catch (_) {
+      // 저장 공간 제한 시에도 화면에는 안전하게 반영합니다.
+    }
+    return next;
+  }
+
+  function getTodayLeaves() {
+    const today = getLocalDateString();
+    const record = readStorageJson(STORAGE_KEYS.dailyLeaves, null);
+    if (record && typeof record === "object" && record.date === today) {
+      return toNonNegativeInt(record.count, 0);
+    }
+    return 0;
+  }
+
+  function setTodayLeaves(count) {
+    const next = toNonNegativeInt(count, 0);
+    writeStorageJson(STORAGE_KEYS.dailyLeaves, {
+      date: getLocalDateString(),
+      count: next
+    });
+    return next;
+  }
+
+  function incrementTodayLeaves() {
+    return setTodayLeaves(getTodayLeaves() + 1);
+  }
+
+  function getRewardConfig() {
+    const saved = readStorageJson(STORAGE_KEYS.rewardConfig, null);
+    if (!saved || typeof saved !== "object") {
+      return { ...DEFAULT_REWARD_CONFIG };
+    }
+    const totalGoal1 = toPositiveInt(
+      saved.totalGoal1,
+      DEFAULT_REWARD_CONFIG.totalGoal1
+    );
+    const totalGoal2 = Math.max(
+      totalGoal1,
+      toPositiveInt(saved.totalGoal2, DEFAULT_REWARD_CONFIG.totalGoal2)
+    );
+    return {
+      rewardRound: toPositiveInt(
+        saved.rewardRound,
+        DEFAULT_REWARD_CONFIG.rewardRound
+      ),
+      dailyCap: toPositiveInt(saved.dailyCap, DEFAULT_REWARD_CONFIG.dailyCap),
+      shortGoal: toPositiveInt(saved.shortGoal, DEFAULT_REWARD_CONFIG.shortGoal),
+      totalGoal1,
+      totalGoal2
+    };
+  }
+
+  function saveRewardConfig(config) {
+    writeStorageJson(STORAGE_KEYS.rewardConfig, config);
+  }
+
+  function getRewardRequested() {
+    const data = readStorageJson(STORAGE_KEYS.rewardRequested, null);
+    return data && typeof data === "object" ? data : null;
+  }
+
+  function saveRewardRequested(info) {
+    writeStorageJson(STORAGE_KEYS.rewardRequested, info);
+  }
+
+  function clearRewardRequested() {
+    try {
+      localStorage.removeItem(STORAGE_KEYS.rewardRequested);
+    } catch (_) {
+      // 저장소 접근 제한 시에도 정상 진행합니다.
+    }
+  }
+
+  function getClaimedTotalGoals() {
+    const list = readStorageJson(STORAGE_KEYS.claimedTotalGoals, []);
+    if (!Array.isArray(list)) return [];
+    return list
+      .map((item) => toPositiveInt(item, 0))
+      .filter((item) => item > 0);
+  }
+
+  function markTotalGoalsClaimed(goals) {
+    const existing = new Set(getClaimedTotalGoals());
+    (Array.isArray(goals) ? goals : []).forEach((goal) => {
+      const num = toPositiveInt(goal, 0);
+      if (num > 0) {
+        existing.add(num);
+      }
+    });
+    writeStorageJson(STORAGE_KEYS.claimedTotalGoals, Array.from(existing));
   }
 
   function getLastSession() {
