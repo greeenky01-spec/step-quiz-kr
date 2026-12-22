@@ -6,14 +6,18 @@
     "unitOrder": 1,
     "unitName": "삼각형의 성질",
     "bundleLabel": "삼각형의 성질 (1~5번)",
-    "question": "이등변삼각형에서 두 밑각의 크기는 서로 어떨까요?",
+    "question": "이등변삼각형(△)에서 두 밑각의 크기는 서로 어떨까요?",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 180\"><rect width=\"280\" height=\"180\" rx=\"14\" fill=\"#FFFDF7\"/><polygon points=\"140,26 65,144 215,144\" fill=\"#FFF2B8\" fill-opacity=\"0.65\" stroke=\"#6C4043\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M 65 144 L 89 144 A 24 24 0 0 0 78 124 Z\" fill=\"#FDE4E8\" stroke=\"#6C4043\" stroke-width=\"1.6\"/><path d=\"M 215 144 L 202 124 A 24 24 0 0 0 191 144 Z\" fill=\"#FDE4E8\" stroke=\"#6C4043\" stroke-width=\"1.6\"/><line x1=\"96\" y1=\"81\" x2=\"109\" y2=\"89\" stroke=\"#6C4043\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"184\" y1=\"81\" x2=\"171\" y2=\"89\" stroke=\"#6C4043\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"140\" y=\"18\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">A</text><text x=\"54\" y=\"152\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">B</text><text x=\"226\" y=\"152\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">C</text><text x=\"82\" y=\"76\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">같은 변</text><text x=\"198\" y=\"76\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">같은 변</text><text x=\"92\" y=\"166\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">밑각</text><text x=\"188\" y=\"166\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">밑각</text></svg>",
+    "visualCaption": "길이가 같은 두 변과 마주 보는 두 밑각(분홍색 부채꼴)을 확인해 보세요.",
     "choices": [
       "서로 같다",
-      "서로 다르다"
+      "서로 다르다",
+      "둘 다 90°다"
     ],
     "answer": "서로 같다",
+    "answerIndex": 0,
     "hint": "길이가 같은 두 변과 마주 보는 각을 떠올려 보세요.",
-    "explanation": "이등변삼각형은 두 변의 길이가 같아서 그 마주 보는 두 밑각의 크기도 항상 서로 같아요."
+    "explanation": "이등변삼각형은 두 변의 길이가 같아서 그 마주 보는 두 밑각(∠B, ∠C)의 크기도 항상 서로 같아요."
   },
   {
     "id": "m-2-2-02",
@@ -24,12 +28,14 @@
     "bundleLabel": "삼각형의 성질 (1~5번)",
     "question": "이등변삼각형의 꼭지각의 이등분선은 밑변을 어떻게 할까요?",
     "choices": [
+      "밑변과 평행하다",
       "수직이등분한다",
-      "한쪽으로만 나눈다"
+      "한쪽 끝을 지난다"
     ],
     "answer": "수직이등분한다",
+    "answerIndex": 1,
     "hint": "꼭짓점에서 밑변으로 똑바로 반을 접는 모습을 상상해 보세요.",
-    "explanation": "이등변삼각형의 꼭지각의 이등분선은 밑변과 수직(90°)으로 만나면서 길이를 반으로 정확히 나눕니다."
+    "explanation": "이등변삼각형의 꼭지각의 이등분선은 밑변과 수직(⊥, 90°)으로 만나면서 길이를 반으로 정확히 나눕니다."
   },
   {
     "id": "m-2-2-03",
@@ -40,10 +46,12 @@
     "bundleLabel": "삼각형의 성질 (1~5번)",
     "question": "꼭지각의 크기가 80°인 이등변삼각형에서 한 밑각의 크기는 몇 도일까요?",
     "choices": [
+      "40°",
       "50°",
       "60°"
     ],
     "answer": "50°",
+    "answerIndex": 1,
     "hint": "180°에서 80°를 뺀 뒤 똑같이 둘로 나누어 보세요.",
     "explanation": "세 각의 합 180°에서 80°를 빼면 100°이고, 두 밑각이 같으므로 100° ÷ 2 = 50°입니다."
   },
@@ -54,14 +62,16 @@
     "unitOrder": 1,
     "unitName": "삼각형의 성질",
     "bundleLabel": "삼각형의 성질 (1~5번)",
-    "question": "삼각형의 세 변의 수직이등분선이 만나는 점을 무엇이라고 할까요?",
+    "question": "삼각형(△)의 세 변의 수직이등분선이 만나는 점을 무엇이라고 할까요?",
     "choices": [
       "외심",
-      "내심"
+      "내심",
+      "무게중심"
     ],
     "answer": "외심",
+    "answerIndex": 0,
     "hint": "바깥에서 삼각형을 감싸는 원의 중심이에요.",
-    "explanation": "외심은 삼각형의 외접원의 중심이며, 세 변의 수직이등분선이 한 점에서 만나 생깁니다."
+    "explanation": "외심은 삼각형의 외접원의 중심이며, 세 변의 수직이등분선(⊥)이 한 점에서 만나 생깁니다."
   },
   {
     "id": "m-2-2-05",
@@ -70,14 +80,16 @@
     "unitOrder": 1,
     "unitName": "삼각형의 성질",
     "bundleLabel": "삼각형의 성질 (1~5번)",
-    "question": "삼각형의 세 내각의 이등분선이 만나는 점을 무엇이라고 할까요?",
+    "question": "삼각형(△)의 세 내각의 이등분선이 만나는 점을 무엇이라고 할까요?",
     "choices": [
+      "외심",
       "내심",
-      "외심"
+      "무게중심"
     ],
     "answer": "내심",
+    "answerIndex": 1,
     "hint": "삼각형 안쪽에 딱 들어가는 원의 중심이에요.",
-    "explanation": "내심은 삼각형의 내접원의 중심이며, 세 내각의 이등분선이 한 점에서 만나 생깁니다."
+    "explanation": "내심은 삼각형의 내접원의 중심이며, 세 내각(∠)의 이등분선이 한 점에서 만나 생깁니다."
   },
   {
     "id": "m-2-2-06",
@@ -88,11 +100,13 @@
     "bundleLabel": "삼각형의 성질 (6~10번)",
     "question": "두 내각의 크기가 같은 삼각형은 어떤 삼각형일까요?",
     "choices": [
-      "이등변삼각형",
-      "부등변삼각형"
+      "직각삼각형",
+      "둔각삼각형",
+      "이등변삼각형"
     ],
     "answer": "이등변삼각형",
-    "hint": "두 각이 같으면 그 각과 마주 보는 두 변의 길이도 같아요.",
+    "answerIndex": 2,
+    "hint": "두 각(∠)이 같으면 그 각과 마주 보는 두 변의 길이도 같아요.",
     "explanation": "두 내각의 크기가 같으면 두 변의 길이도 같아지므로 이등변삼각형이 되는 조건을 만족합니다."
   },
   {
@@ -104,12 +118,14 @@
     "bundleLabel": "삼각형의 성질 (6~10번)",
     "question": "직각삼각형에서 빗변의 길이와 다른 한 변의 길이가 각각 같을 때의 합동 조건은?",
     "choices": [
+      "RHA 합동",
       "RHS 합동",
-      "RHA 합동"
+      "ASA 합동"
     ],
     "answer": "RHS 합동",
+    "answerIndex": 1,
     "hint": "변(Side)을 뜻하는 영단어 첫 글자를 확인해 보세요.",
-    "explanation": "R은 직각, H는 빗변, S는 다른 한 변을 뜻하므로 RHS 합동입니다. RHA는 다른 한 예각(Angle)이 같을 때예요."
+    "explanation": "R은 직각(90°), H는 빗변, S는 다른 한 변을 뜻하므로 RHS 합동(≡)입니다. RHA는 다른 한 예각(Angle)이 같을 때예요."
   },
   {
     "id": "m-2-2-08",
@@ -121,9 +137,11 @@
     "question": "삼각형의 외심에서 같은 거리에 있는 것은 어디일까요?",
     "choices": [
       "세 꼭짓점",
-      "세 변"
+      "세 변",
+      "세 중점"
     ],
     "answer": "세 꼭짓점",
+    "answerIndex": 0,
     "hint": "바깥 원이 삼각형의 뾰족한 세 점을 지나가요.",
     "explanation": "외심은 외접원의 중심이므로 외심에서 세 꼭짓점까지의 거리가 모두 외접원의 반지름으로 같습니다."
   },
@@ -136,12 +154,14 @@
     "bundleLabel": "삼각형의 성질 (6~10번)",
     "question": "삼각형의 내심에서 같은 거리에 있는 것은 어디일까요?",
     "choices": [
+      "세 꼭짓점",
       "세 변",
-      "세 꼭짓점"
+      "빗변의 끝점"
     ],
     "answer": "세 변",
+    "answerIndex": 1,
     "hint": "안쪽 원이 삼각형의 세 선분에 딱 닿아 있어요.",
-    "explanation": "내심은 내접원의 중심이므로 내심에서 세 변에 내린 수선의 길이가 모두 내접원의 반지름으로 같습니다."
+    "explanation": "내심은 내접원의 중심이므로 내심에서 세 변에 수직(⊥)으로 내린 길이가 모두 내접원의 반지름으로 같습니다."
   },
   {
     "id": "m-2-2-10",
@@ -152,10 +172,12 @@
     "bundleLabel": "삼각형의 성질 (6~10번)",
     "question": "정삼각형의 한 내각의 크기는 항상 몇 도일까요?",
     "choices": [
+      "45°",
       "60°",
       "90°"
     ],
     "answer": "60°",
+    "answerIndex": 1,
     "hint": "180°를 똑같은 세 각으로 나누어 보세요.",
     "explanation": "정삼각형은 세 각의 크기가 모두 같으므로 180° ÷ 3 = 60°입니다."
   },
@@ -167,13 +189,17 @@
     "unitName": "사각형의 성질",
     "bundleLabel": "사각형의 성질 (1~5번)",
     "question": "평행사변형에서 서로 마주 보는 두 쌍의 대변의 길이는 어떨까요?",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 180\"><rect width=\"280\" height=\"180\" rx=\"14\" fill=\"#FFFDF7\"/><polygon points=\"86,36 222,36 194,144 58,144\" fill=\"#FDE4E8\" fill-opacity=\"0.65\" stroke=\"#6C4043\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polyline points=\"149,30 158,36 149,42\" fill=\"none\" stroke=\"#6C4043\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"121,138 130,144 121,150\" fill=\"none\" stroke=\"#6C4043\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"66,98 73,91 77,100\" fill=\"none\" stroke=\"#6C4043\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"68,89 75,82 79,91\" fill=\"none\" stroke=\"#6C4043\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"202,98 209,91 213,100\" fill=\"none\" stroke=\"#6C4043\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"204,89 211,82 215,91\" fill=\"none\" stroke=\"#6C4043\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"74\" y=\"32\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">A</text><text x=\"232\" y=\"32\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">B</text><text x=\"204\" y=\"152\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">C</text><text x=\"48\" y=\"152\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">D</text><text x=\"154\" y=\"21\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">평행 (∥)</text><text x=\"140\" y=\"168\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">두 쌍의 대변이 서로 평행</text></svg>",
+    "visualCaption": "화살표 모양(>, >>)이 같은 마주 보는 변끼리 서로 평행(∥)해요.",
     "choices": [
       "각각 같다",
-      "항상 다르다"
+      "항상 다르다",
+      "합이 항상 10이다"
     ],
     "answer": "각각 같다",
-    "hint": "마주 보는 변이 나란하게 같은 길이로 뻗어 있어요.",
-    "explanation": "평행사변형의 핵심 성질 중 하나로, 두 쌍의 대변의 길이는 각각 서로 같습니다."
+    "answerIndex": 0,
+    "hint": "마주 보는 변이 나란하게(∥) 같은 길이로 뻗어 있어요.",
+    "explanation": "평행사변형은 두 쌍의 대변이 평행(∥)하며, 마주 보는 두 쌍의 대변의 길이도 각각 서로 같습니다."
   },
   {
     "id": "m-2-2-12",
@@ -184,10 +210,12 @@
     "bundleLabel": "사각형의 성질 (1~5번)",
     "question": "평행사변형의 두 대각선은 서로 다른 것을 어떻게 할까요?",
     "choices": [
+      "한쪽만 반으로 나눈다",
       "이등분한다",
-      "수직으로만 만난다"
+      "항상 직각(90°)으로 만난다"
     ],
     "answer": "이등분한다",
+    "answerIndex": 1,
     "hint": "두 대각선이 만나는 점이 딱 가운데예요.",
     "explanation": "평행사변형의 두 대각선은 서로 다른 것을 정확히 반으로 나눕니다(이등분)."
   },
@@ -200,11 +228,13 @@
     "bundleLabel": "사각형의 성질 (1~5번)",
     "question": "직사각형의 두 대각선의 길이는 서로 어떨까요?",
     "choices": [
+      "한쪽이 더 길다",
       "서로 같다",
-      "한쪽이 더 길다"
+      "2배 차이 난다"
     ],
     "answer": "서로 같다",
-    "hint": "네 각이 모두 직각인 네모의 양쪽 X자를 떠올려 보세요.",
+    "answerIndex": 1,
+    "hint": "네 각이 모두 직각(90°)인 네모의 양쪽 X자를 떠올려 보세요.",
     "explanation": "직사각형은 두 대각선의 길이가 서로 같고, 서로 다른 것을 이등분합니다."
   },
   {
@@ -216,12 +246,14 @@
     "bundleLabel": "사각형의 성질 (1~5번)",
     "question": "마름모의 두 대각선은 서로 다른 것을 몇 도로 만날까요?",
     "choices": [
-      "수직(90°)",
-      "45°"
+      "45°",
+      "60°",
+      "수직(90°)"
     ],
     "answer": "수직(90°)",
-    "hint": "연(다이아몬드) 모양의 뼈대가 만나는 각도를 생각해 보세요.",
-    "explanation": "마름모는 네 변의 길이가 모두 같으며, 두 대각선이 서로 다른 것을 수직이등분합니다."
+    "answerIndex": 2,
+    "hint": "연(다이아몬드) 모양의 뼈대가 수직(⊥)으로 만나는 각도를 생각해 보세요.",
+    "explanation": "마름모는 네 변의 길이가 모두 같으며, 두 대각선이 서로 다른 것을 수직이등분(⊥, 90°)합니다."
   },
   {
     "id": "m-2-2-15",
@@ -233,11 +265,13 @@
     "question": "정사각형의 두 대각선은 길이가 같고 서로 어떻게 만날까요?",
     "choices": [
       "수직이등분한다",
-      "만나지 않는다"
+      "만나지 않는다",
+      "서로 평행(∥)하다"
     ],
     "answer": "수직이등분한다",
-    "hint": "직사각형과 마름모의 좋은 성질을 모두 가지고 있어요.",
-    "explanation": "정사각형은 직사각형이면서 마름모이기도 하므로, 두 대각선의 길이가 같고 서로 수직이등분합니다."
+    "answerIndex": 0,
+    "hint": "직사각형과 마름모의 성질을 모두 가지고 있어요.",
+    "explanation": "정사각형은 직사각형이면서 마름모이기도 하므로, 두 대각선의 길이가 같고 서로 수직이등분(⊥)합니다."
   },
   {
     "id": "m-2-2-16",
@@ -248,12 +282,14 @@
     "bundleLabel": "사각형의 성질 (6~10번)",
     "question": "평행사변형에서 서로 마주 보는 두 대각의 크기는 어떨까요?",
     "choices": [
+      "합이 90°다",
       "서로 같다",
-      "합이 90°다"
+      "항상 90°다"
     ],
     "answer": "서로 같다",
-    "hint": "기울어진 네모의 왼쪽 아래와 오른쪽 위를 비교해 보세요.",
-    "explanation": "평행사변형에서 두 쌍의 대각의 크기는 각각 서로 같습니다."
+    "answerIndex": 1,
+    "hint": "기울어진 네모의 왼쪽 아래와 오른쪽 위 각(∠)을 비교해 보세요.",
+    "explanation": "평행사변형에서 두 쌍의 대각(∠)의 크기는 각각 서로 같습니다."
   },
   {
     "id": "m-2-2-17",
@@ -264,12 +300,14 @@
     "bundleLabel": "사각형의 성질 (6~10번)",
     "question": "평행사변형에서 이웃하는 두 각의 크기의 합은 몇 도일까요?",
     "choices": [
+      "90°",
       "180°",
       "360°"
     ],
     "answer": "180°",
+    "answerIndex": 1,
     "hint": "한 변을 끼고 나란히 있는 두 각을 더하면 일직선이 돼요.",
-    "explanation": "대변이 평행하므로 이웃한 두 각(동측내각)의 합은 항상 180°입니다."
+    "explanation": "대변이 평행(∥)하므로 이웃한 두 각(동측내각)의 합은 항상 180°입니다."
   },
   {
     "id": "m-2-2-18",
@@ -281,11 +319,13 @@
     "question": "등변사다리꼴에서 아랫변의 양 끝 각의 크기는 어떨까요?",
     "choices": [
       "서로 같다",
-      "서로 다르다"
+      "서로 다르다",
+      "합이 90°다"
     ],
     "answer": "서로 같다",
+    "answerIndex": 0,
     "hint": "좌우가 대칭인 사다리꼴을 떠올려 보세요.",
-    "explanation": "등변사다리꼴은 아랫변의 양 끝 각의 크기가 서로 같다는 정의를 가집니다."
+    "explanation": "등변사다리꼴은 아랫변의 양 끝 각(∠)의 크기가 서로 같다는 정의를 가집니다."
   },
   {
     "id": "m-2-2-19",
@@ -296,10 +336,12 @@
     "bundleLabel": "사각형의 성질 (6~10번)",
     "question": "등변사다리꼴의 두 대각선의 길이는 서로 어떨까요?",
     "choices": [
+      "한쪽이 2배 길다",
       "서로 같다",
       "항상 다르다"
     ],
     "answer": "서로 같다",
+    "answerIndex": 1,
     "hint": "좌우가 똑같이 대칭이라서 대각선도 똑같이 길어요.",
     "explanation": "등변사다리꼴은 좌우 대칭이므로 두 대각선의 길이가 서로 같습니다."
   },
@@ -312,12 +354,14 @@
     "bundleLabel": "사각형의 성질 (6~10번)",
     "question": "직사각형은 평행사변형이라고 말할 수 있을까요?",
     "choices": [
-      "있다",
-      "없다"
+      "말할 수 있다",
+      "말할 수 없다",
+      "정사각형일 때만 된다"
     ],
-    "answer": "있다",
-    "hint": "직사각형도 마주 보는 두 쌍의 변이 서로 평행해요.",
-    "explanation": "두 쌍의 대변이 평행하면 모두 평행사변형이므로 직사각형, 마름모, 정사각형은 모두 평행사변형입니다."
+    "answer": "말할 수 있다",
+    "answerIndex": 0,
+    "hint": "직사각형도 마주 보는 두 쌍의 변이 서로 평행(∥)해요.",
+    "explanation": "두 쌍의 대변이 평행(∥)하면 모두 평행사변형이므로 직사각형, 마름모, 정사각형은 모두 평행사변형입니다."
   },
   {
     "id": "m-2-2-21",
@@ -326,14 +370,16 @@
     "unitOrder": 3,
     "unitName": "도형의 닮음",
     "bundleLabel": "도형의 닮음 (1~5번)",
-    "question": "한 도형을 일정한 비율로 확대하거나 축소했을 때 다른 도형과 합동이 되면 두 도형은 어떤 관계일까요?",
+    "question": "한 도형을 일정한 비율로 확대하거나 축소했을 때 다른 도형과 합동(≡)이 되면 두 도형은 어떤 관계일까요?",
     "choices": [
-      "닮음",
-      "수직"
+      "닮음(∽)",
+      "수직(⊥)",
+      "평행(∥)"
     ],
-    "answer": "닮음",
+    "answer": "닮음(∽)",
+    "answerIndex": 0,
     "hint": "크기만 다르고 모양이 똑같은 사진을 떠올려 보세요.",
-    "explanation": "모양은 같고 크기가 일정한 비율로 다른 두 도형의 관계를 닮음이라고 합니다."
+    "explanation": "모양은 같고 크기가 일정한 비율로 다른 두 도형의 관계를 닮음(∽)이라고 합니다."
   },
   {
     "id": "m-2-2-22",
@@ -344,10 +390,12 @@
     "bundleLabel": "도형의 닮음 (1~5번)",
     "question": "닮은 두 도형에서 대응하는 변의 길이의 비를 무엇이라고 할까요?",
     "choices": [
+      "각도비",
       "닮음비",
-      "각도비"
+      "무게비"
     ],
     "answer": "닮음비",
+    "answerIndex": 1,
     "hint": "얼마나 크게 또는 작게 늘렸는지 나타내는 비율이에요.",
     "explanation": "닮은 두 평면도형에서 대응하는 변의 길이의 비가 일정하며, 이를 닮음비라고 합니다."
   },
@@ -358,14 +406,18 @@
     "unitOrder": 3,
     "unitName": "도형의 닮음",
     "bundleLabel": "도형의 닮음 (1~5번)",
-    "question": "닮은 두 삼각형에서 대응하는 각의 크기는 어떨까요?",
+    "question": "닮은(∽) 두 삼각형(△)에서 대응하는 각의 크기는 어떨까요?",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 180\"><rect width=\"280\" height=\"180\" rx=\"14\" fill=\"#FFFDF7\"/><polygon points=\"64,68 34,134 102,134\" fill=\"#FFF2B8\" fill-opacity=\"0.7\" stroke=\"#6C4043\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><path d=\"M 34 134 L 54 134 A 20 20 0 0 0 42 116 Z\" fill=\"#FDE4E8\" stroke=\"#6C4043\" stroke-width=\"1.5\"/><polygon points=\"186,35 141,134 243,134\" fill=\"#DCEEE2\" fill-opacity=\"0.75\" stroke=\"#6C4043\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><path d=\"M 141 134 L 165 134 A 24 24 0 0 0 151 112 Z\" fill=\"#FDE4E8\" stroke=\"#6C4043\" stroke-width=\"1.5\"/><text x=\"121\" y=\"100\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#6C4043\">∽</text><text x=\"68\" y=\"158\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">작은 삼각형</text><text x=\"192\" y=\"158\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">큰 삼각형</text></svg>",
+    "visualCaption": "크기는 다르지만 모양이 같은 두 닮은 삼각형(∽)의 분홍색 각을 비교해 보세요.",
     "choices": [
-      "서로 같다",
-      "닮음비만큼 커진다"
+      "닮음비만큼 커진다",
+      "합이 항상 90°다",
+      "서로 같다"
     ],
     "answer": "서로 같다",
+    "answerIndex": 2,
     "hint": "사진을 2배로 키워도 모서리의 뾰족한 정도는 그대로예요.",
-    "explanation": "도형을 확대하거나 축소해도 모양은 바뀌지 않으므로 대응각의 크기는 항상 서로 같습니다."
+    "explanation": "도형을 확대하거나 축소해도 모양은 바뀌지 않으므로 대응각(∠)의 크기는 항상 서로 같습니다."
   },
   {
     "id": "m-2-2-24",
@@ -377,9 +429,11 @@
     "question": "닮음비가 1 : 2인 두 정사각형에서 대응변의 길이의 비는 얼마일까요?",
     "choices": [
       "1 : 2",
-      "1 : 4"
+      "1 : 4",
+      "1 : 8"
     ],
     "answer": "1 : 2",
+    "answerIndex": 0,
     "hint": "닮음비는 바로 대응변의 길이의 비예요.",
     "explanation": "대응하는 변의 길이의 비가 곧 닮음비이므로 1 : 2입니다. (1 : 4는 넓이의 비예요.)"
   },
@@ -392,12 +446,14 @@
     "bundleLabel": "도형의 닮음 (1~5번)",
     "question": "두 도형이 닮았음을 나타내는 수학 기호는 무엇일까요?",
     "choices": [
+      "≡",
       "∽",
-      "≡"
+      "⊥"
     ],
     "answer": "∽",
+    "answerIndex": 1,
     "hint": "알파벳 S를 옆으로 눕혀 놓은 물결 모양이에요.",
-    "explanation": "닮음(Similar)을 뜻하는 기호는 ∽이며, ≡는 합동 기호입니다."
+    "explanation": "닮음(Similar)을 뜻하는 기호는 ∽이며, ≡는 합동, ⊥는 수직 기호입니다."
   },
   {
     "id": "m-2-2-26",
@@ -406,12 +462,14 @@
     "unitOrder": 3,
     "unitName": "도형의 닮음",
     "bundleLabel": "도형의 닮음 (6~10번)",
-    "question": "세 쌍의 대응변의 길이의 비가 모두 같을 때의 삼각형 닮음 조건은?",
+    "question": "세 쌍의 대응변의 길이의 비가 모두 같을 때의 삼각형(△) 닮음 조건은?",
     "choices": [
+      "AA 닮음",
       "SSS 닮음",
-      "AA 닮음"
+      "SAS 닮음"
     ],
     "answer": "SSS 닮음",
+    "answerIndex": 1,
     "hint": "변(Side) 3개를 뜻하는 알파벳 조합이에요.",
     "explanation": "S는 변을 의미하므로 세 쌍의 대응변의 길이의 비가 같으면 SSS 닮음입니다."
   },
@@ -422,14 +480,16 @@
     "unitOrder": 3,
     "unitName": "도형의 닮음",
     "bundleLabel": "도형의 닮음 (6~10번)",
-    "question": "두 쌍의 대응각의 크기가 각각 같을 때의 삼각형 닮음 조건은?",
+    "question": "두 쌍의 대응각의 크기가 각각 같을 때의 삼각형(△) 닮음 조건은?",
     "choices": [
-      "AA 닮음",
-      "SAS 닮음"
+      "SSS 닮음",
+      "SAS 닮음",
+      "AA 닮음"
     ],
     "answer": "AA 닮음",
+    "answerIndex": 2,
     "hint": "각(Angle) 2개만 같아도 나머지 한 각까지 자동으로 같아요.",
-    "explanation": "A는 각을 의미하며, 두 쌍의 대응각의 크기가 같으면 AA 닮음입니다."
+    "explanation": "A는 각(∠)을 의미하며, 두 쌍의 대응각의 크기가 같으면 AA 닮음입니다."
   },
   {
     "id": "m-2-2-28",
@@ -441,9 +501,11 @@
     "question": "두 쌍의 대응변의 길이의 비가 같고 그 끼인각의 크기가 같을 때의 닮음 조건은?",
     "choices": [
       "SAS 닮음",
-      "SSS 닮음"
+      "SSS 닮음",
+      "AA 닮음"
     ],
     "answer": "SAS 닮음",
+    "answerIndex": 0,
     "hint": "두 변(S, S) 사이에 끼인 각(A)이 들어가 있어요.",
     "explanation": "두 쌍의 대응변(S)과 그 사이의 끼인각(A) 조건이므로 SAS 닮음입니다."
   },
@@ -454,13 +516,15 @@
     "unitOrder": 3,
     "unitName": "도형의 닮음",
     "bundleLabel": "도형의 닮음 (6~10번)",
-    "question": "닮음비가 1 : 3인 두 삼각형에서 작은 삼각형의 한 변이 4cm라면 대응변은 몇 cm일까요?",
+    "question": "닮음비가 1 : 3인 두 삼각형(△)에서 작은 삼각형의 한 변이 4cm라면 대응변은 몇 cm일까요?",
     "choices": [
+      "7cm",
       "12cm",
-      "7cm"
+      "16cm"
     ],
     "answer": "12cm",
-    "hint": "4cm에 3을 곱해 보세요.",
+    "answerIndex": 1,
+    "hint": "4cm에 3을 곱해(×) 보세요.",
     "explanation": "닮음비가 1 : 3이므로 4 × 3 = 12cm입니다."
   },
   {
@@ -473,10 +537,12 @@
     "question": "닮음비가 2 : 1인 두 도형에서 큰 도형의 한 변이 10cm라면 작은 도형의 대응변은?",
     "choices": [
       "5cm",
+      "12cm",
       "20cm"
     ],
     "answer": "5cm",
-    "hint": "큰 도형에서 작은 도형으로 가려면 2로 나누어 보세요.",
+    "answerIndex": 0,
+    "hint": "큰 도형에서 작은 도형으로 가려면 2로 나누어(÷) 보세요.",
     "explanation": "2 : 1 비율이므로 10 ÷ 2 = 5cm입니다."
   },
   {
@@ -486,12 +552,14 @@
     "unitOrder": 3,
     "unitName": "도형의 닮음",
     "bundleLabel": "삼각형의 무게중심 (1~5번)",
-    "question": "삼각형의 한 꼭짓점과 마주 보는 변의 중점을 이은 선분을 무엇이라고 할까요?",
+    "question": "삼각형(△)의 한 꼭짓점과 마주 보는 변의 중점을 이은 선분을 무엇이라고 할까요?",
     "choices": [
+      "대각선",
       "중선",
-      "대각선"
+      "평행선"
     ],
     "answer": "중선",
+    "answerIndex": 1,
     "hint": "변의 한가운데(중점)로 그은 선이에요.",
     "explanation": "꼭짓점과 대변의 중점을 연결한 선분을 중선이라고 합니다."
   },
@@ -502,12 +570,14 @@
     "unitOrder": 3,
     "unitName": "도형의 닮음",
     "bundleLabel": "삼각형의 무게중심 (1~5번)",
-    "question": "삼각형의 세 중선이 한 점에서 만나는 점을 무엇이라고 할까요?",
+    "question": "삼각형(△)의 세 중선이 한 점에서 만나는 점을 무엇이라고 할까요?",
     "choices": [
-      "무게중심",
-      "외심"
+      "외심",
+      "내심",
+      "무게중심"
     ],
     "answer": "무게중심",
+    "answerIndex": 2,
     "hint": "손가락으로 삼각형을 딱 받쳤을 때 균형이 잡히는 점이에요.",
     "explanation": "삼각형의 세 중선의 교점을 무게중심(보통 G로 표시)이라고 합니다."
   },
@@ -521,9 +591,11 @@
     "question": "무게중심은 각 중선의 길이를 꼭짓점으로부터 몇 대 몇으로 나눌까요?",
     "choices": [
       "2 : 1",
-      "1 : 1"
+      "1 : 1",
+      "3 : 1"
     ],
     "answer": "2 : 1",
+    "answerIndex": 0,
     "hint": "꼭짓점 쪽이 더 길고 변 쪽이 더 짧아요.",
     "explanation": "삼각형의 무게중심은 세 중선을 각 꼭짓점으로부터 항상 2 : 1로 나눕니다."
   },
@@ -536,12 +608,14 @@
     "bundleLabel": "삼각형의 무게중심 (1~5번)",
     "question": "중선의 전체 길이가 9cm일 때, 꼭짓점에서 무게중심까지의 길이는 몇 cm일까요?",
     "choices": [
+      "3cm",
       "6cm",
-      "3cm"
+      "4.5cm"
     ],
     "answer": "6cm",
+    "answerIndex": 1,
     "hint": "9cm를 2 : 1로 나누면 더 긴 쪽이 꼭짓점 쪽이에요.",
-    "explanation": "2 : 1로 나누면 전체 3부분 중 2부분이므로 9 × (2/3) = 6cm입니다."
+    "explanation": "2 : 1로 나누면 전체 3부분 중 2부분이므로 9 × [[분수:2/3]] = 6cm입니다."
   },
   {
     "id": "m-2-2-35",
@@ -550,14 +624,16 @@
     "unitOrder": 3,
     "unitName": "도형의 닮음",
     "bundleLabel": "삼각형의 무게중심 (1~5번)",
-    "question": "삼각형의 두 변의 중점을 이은 선분의 길이는 나머지 한 변의 길이의 얼마일까요?",
+    "question": "삼각형(△)의 두 변의 중점을 이은 선분의 길이는 나머지 한 변의 길이의 얼마일까요?",
     "choices": [
-      "절반(1/2)",
-      "두 배(2)"
+      "[[분수:1/2]]",
+      "[[분수:1/3]]",
+      "2배"
     ],
-    "answer": "절반(1/2)",
+    "answer": "[[분수:1/2]]",
+    "answerIndex": 0,
     "hint": "삼각형의 중점연결정리를 떠올려 보세요.",
-    "explanation": "두 변의 중점을 이은 선분은 밑변과 평행하며 길이는 밑변의 정확히 절반(1/2)입니다."
+    "explanation": "두 변의 중점을 이은 선분은 밑변과 평행(∥)하며 길이는 밑변의 정확히 절반([[분수:1/2]])입니다."
   },
   {
     "id": "m-2-2-36",
@@ -567,13 +643,17 @@
     "unitName": "도형의 닮음",
     "bundleLabel": "피타고라스 정리 (1~5번)",
     "question": "직각삼각형에서 직각(90°)과 마주 보는 가장 긴 변을 무엇이라고 할까요?",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 180\"><rect width=\"280\" height=\"180\" rx=\"14\" fill=\"#FFFDF7\"/><polygon points=\"68,36 68,144 218,144\" fill=\"#DCEEE2\" fill-opacity=\"0.7\" stroke=\"#6C4043\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M 68 124 L 88 124 L 88 144\" fill=\"#FFF2B8\" stroke=\"#6C4043\" stroke-width=\"2\"/><text x=\"96\" y=\"133\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#6C4043\">90°</text><text x=\"160\" y=\"78\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">? (가장 긴 변)</text><text x=\"68\" y=\"26\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">A</text><text x=\"228\" y=\"150\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">B</text><text x=\"56\" y=\"150\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">C</text></svg>",
+    "visualCaption": "직각(90°) 꺾쇠 표시와 마주 보는 가장 긴 변(?)을 확인해 보세요.",
     "choices": [
-      "빗변",
-      "밑변"
+      "밑변",
+      "높이",
+      "빗변"
     ],
     "answer": "빗변",
+    "answerIndex": 2,
     "hint": "비스듬하게 가장 길게 뻗어 있는 변이에요.",
-    "explanation": "직각삼각형에서 직각의 대변이자 가장 긴 변을 빗변이라고 합니다."
+    "explanation": "직각삼각형에서 직각(90°)의 대변이자 가장 긴 변을 빗변이라고 합니다."
   },
   {
     "id": "m-2-2-37",
@@ -584,11 +664,13 @@
     "bundleLabel": "피타고라스 정리 (1~5번)",
     "question": "빗변의 길이가 c이고 나머지 두 변이 a, b인 직각삼각형에서 성립하는 식은?",
     "choices": [
+      "a + b = c",
       "a² + b² = c²",
-      "a + b = c"
+      "a × b = c"
     ],
     "answer": "a² + b² = c²",
-    "hint": "각 변의 길이를 제곱해서 더해야 해요.",
+    "answerIndex": 1,
+    "hint": "각 변의 길이를 제곱(²)해서 더해야 해요.",
     "explanation": "피타고라스 정리는 직각을 낀 두 변의 제곱의 합이 빗변의 제곱과 같다는 공식(a² + b² = c²)입니다."
   },
   {
@@ -601,9 +683,11 @@
     "question": "직각을 낀 두 변이 3과 4일 때, 빗변의 길이는 얼마일까요?",
     "choices": [
       "5",
-      "6"
+      "6",
+      "7"
     ],
     "answer": "5",
+    "answerIndex": 0,
     "hint": "3² + 4² = 9 + 16 = 25예요.",
     "explanation": "9 + 16 = 25이고 5² = 25이므로 가장 유명한 직각삼각형 3-4-5입니다."
   },
@@ -616,10 +700,12 @@
     "bundleLabel": "피타고라스 정리 (1~5번)",
     "question": "직각을 낀 두 변이 5와 12일 때, 빗변의 길이는 얼마일까요?",
     "choices": [
+      "11",
       "13",
       "15"
     ],
     "answer": "13",
+    "answerIndex": 1,
     "hint": "5² + 12² = 25 + 144 = 169예요.",
     "explanation": "25 + 144 = 169이고 13² = 169이므로 빗변의 길이는 13입니다."
   },
@@ -630,12 +716,14 @@
     "unitOrder": 3,
     "unitName": "도형의 닮음",
     "bundleLabel": "피타고라스 정리 (1~5번)",
-    "question": "세 변의 길이가 6, 8, 10인 삼각형은 직각삼각형일까요?",
+    "question": "세 변의 길이가 6, 8, 10인 삼각형(△)은 어떤 삼각형일까요?",
     "choices": [
-      "직각삼각형이다",
-      "직각삼각형이 아니다"
+      "직각삼각형",
+      "정삼각형",
+      "이등변삼각형"
     ],
-    "answer": "직각삼각형이다",
+    "answer": "직각삼각형",
+    "answerIndex": 0,
     "hint": "6² + 8²과 10²이 같은지 계산해 보세요.",
     "explanation": "36 + 64 = 100이고 10² = 100으로 피타고라스 정리가 성립하므로 직각삼각형입니다."
   },
@@ -648,10 +736,12 @@
     "bundleLabel": "경우의 수 (1~5번)",
     "question": "동전 1개를 던졌을 때 나올 수 있는 모든 경우의 수는 몇 가지일까요?",
     "choices": [
+      "1가지",
       "2가지",
       "6가지"
     ],
     "answer": "2가지",
+    "answerIndex": 1,
     "hint": "앞면과 뒷면이 있어요.",
     "explanation": "동전 1개는 앞면 또는 뒷면으로 총 2가지 경우가 나옵니다."
   },
@@ -664,10 +754,12 @@
     "bundleLabel": "경우의 수 (1~5번)",
     "question": "주사위 1개를 던졌을 때 나올 수 있는 모든 경우의 수는 몇 가지일까요?",
     "choices": [
-      "6가지",
-      "2가지"
+      "2가지",
+      "4가지",
+      "6가지"
     ],
     "answer": "6가지",
+    "answerIndex": 2,
     "hint": "1부터 6까지의 눈이 있어요.",
     "explanation": "주사위 1개를 던지면 1, 2, 3, 4, 5, 6으로 총 6가지 경우가 나옵니다."
   },
@@ -681,9 +773,11 @@
     "question": "주사위 1개를 던질 때 1 또는 6의 눈이 나오는 경우의 수는 몇 가지일까요?",
     "choices": [
       "2가지",
-      "1가지"
+      "1가지",
+      "6가지"
     ],
     "answer": "2가지",
+    "answerIndex": 0,
     "hint": "'또는'일 때는 두 경우의 수를 더해요(합의 법칙).",
     "explanation": "1이 나오는 경우(1가지) + 6이 나오는 경우(1가지) = 2가지입니다."
   },
@@ -696,10 +790,12 @@
     "bundleLabel": "경우의 수 (1~5번)",
     "question": "동전 2개를 동시에 던질 때 나올 수 있는 모든 경우의 수는 몇 가지일까요?",
     "choices": [
+      "2가지",
       "4가지",
-      "2가지"
+      "6가지"
     ],
     "answer": "4가지",
+    "answerIndex": 1,
     "hint": "'동시에'일 때는 2 × 2로 곱해 보세요(곱의 법칙).",
     "explanation": "각 동전이 2가지씩이므로 2 × 2 = 4가지(앞앞, 앞뒤, 뒤앞, 뒤뒤)입니다."
   },
@@ -712,10 +808,12 @@
     "bundleLabel": "경우의 수 (1~5번)",
     "question": "서로 다른 3명을 한 줄로 세우는 경우의 수는 모두 몇 가지일까요?",
     "choices": [
+      "3가지",
       "6가지",
-      "3가지"
+      "9가지"
     ],
     "answer": "6가지",
+    "answerIndex": 1,
     "hint": "첫째 자리 3명 × 둘째 자리 2명 × 셋째 자리 1명이에요.",
     "explanation": "3 × 2 × 1 = 6가지 방법으로 한 줄에 세울 수 있습니다."
   },
@@ -729,11 +827,13 @@
     "question": "어떤 사건이 일어날 확률을 구하는 바른 식은 무엇일까요?",
     "choices": [
       "일어나는 경우의 수 ÷ 모든 경우의 수",
-      "모든 경우의 수 ÷ 일어나는 경우의 수"
+      "모든 경우의 수 ÷ 일어나는 경우의 수",
+      "일어나는 경우의 수 × 모든 경우의 수"
     ],
     "answer": "일어나는 경우의 수 ÷ 모든 경우의 수",
+    "answerIndex": 0,
     "hint": "전체(분모) 중에서 원하는 것(분자)의 비율이에요.",
-    "explanation": "확률은 전체 모든 경우의 수 분의 해당 사건이 일어나는 경우의 수로 구합니다."
+    "explanation": "확률은 (일어나는 경우의 수) ÷ (모든 경우의 수), 즉 [[분수:일어나는 경우의 수/모든 경우의 수]]로 구합니다."
   },
   {
     "id": "m-2-2-47",
@@ -744,12 +844,14 @@
     "bundleLabel": "확률 (1~5번)",
     "question": "동전 1개를 던졌을 때 앞면이 나올 확률은 얼마일까요?",
     "choices": [
-      "1/2",
-      "1/6"
+      "[[분수:1/6]]",
+      "[[분수:1/2]]",
+      "[[분수:1/3]]"
     ],
-    "answer": "1/2",
+    "answer": "[[분수:1/2]]",
+    "answerIndex": 1,
     "hint": "전체 2가지 중 앞면은 1가지예요.",
-    "explanation": "모든 경우 2가지 중 앞면이 1가지이므로 확률은 1/2입니다."
+    "explanation": "모든 경우 2가지 중 앞면이 1가지이므로 확률은 [[분수:1/2]]입니다."
   },
   {
     "id": "m-2-2-48",
@@ -759,13 +861,17 @@
     "unitName": "확률",
     "bundleLabel": "확률 (1~5번)",
     "question": "주사위 1개를 던졌을 때 짝수의 눈이 나올 확률은 얼마일까요?",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 180\"><rect width=\"280\" height=\"180\" rx=\"14\" fill=\"#FFFDF7\"/><line x1=\"28\" y1=\"138\" x2=\"252\" y2=\"138\" stroke=\"#6C4043\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"46\" y=\"42\" width=\"42\" height=\"96\" rx=\"6\" fill=\"#FFF2B8\" stroke=\"#6C4043\" stroke-width=\"2\"/><rect x=\"119\" y=\"90\" width=\"42\" height=\"48\" rx=\"6\" fill=\"#DCEEE2\" stroke=\"#6C4043\" stroke-width=\"2\"/><rect x=\"192\" y=\"90\" width=\"42\" height=\"48\" rx=\"6\" fill=\"#FDE4E8\" stroke=\"#6C4043\" stroke-width=\"2\"/><text x=\"67\" y=\"33\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">6</text><text x=\"140\" y=\"81\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">3</text><text x=\"213\" y=\"81\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#6C4043\">3</text><text x=\"67\" y=\"158\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">전체</text><text x=\"140\" y=\"158\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">짝수</text><text x=\"213\" y=\"158\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#6C4043\">홀수</text></svg>",
+    "visualCaption": "전체 눈 6가지 중에서 짝수(2, 4, 6)는 3가지, 홀수(1, 3, 5)는 3가지예요.",
     "choices": [
-      "1/2",
-      "1/3"
+      "[[분수:1/3]]",
+      "[[분수:1/6]]",
+      "[[분수:1/2]]"
     ],
-    "answer": "1/2",
+    "answer": "[[분수:1/2]]",
+    "answerIndex": 2,
     "hint": "짝수는 2, 4, 6으로 모두 3가지예요.",
-    "explanation": "전체 6가지 중 짝수가 3가지이므로 3/6 = 1/2입니다."
+    "explanation": "전체 6가지 중 짝수가 3가지이므로 [[분수:3/6]] = [[분수:1/2]]입니다."
   },
   {
     "id": "m-2-2-49",
@@ -777,10 +883,12 @@
     "question": "반드시 일어나는 사건의 확률은 얼마일까요?",
     "choices": [
       "1",
-      "0"
+      "0",
+      "[[분수:1/2]]"
     ],
     "answer": "1",
-    "hint": "100% 일어나는 일을 숫자로 나타내면 얼마일까요?",
+    "answerIndex": 0,
+    "hint": "모든 경우의 수와 일어나는 경우의 수가 같아요.",
     "explanation": "반드시 일어나는 사건은 모든 경우와 같으므로 확률이 항상 1입니다."
   },
   {
@@ -792,10 +900,12 @@
     "bundleLabel": "확률 (1~5번)",
     "question": "절대로 일어나지 않는 사건의 확률은 얼마일까요?",
     "choices": [
+      "1",
       "0",
-      "1"
+      "[[분수:1/2]]"
     ],
     "answer": "0",
+    "answerIndex": 1,
     "hint": "일어나는 경우의 수가 0가지예요.",
     "explanation": "절대로 일어나지 않는 사건은 경우의 수가 0이므로 확률이 항상 0입니다."
   },
@@ -810,9 +920,11 @@
     "pronunciation": "임포턴트",
     "choices": [
       "중요한",
-      "지루한"
+      "지루한",
+      "어두운"
     ],
     "answer": "중요한",
+    "answerIndex": 0,
     "hint": "꼭 챙겨야 할 핵심적인 일을 말할 때 써요.",
     "explanation": "important는 '중요한'이라는 뜻의 형용사예요."
   },
@@ -826,10 +938,12 @@
     "question": "remember의 뜻은 무엇일까요?",
     "pronunciation": "리멤버",
     "choices": [
+      "잊어버리다",
       "기억하다",
-      "잊어버리다"
+      "빌리다"
     ],
     "answer": "기억하다",
+    "answerIndex": 1,
     "hint": "머릿속에 잘 담아 두고 떠올리는 행동이에요.",
     "explanation": "remember는 '기억하다'라는 뜻의 동사예요."
   },
@@ -843,10 +957,12 @@
     "question": "different의 뜻은 무엇일까요?",
     "pronunciation": "디퍼런트",
     "choices": [
-      "다른",
-      "비슷한"
+      "비슷한",
+      "조용한",
+      "다른"
     ],
     "answer": "다른",
+    "answerIndex": 2,
     "hint": "서로 똑같지 않을 때 쓰는 표현이에요.",
     "explanation": "different는 '다른'이라는 뜻의 형용사예요."
   },
@@ -861,9 +977,11 @@
     "pronunciation": "바로우",
     "choices": [
       "빌리다",
-      "버리다"
+      "버리다",
+      "닫다"
     ],
     "answer": "빌리다",
+    "answerIndex": 0,
     "hint": "도서관에서 책을 잠시 가져올 때 써요.",
     "explanation": "borrow는 '빌리다'라는 뜻의 동사예요."
   },
@@ -877,10 +995,12 @@
     "question": "decide의 뜻은 무엇일까요?",
     "pronunciation": "디사이드",
     "choices": [
+      "포기하다",
       "결정하다",
-      "포기하다"
+      "기다리다"
     ],
     "answer": "결정하다",
+    "answerIndex": 1,
     "hint": "여러 선택지 중 하나를 마음으로 정하는 거예요.",
     "explanation": "decide는 '결정하다'라는 뜻의 동사예요."
   },
@@ -895,9 +1015,11 @@
     "pronunciation": "어라이브",
     "choices": [
       "도착하다",
-      "떠나다"
+      "떠나다",
+      "쉬다"
     ],
     "answer": "도착하다",
+    "answerIndex": 0,
     "hint": "목적지에 막 다다랐을 때 쓰는 단어예요.",
     "explanation": "arrive는 '도착하다'라는 뜻의 동사예요."
   },
@@ -911,10 +1033,12 @@
     "question": "practice의 뜻은 무엇일까요?",
     "pronunciation": "프랙티스",
     "choices": [
+      "휴식하다",
       "연습하다",
-      "휴식하다"
+      "잠그다"
     ],
     "answer": "연습하다",
+    "answerIndex": 1,
     "hint": "더 잘하기 위해 꾸준히 해 보는 일이에요.",
     "explanation": "practice는 '연습하다, 연습'이라는 뜻이에요."
   },
@@ -928,10 +1052,12 @@
     "question": "explain의 뜻은 무엇일까요?",
     "pronunciation": "익스플레인",
     "choices": [
-      "설명하다",
-      "숨기다"
+      "숨기다",
+      "고치다",
+      "설명하다"
     ],
     "answer": "설명하다",
+    "answerIndex": 2,
     "hint": "상대가 이해하기 쉽게 풀어서 말해 주는 거예요.",
     "explanation": "explain은 '설명하다'라는 뜻의 동사예요."
   },
@@ -946,9 +1072,11 @@
     "pronunciation": "프리페어",
     "choices": [
       "준비하다",
-      "취소하다"
+      "취소하다",
+      "미루다"
     ],
     "answer": "준비하다",
+    "answerIndex": 0,
     "hint": "미리 채비를 해 두는 행동이에요.",
     "explanation": "prepare는 '준비하다'라는 뜻의 동사예요."
   },
@@ -962,10 +1090,12 @@
     "question": "invite의 뜻은 무엇일까요?",
     "pronunciation": "인바이트",
     "choices": [
+      "거절하다",
       "초대하다",
-      "거절하다"
+      "숨다"
     ],
     "answer": "초대하다",
+    "answerIndex": 1,
     "hint": "친구를 파티나 집에 오라고 부르는 거예요.",
     "explanation": "invite는 '초대하다'라는 뜻의 동사예요."
   },
@@ -980,9 +1110,11 @@
     "pronunciation": "추즈",
     "choices": [
       "선택하다",
-      "놓치다"
+      "놓치다",
+      "던지다"
     ],
     "answer": "선택하다",
+    "answerIndex": 0,
     "hint": "여럿 중에서 마음에 드는 것을 고르는 거예요.",
     "explanation": "choose는 '선택하다, 고르다'라는 뜻의 동사예요."
   },
@@ -996,10 +1128,12 @@
     "question": "finish의 뜻은 무엇일까요?",
     "pronunciation": "피니시",
     "choices": [
+      "시작하다",
       "끝내다",
-      "시작하다"
+      "열다"
     ],
     "answer": "끝내다",
+    "answerIndex": 1,
     "hint": "하던 일을 마무리하는 거예요.",
     "explanation": "finish는 '끝내다, 마치다'라는 뜻의 동사예요."
   },
@@ -1013,10 +1147,12 @@
     "question": "repeat의 뜻은 무엇일까요?",
     "pronunciation": "리피트",
     "choices": [
-      "반복하다",
-      "멈추다"
+      "멈추다",
+      "지우다",
+      "반복하다"
     ],
     "answer": "반복하다",
+    "answerIndex": 2,
     "hint": "같은 말이나 행동을 다시 한 번 하는 거예요.",
     "explanation": "repeat는 '반복하다, 따라 하다'라는 뜻의 동사예요."
   },
@@ -1031,9 +1167,11 @@
     "pronunciation": "빌리브",
     "choices": [
       "믿다",
-      "의심하다"
+      "의심하다",
+      "놀라다"
     ],
     "answer": "믿다",
+    "answerIndex": 0,
     "hint": "사실이라고 생각하고 마음을 맡기는 거예요.",
     "explanation": "believe는 '믿다'라는 뜻의 동사예요."
   },
@@ -1047,10 +1185,12 @@
     "question": "support의 뜻은 무엇일까요?",
     "pronunciation": "서포트",
     "choices": [
+      "반대하다",
       "응원하다",
-      "반대하다"
+      "떠나다"
     ],
     "answer": "응원하다",
+    "answerIndex": 1,
     "hint": "옆에서 힘을 보태고 도와주는 뜻이에요.",
     "explanation": "support는 '응원하다, 지지하다, 돕다'라는 뜻이에요."
   },
@@ -1065,9 +1205,11 @@
     "pronunciation": "네이버",
     "choices": [
       "이웃",
-      "손님"
+      "손님",
+      "기사"
     ],
     "answer": "이웃",
+    "answerIndex": 0,
     "hint": "가까운 집이나 같은 동네에 사는 사람이에요.",
     "explanation": "neighbor는 '이웃'이라는 뜻의 명사예요."
   },
@@ -1081,10 +1223,12 @@
     "question": "healthy의 뜻은 무엇일까요?",
     "pronunciation": "헬시",
     "choices": [
+      "피곤한",
       "건강한",
-      "피곤한"
+      "졸린"
     ],
     "answer": "건강한",
+    "answerIndex": 1,
     "hint": "몸과 마음이 튼튼한 상태를 말해요.",
     "explanation": "healthy는 '건강한'이라는 뜻의 형용사예요."
   },
@@ -1098,10 +1242,12 @@
     "question": "promise의 뜻은 무엇일까요?",
     "pronunciation": "프라미스",
     "choices": [
-      "약속",
-      "비밀"
+      "비밀",
+      "거짓",
+      "약속"
     ],
     "answer": "약속",
+    "answerIndex": 2,
     "hint": "서로 꼭 지키자고 정하는 말이에요.",
     "explanation": "promise는 '약속, 약속하다'라는 뜻이에요."
   },
@@ -1116,9 +1262,11 @@
     "pronunciation": "유즈풀",
     "choices": [
       "유용한",
-      "불편한"
+      "불편한",
+      "위험한"
     ],
     "answer": "유용한",
+    "answerIndex": 0,
     "hint": "실생활에서 쓰기 좋고 도움이 많이 될 때 써요.",
     "explanation": "useful은 '유용한, 도움이 되는'이라는 뜻의 형용사예요."
   },
@@ -1132,10 +1280,12 @@
     "question": "share의 뜻은 무엇일까요?",
     "pronunciation": "셰어",
     "choices": [
+      "숨기다",
       "나누다",
-      "숨기다"
+      "잠그다"
     ],
     "answer": "나누다",
+    "answerIndex": 1,
     "hint": "간식이나 이야기를 친구와 함께하는 거예요.",
     "explanation": "share는 '나누다, 공유하다'라는 뜻의 동사예요."
   },
@@ -1150,9 +1300,11 @@
     "pronunciation": "컴퍼터블",
     "choices": [
       "편안한",
-      "불편한"
+      "불편한",
+      "차가운"
     ],
     "answer": "편안한",
+    "answerIndex": 0,
     "hint": "푹신한 의자나 포근한 옷의 느낌이에요.",
     "explanation": "comfortable은 '편안한'이라는 뜻의 형용사예요."
   },
@@ -1166,10 +1318,12 @@
     "question": "problem의 뜻은 무엇일까요?",
     "pronunciation": "프라블럼",
     "choices": [
+      "선물",
       "문제",
-      "선물"
+      "대답"
     ],
     "answer": "문제",
+    "answerIndex": 1,
     "hint": "풀어 나가야 할 숙제나 어려운 상황을 말해요.",
     "explanation": "problem은 '문제'라는 뜻의 명사예요."
   },
@@ -1183,10 +1337,12 @@
     "question": "reason의 뜻은 무엇일까요?",
     "pronunciation": "리즌",
     "choices": [
-      "이유",
-      "날짜"
+      "날짜",
+      "장소",
+      "이유"
     ],
     "answer": "이유",
+    "answerIndex": 2,
     "hint": "'왜 그랬는지'에 대한 답이에요.",
     "explanation": "reason은 '이유'라는 뜻의 명사예요."
   },
@@ -1201,9 +1357,11 @@
     "pronunciation": "하비",
     "choices": [
       "취미",
-      "숙제"
+      "숙제",
+      "약속"
     ],
     "answer": "취미",
+    "answerIndex": 0,
     "hint": "쉬는 시간에 즐겨 하는 나만의 활동이에요.",
     "explanation": "hobby는 '취미'라는 뜻의 명사예요."
   },
@@ -1217,10 +1375,12 @@
     "question": "weather의 뜻은 무엇일까요?",
     "pronunciation": "웨더",
     "choices": [
+      "계절",
       "날씨",
-      "계절"
+      "시간"
     ],
     "answer": "날씨",
+    "answerIndex": 1,
     "hint": "맑음, 흐림, 비 오는 오늘의 하늘 상태예요.",
     "explanation": "weather는 '날씨'라는 뜻의 명사예요."
   },
@@ -1235,9 +1395,11 @@
     "pronunciation": "겟 업",
     "choices": [
       "일어나다",
-      "눕다"
+      "눕다",
+      "달리다"
     ],
     "answer": "일어나다",
+    "answerIndex": 0,
     "hint": "아침에 침대에서 몸을 일으키는 모습이에요.",
     "explanation": "get up은 '(잠자리에서) 일어나다'라는 뜻의 숙어예요."
   },
@@ -1251,10 +1413,12 @@
     "question": "sit down의 뜻은 무엇일까요?",
     "pronunciation": "싯 다운",
     "choices": [
+      "서다",
       "앉다",
-      "서다"
+      "뛰다"
     ],
     "answer": "앉다",
+    "answerIndex": 1,
     "hint": "아래(down)로 자리를 잡는 동작이에요.",
     "explanation": "sit down은 '앉다'라는 뜻의 숙어예요."
   },
@@ -1268,10 +1432,12 @@
     "question": "turn on의 뜻은 무엇일까요?",
     "pronunciation": "턴 온",
     "choices": [
-      "켜다",
-      "끄다"
+      "끄다",
+      "밀다",
+      "켜다"
     ],
     "answer": "켜다",
+    "answerIndex": 2,
     "hint": "on은 스위치가 작동하는 상태예요.",
     "explanation": "turn on은 '(불·TV 등을) 켜다'라는 뜻의 숙어예요."
   },
@@ -1286,9 +1452,11 @@
     "pronunciation": "룩 앳",
     "choices": [
       "~을 보다",
-      "~을 듣다"
+      "~을 듣다",
+      "~을 만지다"
     ],
     "answer": "~을 보다",
+    "answerIndex": 0,
     "hint": "어느 한 곳을 눈으로 바라볼 때 써요.",
     "explanation": "look at은 '~을 보다'라는 뜻의 숙어예요."
   },
@@ -1302,10 +1470,12 @@
     "question": "come back의 뜻은 무엇일까요?",
     "pronunciation": "컴 백",
     "choices": [
+      "나가다",
       "돌아오다",
-      "나가다"
+      "멈추다"
     ],
     "answer": "돌아오다",
+    "answerIndex": 1,
     "hint": "back은 '다시 원래 자리로'라는 느낌이에요.",
     "explanation": "come back은 '돌아오다'라는 뜻의 숙어예요."
   },
@@ -1320,9 +1490,11 @@
     "pronunciation": "턴 오프",
     "choices": [
       "끄다",
-      "켜다"
+      "켜다",
+      "열다"
     ],
     "answer": "끄다",
+    "answerIndex": 0,
     "hint": "off는 스위치를 내려 전원을 끊는 느낌이에요.",
     "explanation": "turn off는 '(불·TV 등을) 끄다'라는 뜻의 숙어예요."
   },
@@ -1336,10 +1508,12 @@
     "question": "stand up의 뜻은 무엇일까요?",
     "pronunciation": "스탠드 업",
     "choices": [
+      "앉다",
       "일어서다",
-      "앉다"
+      "눕다"
     ],
     "answer": "일어서다",
+    "answerIndex": 1,
     "hint": "의자에서 위(up)로 일어나는 동작이에요.",
     "explanation": "stand up은 '일어서다'라는 뜻의 숙어예요."
   },
@@ -1353,10 +1527,12 @@
     "question": "go out의 뜻은 무엇일까요?",
     "pronunciation": "고 아웃",
     "choices": [
-      "외출하다",
-      "들어가다"
+      "들어가다",
+      "잠들다",
+      "외출하다"
     ],
     "answer": "외출하다",
+    "answerIndex": 2,
     "hint": "집 밖(out)으로 나가는 거예요.",
     "explanation": "go out은 '밖에 나가다, 외출하다'라는 뜻의 숙어예요."
   },
@@ -1371,9 +1547,11 @@
     "pronunciation": "웨이크 업",
     "choices": [
       "잠에서 깨다",
-      "잠들다"
+      "잠들다",
+      "꿈꾸다"
     ],
     "answer": "잠에서 깨다",
+    "answerIndex": 0,
     "hint": "알람 소리에 눈을 번쩍 뜨는 순간이에요.",
     "explanation": "wake up은 '잠에서 깨다, 깨우다'라는 뜻의 숙어예요."
   },
@@ -1387,10 +1565,12 @@
     "question": "look for의 뜻은 무엇일까요?",
     "pronunciation": "룩 포",
     "choices": [
+      "~을 버리다",
       "~을 찾다",
-      "~을 버리다"
+      "~을 감추다"
     ],
     "answer": "~을 찾다",
+    "answerIndex": 1,
     "hint": "잃어버린 물건을 여기저기 살피는 거예요.",
     "explanation": "look for는 '~을 찾다'라는 뜻의 숙어예요."
   },
@@ -1405,9 +1585,11 @@
     "pronunciation": "풋 온",
     "choices": [
       "(옷·신발을) 입다/신다",
-      "(옷·신발을) 벗다"
+      "(옷·신발을) 벗다",
+      "(옷·신발을) 개다"
     ],
     "answer": "(옷·신발을) 입다/신다",
+    "answerIndex": 0,
     "hint": "몸 위(on)에 걸쳐 올리는 동작이에요.",
     "explanation": "put on은 '입다, 쓰다, 신다'라는 뜻의 숙어예요."
   },
@@ -1421,10 +1603,12 @@
     "question": "take off의 뜻은 무엇일까요?",
     "pronunciation": "테이크 오프",
     "choices": [
+      "(옷·신발을) 입다",
       "(옷·신발을) 벗다",
-      "(옷·신발을) 입다"
+      "(옷·신발을) 씻다"
     ],
     "answer": "(옷·신발을) 벗다",
+    "answerIndex": 1,
     "hint": "off는 몸에서 떼어 내는 느낌이에요.",
     "explanation": "take off는 '(옷·모자·신발을) 벗다'라는 뜻의 숙어예요."
   },
@@ -1438,10 +1622,12 @@
     "question": "come in의 뜻은 무엇일까요?",
     "pronunciation": "컴 인",
     "choices": [
-      "들어오다",
-      "나가다"
+      "나가다",
+      "지나가다",
+      "들어오다"
     ],
     "answer": "들어오다",
+    "answerIndex": 2,
     "hint": "방 안(in)으로 오라고 할 때 써요.",
     "explanation": "come in은 '들어오다'라는 뜻의 숙어예요."
   },
@@ -1456,9 +1642,11 @@
     "pronunciation": "고 홈",
     "choices": [
       "집에 가다",
-      "밖에 나가다"
+      "밖에 나가다",
+      "가게에 들르다"
     ],
     "answer": "집에 가다",
+    "answerIndex": 0,
     "hint": "home은 '집으로'라는 뜻이에요.",
     "explanation": "go home은 '집에 가다'라는 뜻의 숙어예요."
   },
@@ -1472,10 +1660,12 @@
     "question": "wait for의 뜻은 무엇일까요?",
     "pronunciation": "웨이트 포",
     "choices": [
+      "~을 따라가다",
       "~을 기다리다",
-      "~을 따라가다"
+      "~을 지나치다"
     ],
     "answer": "~을 기다리다",
+    "answerIndex": 1,
     "hint": "버스나 친구가 올 때까지 서 있는 거예요.",
     "explanation": "wait for는 '~을 기다리다'라는 뜻의 숙어예요."
   },
@@ -1490,9 +1680,11 @@
     "pronunciation": "리슨 투",
     "choices": [
       "~을 듣다",
-      "~을 그리다"
+      "~을 그리다",
+      "~을 적다"
     ],
     "answer": "~을 듣다",
+    "answerIndex": 0,
     "hint": "음악이나 이야기에 귀를 기울이는 거예요.",
     "explanation": "listen to는 '~을 (귀 기울여) 듣다'라는 뜻의 숙어예요."
   },
@@ -1506,10 +1698,12 @@
     "question": "ask for의 뜻은 무엇일까요?",
     "pronunciation": "애스크 포",
     "choices": [
+      "~을 돌려주다",
       "~을 요청하다",
-      "~을 돌려주다"
+      "~을 감추다"
     ],
     "answer": "~을 요청하다",
+    "answerIndex": 1,
     "hint": "도움이나 필요한 것을 달라고 말하는 거예요.",
     "explanation": "ask for는 '~을 요청하다, 부탁하다'라는 뜻의 숙어예요."
   },
@@ -1523,10 +1717,12 @@
     "question": "pick up의 뜻은 무엇일까요?",
     "pronunciation": "픽 업",
     "choices": [
-      "줍다/집어 들다",
-      "떨어뜨리다"
+      "떨어뜨리다",
+      "밀어내다",
+      "줍다/집어 들다"
     ],
     "answer": "줍다/집어 들다",
+    "answerIndex": 2,
     "hint": "바닥에 있는 물건을 위(up)로 들어 올리는 거예요.",
     "explanation": "pick up은 '줍다, 집어 들다'라는 뜻의 숙어예요."
   },
@@ -1541,9 +1737,11 @@
     "pronunciation": "라이트 다운",
     "choices": [
       "받아 적다",
-      "지우다"
+      "지우다",
+      "접어 두다"
     ],
     "answer": "받아 적다",
+    "answerIndex": 0,
     "hint": "공책에 아래로 꾹꾹 써 내려가는 모습이에요.",
     "explanation": "write down은 '적다, 메모하다'라는 뜻의 숙어예요."
   },
@@ -1557,10 +1755,12 @@
     "question": "find out의 뜻은 무엇일까요?",
     "pronunciation": "파인드 아웃",
     "choices": [
+      "감추다",
       "알아내다",
-      "감추다"
+      "잊어버리다"
     ],
     "answer": "알아내다",
+    "answerIndex": 1,
     "hint": "모르던 사실을 찾아서 알게 되는 거예요.",
     "explanation": "find out은 '(사실 등을) 알아내다'라는 뜻의 숙어예요."
   },
@@ -1575,9 +1775,11 @@
     "pronunciation": "기브 업",
     "choices": [
       "포기하다",
-      "계속하다"
+      "계속하다",
+      "기다리다"
     ],
     "answer": "포기하다",
+    "answerIndex": 0,
     "hint": "하던 일을 도중에 그만두는 뜻이에요.",
     "explanation": "give up은 '포기하다'라는 뜻의 숙어예요."
   },
@@ -1591,10 +1793,12 @@
     "question": "try on의 뜻은 무엇일까요?",
     "pronunciation": "트라이 온",
     "choices": [
+      "(옷을) 세탁하다",
       "(옷을) 입어 보다",
-      "(옷을) 세탁하다"
+      "(옷을) 접다"
     ],
     "answer": "(옷을) 입어 보다",
+    "answerIndex": 1,
     "hint": "가게에서 사이즈가 맞는지 걸쳐 보는 거예요.",
     "explanation": "try on은 '(옷·신발을) 입어/신어 보다'라는 뜻의 숙어예요."
   },
@@ -1608,10 +1812,12 @@
     "question": "help out의 뜻은 무엇일까요?",
     "pronunciation": "헬프 아웃",
     "choices": [
-      "도와주다",
-      "방해하다"
+      "방해하다",
+      "구경하다",
+      "도와주다"
     ],
     "answer": "도와주다",
+    "answerIndex": 2,
     "hint": "어려운 상황에서 힘을 보태 주는 거예요.",
     "explanation": "help out은 '(필요할 때) 도와주다'라는 뜻의 숙어예요."
   },
@@ -1626,9 +1832,11 @@
     "pronunciation": "치어 업",
     "choices": [
       "기운 내다",
-      "화내다"
+      "화내다",
+      "지치다"
     ],
     "answer": "기운 내다",
+    "answerIndex": 0,
     "hint": "기분을 위로(up) 끌어올려 주는 말이에요.",
     "explanation": "cheer up은 '기운 내다, 힘내다'라는 뜻의 숙어예요."
   },
@@ -1642,10 +1850,12 @@
     "question": "take care의 뜻은 무엇일까요?",
     "pronunciation": "테이크 케어",
     "choices": [
+      "서두르다",
       "조심하다/잘 지내다",
-      "서두르다"
+      "늦잠 자다"
     ],
     "answer": "조심하다/잘 지내다",
+    "answerIndex": 1,
     "hint": "헤어질 때 건강과 안전을 바라는 인사예요.",
     "explanation": "take care는 '조심하다, 몸조심하다, 잘 지내다'라는 뜻의 숙어예요."
   }
