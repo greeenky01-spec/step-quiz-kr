@@ -668,7 +668,7 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "unit-btn";
-    btn.addEventListener("click", () => startBundle(bundle, 0));
+    btn.addEventListener("click", () => startFreshBundle(bundle));
 
     const main = document.createElement("span");
     main.className = "unit-btn-main";
@@ -757,10 +757,27 @@
   function handleResumeClick() {
     if (state.bundles.length === 0) return;
     const { bundle, questionIndex, savedSession } = resolveResumeTarget();
-    startBundle(bundle, questionIndex, savedSession);
+    resumeSavedBundle(bundle, questionIndex, savedSession);
   }
 
-  function startBundle(bundle, startIndex, savedSession) {
+  /* 홈에서 단원/묶음 카드를 직접 클릭했을 때는 항상 해당 묶음의 새 세션을 시작 */
+  function startFreshBundle(bundle) {
+    if (!bundle) return;
+    state.currentBundle = bundle;
+    state.bundleFinalized = false;
+    state.sessionQuestions = buildSessionQuestionsWithAutoReview(bundle);
+    state.firstTryResults = [];
+    state.questionIndex = 0;
+
+    persistCurrentSession();
+    updateResumeButton();
+    showView("quiz");
+    renderCurrentQuestion();
+  }
+
+  /* 이어보기(#resume-btn)를 눌렀을 때만 저장된 stepQuizLastSession 복원 */
+  function resumeSavedBundle(bundle, startIndex, savedSession) {
+    if (!bundle) return;
     state.currentBundle = bundle;
     state.bundleFinalized = false;
 
@@ -856,17 +873,20 @@
       .slice(0, 2)
       .map((q) => Object.assign({}, q, { _isMixedReview: true }));
 
-    // 묶음 앞부분에 자연스럽게 섞어서 배치 (0번, 2번 위치 등)
+    // 첫 문제는 항상 클릭한 묶음의 1번 문제를 유지하고, 복습 문제는 2번째 이후 앞부분에 자연스럽게 섞기
     const merged = [];
+    if (baseQuestions.length === 0) {
+      return picked;
+    }
     if (picked.length === 1) {
-      merged.push(picked[0], ...baseQuestions);
+      merged.push(baseQuestions[0], picked[0], ...baseQuestions.slice(1));
     } else if (picked.length >= 2) {
-      merged.push(picked[0]);
-      if (baseQuestions.length > 0) {
-        merged.push(baseQuestions[0]);
+      merged.push(baseQuestions[0], picked[0]);
+      if (baseQuestions.length > 1) {
+        merged.push(baseQuestions[1], picked[1], ...baseQuestions.slice(2));
+      } else {
+        merged.push(picked[1]);
       }
-      merged.push(picked[1]);
-      merged.push(...baseQuestions.slice(1));
     }
     return merged;
   }
@@ -936,6 +956,7 @@
     renderStepDots(total, state.questionIndex);
 
     renderFormattedMathText(dom.quizQuestion, question.question);
+    resetQuestionVisual(dom.questionVisual);
     renderQuestionVisual(question, dom.questionVisual);
 
     if (
@@ -1619,6 +1640,7 @@
     renderStepDots(total, state.reviewIndex, dom.reviewStepDots);
 
     renderFormattedMathText(dom.reviewQuestion, q.question || "");
+    resetQuestionVisual(dom.reviewQuestionVisual);
     renderQuestionVisual(q, dom.reviewQuestionVisual);
 
     if (
@@ -1828,6 +1850,7 @@
     clearNextCooldownTimer();
     stopSpeechActivities();
     resetGeminiStatus();
+    resetQuestionVisual(dom.questionVisual);
 
     const bundle = state.currentBundle;
     const totalCount = state.sessionQuestions.length;
@@ -1878,6 +1901,8 @@
     clearNextCooldownTimer();
     stopSpeechActivities();
     resetGeminiStatus();
+    resetQuestionVisual(dom.questionVisual);
+    resetQuestionVisual(dom.reviewQuestionVisual);
     renderReviewHomeCard();
     updateResumeButton();
     renderStampCount();
@@ -2276,18 +2301,23 @@
     return document.importNode(svgRoot, true);
   }
 
-  function renderQuestionVisual(question, container) {
+  function resetQuestionVisual(container) {
     if (!container) return;
     container.textContent = "";
+    container.hidden = true;
+    container.classList.add("is-hidden");
+  }
+
+  function renderQuestionVisual(question, container) {
+    if (!container) return;
+    resetQuestionVisual(container);
 
     if (!question || typeof question.svg !== "string") {
-      container.classList.add("is-hidden");
       return;
     }
 
     const safeSvgNode = sanitizeSvgElement(question.svg);
     if (!safeSvgNode) {
-      container.classList.add("is-hidden");
       return;
     }
 
@@ -2303,6 +2333,7 @@
       container.appendChild(captionEl);
     }
 
+    container.hidden = false;
     container.classList.remove("is-hidden");
   }
 
