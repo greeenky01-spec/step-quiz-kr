@@ -313,6 +313,7 @@
       }
 
       state.questions = data;
+      hydrateAutoReviewQueueFromQuestions();
       state.bundles = buildBundles(data);
       state.subjectGroups = buildSubjectGroups(state.bundles);
       setLoadNotice(false, "", false);
@@ -1646,35 +1647,54 @@
     }
   }
 
-  /* 직접 체크하는 '다시 보기' 기능 (stepQuizReviewIds, GAS 전송 없음) */
+  /* 복습 홈 카드 / 직접 체크하는 '다시 보기' 기능 */
   function getValidReviewQuestions() {
-    const savedIds = getReviewIds();
-    if (savedIds.length === 0 || state.questions.length === 0) return [];
+    if (state.questions.length === 0) return [];
     const byId = new Map();
     state.questions.forEach((q) => {
       if (q && q.id) {
         byId.set(String(q.id), q);
       }
     });
+
+    const seen = new Set();
     const list = [];
-    savedIds.forEach((id) => {
-      const found = byId.get(id);
+
+    getAutoReviewQueue().forEach((item) => {
+      if (!item || item.status !== "복습 중" || !item.questionId) return;
+      const qId = String(item.questionId);
+      if (seen.has(qId)) return;
+      const found = byId.get(qId);
       if (found) {
+        seen.add(qId);
         list.push(found);
       }
     });
+
+    getReviewIds().forEach((id) => {
+      const qId = String(id);
+      if (seen.has(qId)) return;
+      const found = byId.get(qId);
+      if (found) {
+        seen.add(qId);
+        list.push(found);
+      }
+    });
+
     return list;
   }
 
   function renderReviewHomeCard() {
     if (!dom.reviewHomeSection || !dom.reviewHomeTitle) return;
     const items = getValidReviewQuestions();
-    if (items.length === 0) {
-      dom.reviewHomeSection.classList.add("is-hidden");
+    const isEmpty = items.length === 0;
+    dom.reviewHomeSection.hidden = isEmpty;
+    dom.reviewHomeSection.classList.toggle("is-hidden", isEmpty);
+    if (isEmpty) {
+      dom.reviewHomeTitle.textContent = "다시 보기 (0개)";
       return;
     }
     dom.reviewHomeTitle.textContent = `다시 보기 (${items.length}개)`;
-    dom.reviewHomeSection.classList.remove("is-hidden");
   }
 
   function updateReviewToggleButton(questionId) {
@@ -2105,6 +2125,9 @@
     const alreadyRequested = Boolean(
       requested && Number(requested.round) === rewardRound
     );
+    const isDuplicateRequest = Boolean(
+      alreadyRequested && requested && requested.duplicate === true
+    );
 
     const reachedRoundGoal = roundLeaves >= config.shortGoal;
     const reachedTotalGoal2 =
@@ -2140,6 +2163,7 @@
       totalLeaves,
       todayLeaves,
       alreadyRequested,
+      isDuplicateRequest,
       isEligible,
       requestType,
       newTotalGoals
@@ -2229,20 +2253,26 @@
     }
 
     if (dom.rewardCardTitle) {
-      dom.rewardCardTitle.textContent = info.alreadyRequested
-        ? `${info.rewardRound}회차 확인을 기다리는 중이에요`
-        : `${info.requestType} 목표를 채웠어요!`;
+      dom.rewardCardTitle.textContent = info.isDuplicateRequest
+        ? `${info.rewardRound}회차는 이미 알렸어요`
+        : info.alreadyRequested
+          ? `${info.rewardRound}회차 확인을 기다리는 중이에요`
+          : `${info.requestType} 목표를 채웠어요!`;
     }
     if (dom.rewardCardDesc) {
-      dom.rewardCardDesc.textContent = info.alreadyRequested
-        ? `지금까지 이번 회차 ${info.roundLeaves}개, 누적 ${info.totalLeaves}개를 모았어요.`
-        : `이번 회차 ${info.roundLeaves}개(누적 ${info.totalLeaves}개)를 차곡차곡 모았어요.`;
+      dom.rewardCardDesc.textContent = info.isDuplicateRequest
+        ? `이번 회차(${info.roundLeaves}개) 알림은 이미 전송되어 확인 중이에요.`
+        : info.alreadyRequested
+          ? `지금까지 이번 회차 ${info.roundLeaves}개, 누적 ${info.totalLeaves}개를 모았어요.`
+          : `이번 회차 ${info.roundLeaves}개(누적 ${info.totalLeaves}개)를 차곡차곡 모았어요.`;
     }
     if (dom.rewardClaimBtn) {
       dom.rewardClaimBtn.disabled = info.alreadyRequested;
-      dom.rewardClaimBtn.textContent = info.alreadyRequested
-        ? "요청했어요! 확인 중이에요"
-        : "아빠한테 알리기";
+      dom.rewardClaimBtn.textContent = info.isDuplicateRequest
+        ? "이미 알렸어요"
+        : info.alreadyRequested
+          ? "요청했어요! 확인 중이에요"
+          : "아빠한테 알리기";
     }
   }
 
@@ -2251,6 +2281,44 @@
     dom.rewardShareNote.textContent = text;
     dom.rewardShareNote.hidden = false;
     dom.rewardShareNote.classList.remove("is-hidden");
+  }
+
+  async function sendRewardRequestToAppsScript(entry) {
+    const payload = sanitizeLogPayload(entry);
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      enqueuePendingLog(payload);
+      return { queued: true, duplicate: false };
+    }
+
+    try {
+      const response = await fetch(GAS_EXEC_URL, {
+        method: "POST",
+        mode: "cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      let parsed = null;
+      try {
+        parsed = await response.json();
+      } catch (_) {
+        parsed = null;
+      }
+
+      if (parsed && parsed.duplicate === true) {
+        return { queued: false, duplicate: true };
+      }
+      if (response.ok) {
+        return { queued: false, duplicate: false };
+      }
+    } catch (_) {
+      // CORS 응답 읽기가 제한된 환경에서는 기존 no-cors 대기열 전송으로 안전하게 전달합니다.
+    }
+
+    await enqueueAndSendLog(payload);
+    return { queued: false, duplicate: false };
   }
 
   async function handleRewardClaimClick() {
@@ -2266,7 +2334,8 @@
     saveRewardRequested({
       round: rewardRound,
       requestType,
-      date: today
+      date: today,
+      duplicate: false
     });
     if (newTotalGoals.length > 0) {
       markTotalGoalsClaimed(newTotalGoals);
@@ -2274,7 +2343,7 @@
 
     renderRewardCardState();
 
-    enqueueAndSendLog({
+    const rewardPostPromise = sendRewardRequestToAppsScript({
       action: "reward_request",
       date: today,
       rewardRound,
@@ -2285,23 +2354,40 @@
 
     const shareText = `잎사귀 ${roundLeaves}개 모았어요! (${rewardRound}회차) 확인해 주세요.`;
 
+    let shareOpened = false;
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
         await navigator.share({ text: shareText });
+        shareOpened = true;
         showRewardShareNote("공유 창을 열었어요. 아빠한테 메시지를 보내 보세요!");
-        return;
       } catch (_) {
         // 공유 창을 닫았거나 미지원 환경이면 조용히 클립보드 복사로 이어갑니다.
       }
     }
 
-    const copied = await copyTextSafely(shareText);
-    if (copied) {
+    if (!shareOpened) {
+      const copied = await copyTextSafely(shareText);
+      if (copied) {
+        showRewardShareNote(
+          `문구가 복사됐어요. 카톡에 붙여 넣어 알려 주세요! (${shareText})`
+        );
+      } else {
+        showRewardShareNote(`아래 문구를 복사해 알려 주세요: ${shareText}`);
+      }
+    }
+
+    const postResult = await rewardPostPromise;
+    if (postResult && postResult.duplicate === true) {
+      saveRewardRequested({
+        round: rewardRound,
+        requestType,
+        date: today,
+        duplicate: true
+      });
+      renderRewardCardState();
       showRewardShareNote(
-        `문구가 복사됐어요. 카톡에 붙여 넣어 알려 주세요! (${shareText})`
+        "이미 알렸어요! 같은 회차 요청이 접수되어 확인 중이에요."
       );
-    } else {
-      showRewardShareNote(`아래 문구를 복사해 알려 주세요: ${shareText}`);
     }
   }
 
@@ -2376,6 +2462,135 @@
     }
   }
 
+  function syncReviewItemsFromServer(serverReviewItems) {
+    if (!Array.isArray(serverReviewItems)) {
+      return;
+    }
+
+    const existingQueue = getAutoReviewQueue();
+    const existingById = new Map();
+    existingQueue.forEach((item) => {
+      if (item && item.questionId) {
+        existingById.set(String(item.questionId), item);
+      }
+    });
+
+    const questionById = new Map();
+    state.questions.forEach((q) => {
+      if (q && q.id) {
+        questionById.set(String(q.id), q);
+      }
+    });
+
+    const seen = new Set();
+    const syncedQueue = [];
+
+    serverReviewItems.forEach((raw) => {
+      if (!raw || typeof raw !== "object") return;
+      const qId = String(raw.questionId || "").trim();
+      if (!qId || seen.has(qId)) return;
+      seen.add(qId);
+
+      const localItem = existingById.get(qId);
+      const qObj = questionById.get(qId);
+      const streak = toNonNegativeInt(raw.streak, 0);
+      const subjectName = raw.subject
+        ? getSubjectDisplayName(raw.subject)
+        : localItem && localItem.subject
+          ? getSubjectDisplayName(localItem.subject)
+          : qObj
+            ? getSubjectDisplayName(qObj.subject)
+            : "";
+      const unitLabel = raw.unit
+        ? String(raw.unit)
+        : localItem && localItem.unit
+          ? String(localItem.unit)
+          : qObj
+            ? getQuestionUnitLabel(qObj)
+            : "";
+      const summaryText = raw.summary
+        ? makeQuestionSummary(raw.summary)
+        : localItem && localItem.summary
+          ? makeQuestionSummary(localItem.summary)
+          : qObj
+            ? makeQuestionSummary(qObj.question)
+            : "";
+      const lastCorrectDate =
+        typeof raw.lastCorrectDate === "string" && raw.lastCorrectDate
+          ? raw.lastCorrectDate
+          : localItem &&
+              toNonNegativeInt(localItem.streak, 0) === streak &&
+              typeof localItem.lastCorrectDate === "string"
+            ? localItem.lastCorrectDate
+            : "";
+
+      syncedQueue.push({
+        questionId: qId,
+        subject: subjectName,
+        unit: unitLabel,
+        summary: summaryText,
+        streak,
+        lastCorrectDate,
+        status: "복습 중"
+      });
+    });
+
+    saveAutoReviewQueue(syncedQueue);
+
+    if (syncedQueue.length === 0) {
+      saveReviewIds([]);
+    } else {
+      const syncedIdSet = new Set(syncedQueue.map((item) => item.questionId));
+      const alignedReviewIds = getReviewIds().filter((id) =>
+        syncedIdSet.has(id)
+      );
+      saveReviewIds(alignedReviewIds);
+    }
+  }
+
+  function hydrateAutoReviewQueueFromQuestions() {
+    if (state.questions.length === 0) return;
+    const queue = getAutoReviewQueue();
+    if (queue.length === 0) return;
+
+    const questionById = new Map();
+    state.questions.forEach((q) => {
+      if (q && q.id) {
+        questionById.set(String(q.id), q);
+      }
+    });
+
+    let changed = false;
+    const updated = queue.map((item) => {
+      if (!item || !item.questionId) return item;
+      const qObj = questionById.get(String(item.questionId));
+      if (!qObj) return item;
+
+      const nextSubject =
+        item.subject || getSubjectDisplayName(qObj.subject);
+      const nextUnit = item.unit || getQuestionUnitLabel(qObj);
+      const nextSummary =
+        item.summary || makeQuestionSummary(qObj.question);
+      if (
+        nextSubject !== item.subject ||
+        nextUnit !== item.unit ||
+        nextSummary !== item.summary
+      ) {
+        changed = true;
+        return Object.assign({}, item, {
+          subject: nextSubject,
+          unit: nextUnit,
+          summary: nextSummary
+        });
+      }
+      return item;
+    });
+
+    if (changed) {
+      saveAutoReviewQueue(updated);
+    }
+  }
+
   function applyAppsScriptState(data) {
     try {
       const serverResetVersion = parseOptionalNonNegativeInt(data.resetVersion);
@@ -2426,6 +2641,39 @@
         setRewardRound(serverRound);
       }
 
+      const hasPendingRewardFromServer =
+        typeof data.hasPendingReward === "boolean"
+          ? data.hasPendingReward
+          : null;
+      const hasQueuedRewardForServerRound =
+        !resetTriggered &&
+        getPendingLogs().some(
+          (entry) =>
+            entry &&
+            entry.action === "reward_request" &&
+            toPositiveInt(entry.rewardRound, 1) === serverRound
+        );
+
+      if (hasPendingRewardFromServer === true) {
+        const existingReq = getRewardRequested();
+        const sameRoundReq =
+          existingReq && Number(existingReq.round) === serverRound
+            ? existingReq
+            : null;
+        saveRewardRequested({
+          round: serverRound,
+          requestType:
+            (sameRoundReq && sameRoundReq.requestType) ||
+            `단기 ${nextConfig.shortGoal}개`,
+          date: (sameRoundReq && sameRoundReq.date) || getLocalDateString(),
+          duplicate: Boolean(sameRoundReq && sameRoundReq.duplicate === true)
+        });
+      } else if (hasPendingRewardFromServer === false) {
+        if (!hasQueuedRewardForServerRound) {
+          clearRewardRequested();
+        }
+      }
+
       const hasPendingComplete =
         !resetTriggered &&
         getPendingLogs().some((entry) => entry && entry.action === "complete");
@@ -2457,11 +2705,16 @@
         );
       }
 
+      // 시트 복습 대기열 양방향 동기화 (앱 시작·visibilitychange·resetVersion 초기화 직후)
+      if (Array.isArray(data.reviewItems)) {
+        syncReviewItemsFromServer(data.reviewItems);
+      }
+
       renderStampCount();
+      renderReviewHomeCard();
 
       if (resetTriggered) {
         renderHomeLists();
-        renderReviewHomeCard();
         updateResumeButton();
         if (dom.homeView && !dom.homeView.classList.contains("is-active")) {
           showView("home");
