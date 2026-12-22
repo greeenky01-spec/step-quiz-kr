@@ -102,6 +102,7 @@
     dom.quizStepDots = document.getElementById("quiz-step-dots");
     dom.quizStepText = document.getElementById("quiz-step-text");
     dom.quizQuestion = document.getElementById("quiz-question");
+    dom.questionVisual = document.getElementById("question-visual");
     dom.quizPronunciation = document.getElementById("quiz-pronunciation");
     dom.voiceArea = document.getElementById("voice-area");
     dom.ttsBtn = document.getElementById("tts-btn");
@@ -134,6 +135,7 @@
     dom.reviewStepText = document.getElementById("review-step-text");
     dom.reviewCard = document.getElementById("review-card");
     dom.reviewQuestion = document.getElementById("review-question");
+    dom.reviewQuestionVisual = document.getElementById("review-question-visual");
     dom.reviewPronunciation = document.getElementById("review-pronunciation");
     dom.reviewTtsWrap = document.getElementById("review-tts-wrap");
     dom.reviewTtsBtn = document.getElementById("review-tts-btn");
@@ -933,7 +935,8 @@
     dom.quizStepText.textContent = `${state.questionIndex + 1} / ${total}`;
     renderStepDots(total, state.questionIndex);
 
-    dom.quizQuestion.textContent = question.question;
+    renderFormattedMathText(dom.quizQuestion, question.question);
+    renderQuestionVisual(question, dom.questionVisual);
 
     if (
       isEnglishSubject(question.subject) &&
@@ -952,7 +955,7 @@
 
     setupEnglishVoiceArea(question);
 
-    dom.hintText.textContent = question.hint || "";
+    renderFormattedMathText(dom.hintText, question.hint || "");
     dom.hintBox.classList.add("is-hidden");
     dom.hintToggleBtn.setAttribute("aria-expanded", "false");
     dom.hintToggleLabel.textContent = "힌트 먼저 보기";
@@ -960,6 +963,7 @@
     dom.feedbackBox.classList.add("is-hidden");
     dom.feedbackTitle.textContent = "같이 확인해 봤어요";
     dom.feedbackExplain.textContent = "";
+    dom.confirmGuideText.textContent = "";
     dom.confirmGuideText.classList.add("is-hidden");
     dom.nextQuestionBtn.disabled = false;
     resetGeminiStatus();
@@ -1016,8 +1020,8 @@
       btn.dataset.index = String(renderedIdx);
 
       const label = document.createElement("span");
-      label.className = "choice-label";
-      label.textContent = choiceItem.text;
+      label.className = "choice-label math-expr";
+      renderFormattedMathText(label, choiceItem.text);
 
       const badge = document.createElement("span");
       badge.className = "choice-badge";
@@ -1310,7 +1314,7 @@
       persistCurrentSession();
       processFirstAttemptForAutoReview(question, isAnswerClick);
 
-      dom.feedbackExplain.textContent = getQuestionExplanation(question);
+      renderFormattedMathText(dom.feedbackExplain, getQuestionExplanation(question));
       updateReviewToggleButton(question.id);
       resetGeminiStatus();
 
@@ -1340,8 +1344,8 @@
 
         state.answerConfirmed = false;
         dom.feedbackTitle.textContent = "다시 한 번 볼게요";
-        dom.confirmGuideText.textContent = "정답을 직접 눌러 확인해요";
-        dom.confirmGuideText.classList.remove("is-hidden");
+        dom.confirmGuideText.textContent = "";
+        dom.confirmGuideText.classList.add("is-hidden");
         dom.nextQuestionBtn.disabled = true;
         dom.nextQuestionBtn.textContent = "정답을 직접 눌러 확인해요";
         dom.feedbackBox.classList.remove("is-hidden");
@@ -1614,7 +1618,8 @@
     dom.reviewStepText.textContent = `${state.reviewIndex + 1} / ${total}`;
     renderStepDots(total, state.reviewIndex, dom.reviewStepDots);
 
-    dom.reviewQuestion.textContent = q.question || "";
+    renderFormattedMathText(dom.reviewQuestion, q.question || "");
+    renderQuestionVisual(q, dom.reviewQuestionVisual);
 
     if (
       isEnglishSubject(q.subject) &&
@@ -1636,7 +1641,7 @@
     dom.reviewTtsWrap.classList.toggle("is-hidden", !showTts);
 
     renderReviewChoices(q);
-    dom.reviewExplain.textContent = getQuestionExplanation(q);
+    renderFormattedMathText(dom.reviewExplain, getQuestionExplanation(q));
     dom.reviewNextBtn.classList.toggle("is-hidden", total <= 1);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
@@ -1654,8 +1659,8 @@
       }
 
       const label = document.createElement("span");
-      label.className = "choice-label";
-      label.textContent = choiceText;
+      label.className = "choice-label math-expr";
+      renderFormattedMathText(label, choiceText);
 
       const badge = document.createElement("span");
       badge.className = "choice-badge";
@@ -2117,6 +2122,188 @@
 
   function saveAutoReviewQueue(list) {
     writeStorageJson(STORAGE_KEYS.autoReviewQueue, Array.isArray(list) ? list : []);
+  }
+
+  /* 수학 분수([[분수:분자/분모]]), <sup>/<sub> 안전 렌더링 및 SVG 슬롯 */
+  function appendSafeSupSubNodes(parentEl, text) {
+    const tagRegex = /<(sup|sub)>([\s\S]*?)<\/\1>/gi;
+    let lastIdx = 0;
+    let match = tagRegex.exec(text);
+
+    while (match) {
+      if (match.index > lastIdx) {
+        parentEl.appendChild(
+          document.createTextNode(text.slice(lastIdx, match.index))
+        );
+      }
+      const tagName = match[1].toLowerCase();
+      const el = document.createElement(tagName);
+      el.textContent = match[2];
+      parentEl.appendChild(el);
+
+      lastIdx = match.index + match[0].length;
+      match = tagRegex.exec(text);
+    }
+
+    if (lastIdx < text.length) {
+      parentEl.appendChild(document.createTextNode(text.slice(lastIdx)));
+    }
+  }
+
+  function findFractionSlashIndex(inner) {
+    for (let i = 0; i < inner.length; i += 1) {
+      if (inner[i] === "/") {
+        if (i > 0 && inner[i - 1] === "<") {
+          continue;
+        }
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  function renderFormattedMathText(targetEl, rawText) {
+    if (!targetEl) return;
+    targetEl.textContent = "";
+    const text = String(rawText || "");
+    const fracRegex = /\[\[분수:([^\]]+)\]\]/g;
+    let lastIdx = 0;
+    let match = fracRegex.exec(text);
+
+    while (match) {
+      if (match.index > lastIdx) {
+        appendSafeSupSubNodes(targetEl, text.slice(lastIdx, match.index));
+      }
+
+      const inner = match[1];
+      const slashIdx = findFractionSlashIndex(inner);
+      if (slashIdx > 0 && slashIdx < inner.length - 1) {
+        const fracSpan = document.createElement("span");
+        fracSpan.className = "math-frac";
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "num";
+        appendSafeSupSubNodes(numSpan, inner.slice(0, slashIdx).trim());
+
+        const denSpan = document.createElement("span");
+        denSpan.className = "den";
+        appendSafeSupSubNodes(denSpan, inner.slice(slashIdx + 1).trim());
+
+        fracSpan.appendChild(numSpan);
+        fracSpan.appendChild(denSpan);
+        targetEl.appendChild(fracSpan);
+      } else {
+        appendSafeSupSubNodes(targetEl, match[0]);
+      }
+
+      lastIdx = match.index + match[0].length;
+      match = fracRegex.exec(text);
+    }
+
+    if (lastIdx < text.length) {
+      appendSafeSupSubNodes(targetEl, text.slice(lastIdx));
+    }
+  }
+
+  function sanitizeSvgElement(rawSvgText) {
+    const trimmed = String(rawSvgText || "").trim();
+    if (!trimmed || !trimmed.toLowerCase().startsWith("<svg")) {
+      return null;
+    }
+
+    const withoutScriptText = trimmed
+      .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+      .replace(/<script\b[^>]*\/>/gi, "");
+
+    const withNs = /^<svg(?![^>]*\bxmlns\s*=)/i.test(withoutScriptText)
+      ? withoutScriptText.replace(
+          /^<svg\b/i,
+          '<svg xmlns="http://www.w3.org/2000/svg"'
+        )
+      : withoutScriptText;
+
+    let svgRoot = null;
+    try {
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(withNs, "image/svg+xml");
+      const hasParseError = Boolean(xmlDoc.querySelector("parsererror"));
+      if (
+        !hasParseError &&
+        xmlDoc.documentElement &&
+        xmlDoc.documentElement.tagName.toLowerCase() === "svg"
+      ) {
+        svgRoot = xmlDoc.documentElement;
+      } else {
+        const htmlDoc = parser.parseFromString(withNs, "text/html");
+        const candidate = htmlDoc.body && htmlDoc.body.firstElementChild;
+        if (candidate && candidate.tagName.toLowerCase() === "svg") {
+          svgRoot = candidate;
+        }
+      }
+    } catch (_) {
+      return null;
+    }
+
+    if (!svgRoot) return null;
+
+    const blockedTags = new Set([
+      "script",
+      "iframe",
+      "object",
+      "embed",
+      "foreignobject"
+    ]);
+    const nodes = [svgRoot, ...svgRoot.querySelectorAll("*")];
+    nodes.forEach((node) => {
+      const tag = node.tagName ? node.tagName.toLowerCase() : "";
+      if (blockedTags.has(tag)) {
+        if (node.parentNode) node.parentNode.removeChild(node);
+        return;
+      }
+      Array.from(node.attributes).forEach((attr) => {
+        const attrName = attr.name.toLowerCase();
+        if (attrName.startsWith("on")) {
+          node.removeAttribute(attr.name);
+        } else if (
+          (attrName === "href" || attrName === "xlink:href") &&
+          /^\s*(javascript:|data:text\/html)/i.test(attr.value)
+        ) {
+          node.removeAttribute(attr.name);
+        }
+      });
+    });
+
+    return document.importNode(svgRoot, true);
+  }
+
+  function renderQuestionVisual(question, container) {
+    if (!container) return;
+    container.textContent = "";
+
+    if (!question || typeof question.svg !== "string") {
+      container.classList.add("is-hidden");
+      return;
+    }
+
+    const safeSvgNode = sanitizeSvgElement(question.svg);
+    if (!safeSvgNode) {
+      container.classList.add("is-hidden");
+      return;
+    }
+
+    container.appendChild(safeSvgNode);
+
+    if (
+      typeof question.visualCaption === "string" &&
+      question.visualCaption.trim() !== ""
+    ) {
+      const captionEl = document.createElement("p");
+      captionEl.className = "visual-caption math-expr";
+      renderFormattedMathText(captionEl, question.visualCaption.trim());
+      container.appendChild(captionEl);
+    }
+
+    container.classList.remove("is-hidden");
   }
 
   /* 인라인 SVG 생성 */

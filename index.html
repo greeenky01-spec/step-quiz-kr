@@ -142,7 +142,8 @@
       </header>
 
       <article class="quiz-card">
-        <h2 id="quiz-question" class="quiz-question"></h2>
+        <h2 id="quiz-question" class="quiz-question math-expr"></h2>
+        <div id="question-visual" class="question-visual is-hidden" aria-live="polite"></div>
         <p id="quiz-pronunciation" class="quiz-pronunciation is-hidden"></p>
 
         <!-- 영어 전용 음성 보조 (선택) -->
@@ -185,7 +186,7 @@
           </button>
 
           <div id="hint-box" class="hint-box is-hidden" aria-live="polite">
-            <p id="hint-text" class="hint-text"></p>
+            <p id="hint-text" class="hint-text math-expr"></p>
           </div>
         </div>
 
@@ -201,8 +202,8 @@
             </span>
             <p id="feedback-title" class="feedback-title">같이 확인해 봤어요</p>
           </div>
-          <p id="feedback-explain" class="feedback-explain"></p>
-          <p id="confirm-guide-text" class="confirm-guide-text is-hidden">정답을 직접 눌러 확인해요</p>
+          <p id="feedback-explain" class="feedback-explain math-expr"></p>
+          <p id="confirm-guide-text" class="confirm-guide-text is-hidden"></p>
           <button id="next-question-btn" type="button" class="btn-primary">다음 한 문제</button>
 
           <div class="feedback-helper-row">
@@ -245,7 +246,8 @@
       </header>
 
       <article id="review-card" class="quiz-card">
-        <h2 id="review-question" class="quiz-question"></h2>
+        <h2 id="review-question" class="quiz-question math-expr"></h2>
+        <div id="review-question-visual" class="question-visual is-hidden" aria-live="polite"></div>
         <p id="review-pronunciation" class="quiz-pronunciation is-hidden"></p>
 
         <div id="review-tts-wrap" class="voice-area is-hidden">
@@ -270,7 +272,7 @@
             </span>
             <p class="feedback-title">같이 확인해 봤어요</p>
           </div>
-          <p id="review-explain" class="feedback-explain"></p>
+          <p id="review-explain" class="feedback-explain math-expr"></p>
 
           <button id="review-understood-btn" type="button" class="btn-primary">이해했어요</button>
           <button id="review-next-btn" type="button" class="btn-soft-pink is-hidden">다음 담아둔 문제 보기</button>
