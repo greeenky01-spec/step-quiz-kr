@@ -99,6 +99,7 @@
     );
 
     dom.quizUnitTag = document.getElementById("quiz-unit-tag");
+    dom.quizReviewBadge = document.getElementById("quiz-review-badge");
     dom.quizStepDots = document.getElementById("quiz-step-dots");
     dom.quizStepText = document.getElementById("quiz-step-text");
     dom.quizQuestion = document.getElementById("quiz-question");
@@ -868,8 +869,10 @@
     const sameSubject = candidates.filter(
       (q) => getSubjectDisplayName(q.subject) === targetSubject
     );
-    const pool = sameSubject.length > 0 ? sameSubject : candidates;
-    const picked = pool
+    if (sameSubject.length === 0) {
+      return baseQuestions;
+    }
+    const picked = sameSubject
       .slice(0, 2)
       .map((q) => Object.assign({}, q, { _isMixedReview: true }));
 
@@ -943,13 +946,10 @@
     clearNextCooldownTimer();
     stopSpeechActivities();
 
-    if (question._isMixedReview) {
-      const subjectDisplay = getSubjectDisplayName(question.subject);
-      dom.quizUnitTag.textContent = `다시 만나는 문제 · ${subjectDisplay}`;
-      dom.quizUnitTag.classList.add("unit-tag-pink");
-    } else {
-      dom.quizUnitTag.textContent = getQuizUnitTag(question);
-      dom.quizUnitTag.classList.remove("unit-tag-pink");
+    dom.quizUnitTag.textContent = getQuizUnitTag(question);
+    dom.quizUnitTag.classList.remove("unit-tag-pink");
+    if (dom.quizReviewBadge) {
+      dom.quizReviewBadge.classList.toggle("is-hidden", !question._isMixedReview);
     }
 
     dom.quizStepText.textContent = `${state.questionIndex + 1} / ${total}`;
