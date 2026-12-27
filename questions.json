@@ -1,3 +1,7 @@
+
+questions_fixed_200_20261227.json
+
+100%
 [
   {
     "id": "m-2-2-01",
@@ -1859,1455 +1863,1855 @@
     "hint": "헤어질 때 건강과 안전을 바라는 인사예요.",
     "explanation": "take care는 '조심하다, 몸조심하다, 잘 지내다'라는 뜻의 숙어예요."
   },
-
   {
     "id": "m-2-2-51",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (11~15번)",
     "question": "이등변삼각형에서 길이가 같은 두 변이 이루는 꼭지각의 크기가 40°일 때, 한 밑각의 크기는 몇 도일까요?",
     "choices": [
       "50°",
       "60°",
-      "70°",
-      "80°"
+      "70°"
     ],
     "answer": "70°",
-    "explanation": "삼각형의 세 내각의 합은 180°이므로 (180° - 40°) ÷ 2 = 70°입니다."
+    "answerIndex": 2,
+    "hint": "삼각형의 세 각을 합치면 180°예요. 두 밑각의 크기는 같아요.",
+    "explanation": "삼각형의 세 내각의 합은 180°이므로 (180° - 40°) ÷ 2 = 70°예요."
   },
   {
     "id": "m-2-2-52",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (11~15번)",
     "question": "이등변삼각형에서 꼭지각의 이등분선은 밑변을 어떻게 할까요?",
     "choices": [
       "평행하게 한다",
       "수직이등분한다",
-      "삼등분한다",
-      "밑변과 길이가 같다"
+      "삼등분한다"
     ],
     "answer": "수직이등분한다",
-    "explanation": "이등변삼각형의 꼭지각의 이등분선은 밑변을 수직으로 이등분합니다."
+    "answerIndex": 1,
+    "hint": "이등변삼각형을 꼭지각 기준으로 반으로 접어 보면 어떤 모양이 될까요?",
+    "explanation": "이등변삼각형의 꼭지각의 이등분선은 밑변을 수직으로 이등분해요."
   },
   {
     "id": "m-2-2-53",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (11~15번)",
     "question": "이등변삼각형의 한 밑각의 크기가 65°일 때, 꼭지각의 크기는 몇 도일까요?",
     "choices": [
       "40°",
       "50°",
-      "55°",
-      "65°"
+      "55°"
     ],
     "answer": "50°",
-    "explanation": "두 밑각의 합이 65° × 2 = 130°이므로 꼭지각은 180° - 130° = 50°입니다."
+    "answerIndex": 1,
+    "hint": "두 밑각의 크기가 모두 65°라는 점부터 더해 보세요.",
+    "explanation": "두 밑각의 합이 65° × 2 = 130°이므로 꼭지각은 180° - 130° = 50°예요."
   },
   {
     "id": "m-2-2-54",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (11~15번)",
     "question": "두 직각삼각형에서 빗변의 길이와 한 예각의 크기가 각각 같을 때의 합동 조건은 무엇일까요?",
     "choices": [
       "SSS",
       "SAS",
-      "RHS",
       "RHA"
     ],
     "answer": "RHA",
-    "explanation": "직각(R), 빗변(H), 한 예각(A)이 같으므로 RHA 합동입니다."
+    "answerIndex": 2,
+    "hint": "직각은 R, 빗변은 H, 한 예각은 A로 나타내요.",
+    "explanation": "직각(R), 빗변(H), 한 예각(A)이 같으므로 RHA 합동이에요."
   },
   {
     "id": "m-2-2-55",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (11~15번)",
     "question": "두 내각의 크기가 같은 삼각형은 항상 어떤 삼각형일까요?",
     "choices": [
       "직각삼각형",
       "둔각삼각형",
-      "이등변삼각형",
-      "정삼각형"
+      "이등변삼각형"
     ],
     "answer": "이등변삼각형",
-    "explanation": "두 내각의 크기가 같으면 그 대변의 길이도 같아져 이등변삼각형이 됩니다."
+    "answerIndex": 2,
+    "hint": "두 각이 같으면 그 각과 마주 보는 두 변의 길이도 같아요.",
+    "explanation": "두 내각의 크기가 같으면 마주 보는 두 변의 길이도 같아져 이등변삼각형이 돼요."
   },
   {
     "id": "m-2-2-56",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (16~20번)",
     "question": "삼각형의 세 변의 수직이등분선이 한 점에서 만나는 이 점을 무엇이라고 할까요?",
     "choices": [
       "외심",
       "내심",
-      "무게중심",
-      "수심"
+      "무게중심"
     ],
     "answer": "외심",
-    "explanation": "세 변의 수직이등분선의 교점은 외접원의 중심인 외심입니다."
+    "answerIndex": 0,
+    "hint": "바깥쪽에서 세 꼭짓점을 지나는 원의 중심을 떠올려 보세요.",
+    "explanation": "세 변의 수직이등분선이 만나는 점은 외접원의 중심인 외심이에요."
   },
   {
     "id": "m-2-2-57",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (16~20번)",
     "question": "직각삼각형의 외심은 항상 어디에 있을까요?",
     "choices": [
       "삼각형의 내부",
       "삼각형의 외부",
-      "빗변의 중점",
-      "직각의 꼭짓점"
+      "빗변의 중점"
     ],
     "answer": "빗변의 중점",
-    "explanation": "직각삼각형의 외심은 빗변의 중점에 위치합니다."
+    "answerIndex": 2,
+    "hint": "직각삼각형의 가장 긴 변인 빗변의 한가운데를 살펴보세요.",
+    "explanation": "직각삼각형의 외심은 항상 빗변의 중점에 있어요."
   },
   {
     "id": "m-2-2-58",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (16~20번)",
     "question": "삼각형의 외심에서 항상 거리가 같은 세 곳은 어디일까요?",
     "choices": [
       "세 변",
       "세 꼭짓점",
-      "세 변의 중점",
-      "세 내각의 이등분선"
+      "세 변의 중점"
     ],
     "answer": "세 꼭짓점",
-    "explanation": "외심은 외접원의 중심이므로 세 꼭짓점까지의 거리가 반지름으로 모두 같습니다."
+    "answerIndex": 1,
+    "hint": "외접원은 삼각형의 세 꼭짓점을 모두 지나가요.",
+    "explanation": "외심은 외접원의 중심이므로 세 꼭짓점까지의 거리가 반지름으로 모두 같아요."
   },
   {
     "id": "m-2-2-59",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (16~20번)",
     "question": "삼각형의 세 내각의 이등분선의 교점을 무엇이라고 할까요?",
     "choices": [
       "외심",
       "내심",
-      "무게중심",
-      "중심"
+      "무게중심"
     ],
     "answer": "내심",
-    "explanation": "세 내각의 이등분선이 만나는 점은 내접원의 중심인 내심입니다."
+    "answerIndex": 1,
+    "hint": "삼각형 안쪽에서 세 변에 접하는 원의 중심이에요.",
+    "explanation": "세 내각의 이등분선이 만나는 점은 내접원의 중심인 내심이에요."
   },
   {
     "id": "m-2-2-60",
-    "subject": "수학",
-    "unit": "삼각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 1,
+    "unitName": "삼각형의 성질",
+    "bundleLabel": "삼각형의 성질 (16~20번)",
     "question": "삼각형의 내심에서 항상 거리가 같은 세 곳은 어디일까요?",
     "choices": [
       "세 꼭짓점",
       "세 변",
-      "세 중점",
-      "삼각형의 외부"
+      "세 중점"
     ],
     "answer": "세 변",
-    "explanation": "내심은 내접원의 중심이므로 세 변까지의 거리가 반지름으로 모두 같습니다."
+    "answerIndex": 1,
+    "hint": "내접원은 삼각형의 세 변에 닿아 있어요.",
+    "explanation": "내심은 내접원의 중심이므로 세 변까지의 거리가 반지름으로 모두 같아요."
   },
   {
     "id": "m-2-2-61",
-    "subject": "수학",
-    "unit": "사각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (11~15번)",
     "question": "평행사변형의 정의로 알맞은 것은 무엇일까요?",
     "choices": [
       "네 변의 길이가 모두 같은 사각형",
       "네 내각이 모두 직각인 사각형",
-      "두 쌍의 대변이 각각 평행한 사각형",
-      "한 쌍의 대변만 평행한 사각형"
+      "두 쌍의 대변이 각각 평행한 사각형"
     ],
     "answer": "두 쌍의 대변이 각각 평행한 사각형",
-    "explanation": "두 쌍의 대변이 각각 평행한 사각형을 평행사변형이라고 합니다."
+    "answerIndex": 2,
+    "hint": "이름에 '평행'이 들어간다는 점을 떠올려 보세요.",
+    "explanation": "두 쌍의 대변이 각각 평행한 사각형을 평행사변형이라고 해요."
   },
   {
     "id": "m-2-2-62",
-    "subject": "수학",
-    "unit": "사각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (11~15번)",
     "question": "평행사변형에서 서로 마주 보는 두 대변의 길이는 어떨까요?",
     "choices": [
       "항상 같다",
       "서로 다르다",
-      "2배 차이다",
-      "알 수 없다"
+      "2배 차이다"
     ],
     "answer": "항상 같다",
-    "explanation": "평행사변형의 두 쌍의 대변의 길이는 각각 같습니다."
+    "answerIndex": 0,
+    "hint": "평행사변형의 위아래 변, 왼쪽과 오른쪽 변의 길이를 비교해 보세요.",
+    "explanation": "평행사변형에서 마주 보는 두 쌍의 대변의 길이는 항상 같아요."
   },
   {
     "id": "m-2-2-63",
-    "subject": "수학",
-    "unit": "사각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (11~15번)",
     "question": "평행사변형의 두 대각선은 서로 다른 것을 어떻게 할까요?",
     "choices": [
       "평행하게 한다",
       "이등분한다",
-      "삼등분한다",
-      "수직으로만 만난다"
+      "삼등분한다"
     ],
     "answer": "이등분한다",
-    "explanation": "평행사변형의 두 대각선은 서로 다른 것을 이등분합니다."
+    "answerIndex": 1,
+    "hint": "두 대각선이 만나는 점에서 각 대각선이 반으로 나뉘어요.",
+    "explanation": "평행사변형의 두 대각선은 서로 다른 것을 이등분해요."
   },
   {
     "id": "m-2-2-64",
-    "subject": "수학",
-    "unit": "사각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (11~15번)",
     "question": "평행사변형에서 한 각의 크기가 70°일 때, 마주 보는 대각의 크기는 몇 도일까요?",
     "choices": [
       "70°",
       "90°",
-      "110°",
-      "140°"
+      "110°"
     ],
     "answer": "70°",
-    "explanation": "평행사변형의 두 쌍의 대각의 크기는 각각 같으므로 70°입니다."
+    "answerIndex": 0,
+    "hint": "평행사변형은 서로 마주 보는 대각의 크기가 같아요.",
+    "explanation": "평행사변형의 두 쌍의 대각의 크기는 각각 같으므로 70°예요."
   },
   {
     "id": "m-2-2-65",
-    "subject": "수학",
-    "unit": "사각형의 성질 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (11~15번)",
     "question": "평행사변형에서 한 각이 120°일 때, 이웃하는 다른 한 각의 크기는 몇 도일까요?",
     "choices": [
       "50°",
       "60°",
-      "70°",
-      "120°"
+      "70°"
     ],
     "answer": "60°",
-    "explanation": "이웃하는 두 각의 합은 180°이므로 180° - 120° = 60°입니다."
+    "answerIndex": 1,
+    "hint": "이웃하는 두 각을 더하면 180°가 돼요.",
+    "explanation": "이웃하는 두 각의 합은 180°이므로 180° - 120° = 60°예요."
   },
   {
     "id": "m-2-2-66",
-    "subject": "수학",
-    "unit": "사각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (16~20번)",
     "question": "네 내각의 크기가 모두 90°인 사각형은 무엇일까요?",
     "choices": [
       "마름모",
       "직사각형",
-      "등변사다리꼴",
-      "일반 사다리꼴"
+      "등변사다리꼴"
     ],
     "answer": "직사각형",
-    "explanation": "네 내각의 크기가 모두 같은 사각형은 직사각형입니다."
+    "answerIndex": 1,
+    "hint": "모서리가 모두 반듯한 직각(90°)인 사각형이에요.",
+    "explanation": "네 내각의 크기가 모두 90°인 사각형은 직사각형이에요."
   },
   {
     "id": "m-2-2-67",
-    "subject": "수학",
-    "unit": "사각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (16~20번)",
     "question": "직사각형의 두 대각선의 길이는 서로 어떨까요?",
     "choices": [
       "항상 같다",
       "한쪽이 항상 2배다",
-      "서로 다르다",
-      "알 수 없다"
+      "서로 다르다"
     ],
     "answer": "항상 같다",
-    "explanation": "직사각형의 두 대각선은 길이가 같고 서로 다른 것을 이등분합니다."
+    "answerIndex": 0,
+    "hint": "네 각이 모두 직각이라 두 대각선의 모양이 똑같아요.",
+    "explanation": "직사각형의 두 대각선은 길이가 같고 서로 다른 것을 이등분해요."
   },
   {
     "id": "m-2-2-68",
-    "subject": "수학",
-    "unit": "사각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (16~20번)",
     "question": "네 변의 길이가 모두 같은 사각형은 무엇일까요?",
     "choices": [
       "직사각형",
       "사다리꼴",
-      "마름모",
-      "평행사변형"
+      "마름모"
     ],
     "answer": "마름모",
-    "explanation": "네 변의 길이가 모두 같은 사각형을 마름모라고 합니다."
+    "answerIndex": 2,
+    "hint": "네 변의 길이가 모두 똑같은 다이아몬드 모양을 떠올려 보세요.",
+    "explanation": "네 변의 길이가 모두 같은 사각형을 마름모라고 해요."
   },
   {
     "id": "m-2-2-69",
-    "subject": "수학",
-    "unit": "사각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (16~20번)",
     "question": "직사각형과 마름모의 성질을 모두 가지고 있는 사각형은 무엇일까요?",
     "choices": [
       "평행사변형",
       "사다리꼴",
-      "등변사다리꼴",
       "정사각형"
     ],
     "answer": "정사각형",
-    "explanation": "정사각형은 네 변의 길이가 같고 네 내각이 모두 직각입니다."
+    "answerIndex": 2,
+    "hint": "네 변의 길이도 같고 네 각도 모두 직각인 사각형이에요.",
+    "explanation": "정사각형은 네 변의 길이가 같고 네 내각이 모두 직각이라 두 성질을 모두 가져요."
   },
   {
     "id": "m-2-2-70",
-    "subject": "수학",
-    "unit": "사각형의 성질 (16~20번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 2,
+    "unitName": "사각형의 성질",
+    "bundleLabel": "사각형의 성질 (16~20번)",
     "question": "등변사다리꼴의 두 대각선의 길이는 서로 어떨까요?",
     "choices": [
       "같다",
       "다르다",
-      "한쪽이 절반이다",
-      "알 수 없다"
+      "한쪽이 절반이다"
     ],
     "answer": "같다",
-    "explanation": "등변사다리꼴은 두 대각선의 길이가 같습니다."
+    "answerIndex": 0,
+    "hint": "좌우가 대칭인 사다리꼴 모양을 떠올려 보세요.",
+    "explanation": "등변사다리꼴은 좌우 대칭이어서 두 대각선의 길이가 같아요."
   },
   {
     "id": "m-2-2-71",
-    "subject": "수학",
-    "unit": "도형의 닮음 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "도형의 닮음 (11~15번)",
     "question": "두 닮은 평면도형의 닮음비가 1 : 2일 때, 둘레의 길이의 비는 얼마일까요?",
     "choices": [
       "1 : 2",
       "1 : 3",
-      "1 : 4",
-      "1 : 8"
+      "1 : 4"
     ],
     "answer": "1 : 2",
-    "explanation": "닮은 평면도형의 둘레의 비는 닮음비와 같습니다."
+    "answerIndex": 0,
+    "hint": "길이끼리 비교할 때는 닮음비를 그대로 써요.",
+    "explanation": "닮은 평면도형의 둘레의 길이의 비는 닮음비와 같은 1 : 2예요."
   },
   {
     "id": "m-2-2-72",
-    "subject": "수학",
-    "unit": "도형의 닮음 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "도형의 닮음 (11~15번)",
     "question": "두 닮은 평면도형의 닮음비가 1 : 2일 때, 넓이의 비는 얼마일까요?",
     "choices": [
       "1 : 2",
       "1 : 3",
-      "1 : 4",
-      "1 : 8"
+      "1 : 4"
     ],
     "answer": "1 : 4",
-    "explanation": "닮은 평면도형의 넓이의 비는 닮음비의 제곱인 1² : 2² = 1 : 4입니다."
+    "answerIndex": 2,
+    "hint": "넓이는 길이를 두 번 곱하니까 닮음비도 제곱해 보세요.",
+    "explanation": "닮은 평면도형의 넓이의 비는 닮음비의 제곱인 1² : 2² = 1 : 4예요."
   },
   {
     "id": "m-2-2-73",
-    "subject": "수학",
-    "unit": "도형의 닮음 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "도형의 닮음 (11~15번)",
     "question": "두 닮은 입체도형의 닮음비가 1 : 2일 때, 부피의 비는 얼마일까요?",
     "choices": [
       "1 : 2",
       "1 : 4",
-      "1 : 6",
       "1 : 8"
     ],
     "answer": "1 : 8",
-    "explanation": "닮은 입체도형의 부피의 비는 닮음비의 세제곱인 1³ : 2³ = 1 : 8입니다."
+    "answerIndex": 2,
+    "hint": "부피는 길이를 세 번 곱하니까 닮음비도 세제곱해 보세요.",
+    "explanation": "닮은 입체도형의 부피의 비는 닮음비의 세제곱인 1³ : 2³ = 1 : 8이에요."
   },
   {
     "id": "m-2-2-74",
-    "subject": "수학",
-    "unit": "도형의 닮음 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "도형의 닮음 (11~15번)",
     "question": "두 닮은 삼각형에서 닮음비가 2 : 3일 때, 넓이의 비는 얼마일까요?",
     "choices": [
       "2 : 3",
       "4 : 6",
-      "4 : 9",
-      "8 : 27"
+      "4 : 9"
     ],
     "answer": "4 : 9",
-    "explanation": "넓이의 비는 제곱의 비이므로 2² : 3² = 4 : 9입니다."
+    "answerIndex": 2,
+    "hint": "2와 3을 각각 제곱해서 비교해 보세요.",
+    "explanation": "닮은 도형의 넓이의 비는 제곱의 비이므로 2² : 3² = 4 : 9예요."
   },
   {
     "id": "m-2-2-75",
-    "subject": "수학",
-    "unit": "도형의 닮음 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "도형의 닮음 (11~15번)",
     "question": "닮음비가 1 : 1인 두 도형은 어떤 관계일까요?",
     "choices": [
       "합동",
       "수직",
-      "평행",
-      "관계없음"
+      "평행"
     ],
     "answer": "합동",
-    "explanation": "모양도 같고 크기도 완전히 같으므로 합동입니다."
+    "answerIndex": 0,
+    "hint": "모양도 같고 크기도 1배로 똑같은 두 도형이에요.",
+    "explanation": "닮음비가 1 : 1이면 모양과 크기가 완전히 같으므로 합동이에요."
   },
   {
     "id": "m-2-2-76",
-    "subject": "수학",
-    "unit": "삼각형의 무게중심 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "삼각형의 무게중심 (6~10번)",
     "question": "삼각형의 한 꼭짓점과 대변의 중점을 이은 선분을 무엇이라고 할까요?",
     "choices": [
       "수선",
       "중선",
-      "대각선",
-      "이등분선"
+      "대각선"
     ],
     "answer": "중선",
-    "explanation": "꼭짓점과 마주 보는 변의 중점을 이은 선분은 중선입니다."
+    "answerIndex": 1,
+    "hint": "한 꼭짓점과 마주 보는 변의 가운데(중점)를 잇는 선이에요.",
+    "explanation": "꼭짓점과 대변의 중점을 이은 선분을 중선이라고 해요."
   },
   {
     "id": "m-2-2-77",
-    "subject": "수학",
-    "unit": "삼각형의 무게중심 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "삼각형의 무게중심 (6~10번)",
     "question": "삼각형의 세 중선이 만나는 한 점을 무엇이라고 할까요?",
     "choices": [
       "외심",
       "내심",
-      "무게중심",
-      "교점"
+      "무게중심"
     ],
     "answer": "무게중심",
-    "explanation": "세 중선의 교점이 바로 삼각형의 무게중심입니다."
+    "answerIndex": 2,
+    "hint": "삼각형의 균형을 잡는 한 점을 떠올려 보세요.",
+    "explanation": "삼각형의 세 중선이 만나는 한 점을 무게중심이라고 해요."
   },
   {
     "id": "m-2-2-78",
-    "subject": "수학",
-    "unit": "삼각형의 무게중심 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "삼각형의 무게중심 (6~10번)",
     "question": "삼각형의 무게중심은 각 중선을 꼭짓점으로부터 몇 대 몇으로 나눌까요?",
     "choices": [
       "1 : 1",
       "2 : 1",
-      "3 : 1",
-      "3 : 2"
+      "3 : 1"
     ],
     "answer": "2 : 1",
-    "explanation": "꼭짓점에서 무게중심까지 : 무게중심에서 변까지 = 2 : 1입니다."
+    "answerIndex": 1,
+    "hint": "꼭짓점 쪽이 변 쪽보다 2배 더 길어요.",
+    "explanation": "무게중심은 각 중선을 꼭짓점으로부터 2 : 1로 나눠요."
   },
   {
     "id": "m-2-2-79",
-    "subject": "수학",
-    "unit": "삼각형의 무게중심 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "삼각형의 무게중심 (6~10번)",
     "question": "중선의 전체 길이가 12cm일 때, 꼭짓점에서 무게중심까지의 길이는 얼마일까요?",
     "choices": [
       "4cm",
       "6cm",
-      "8cm",
-      "9cm"
+      "8cm"
     ],
     "answer": "8cm",
-    "explanation": "12cm를 2 : 1로 나누면 꼭짓점 쪽은 12 × (2/3) = 8cm입니다."
+    "answerIndex": 2,
+    "hint": "전체 12cm를 2 : 1(총 3칸)로 나눈 뒤 2칸만큼 구해 보세요.",
+    "explanation": "12cm를 2 : 1로 나누면 꼭짓점 쪽은 12 × (2/3) = 8cm예요."
   },
   {
     "id": "m-2-2-80",
-    "subject": "수학",
-    "unit": "삼각형의 무게중심 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "삼각형의 무게중심 (6~10번)",
     "question": "중선의 전체 길이가 12cm일 때, 무게중심에서 대변의 중점까지의 길이는 얼마일까요?",
     "choices": [
       "3cm",
       "4cm",
-      "6cm",
-      "8cm"
+      "6cm"
     ],
     "answer": "4cm",
-    "explanation": "12cm를 2 : 1로 나누면 변 쪽은 12 × (1/3) = 4cm입니다."
+    "answerIndex": 1,
+    "hint": "전체 12cm를 2 : 1(총 3칸)로 나눈 뒤 1칸만큼 구해 보세요.",
+    "explanation": "12cm를 2 : 1로 나누면 변 쪽은 12 × (1/3) = 4cm예요."
   },
   {
     "id": "m-2-2-81",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (6~10번)",
     "question": "직각삼각형에서 직각과 마주 보는 가장 긴 변을 무엇이라고 할까요?",
     "choices": [
       "밑변",
       "높이",
-      "빗변",
-      "중선"
+      "빗변"
     ],
     "answer": "빗변",
-    "explanation": "직각의 대변이자 가장 긴 변을 빗변이라고 합니다."
+    "answerIndex": 2,
+    "hint": "직각과 마주 보는 가장 긴 변의 이름이에요.",
+    "explanation": "직각삼각형에서 직각과 마주 보는 가장 긴 변을 빗변이라고 해요."
   },
   {
     "id": "m-2-2-82",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (6~10번)",
     "question": "직각을 낀 두 변이 3, 4일 때, 빗변의 길이는 얼마일까요?",
     "choices": [
       "5",
       "6",
-      "7",
-      "8"
+      "7"
     ],
     "answer": "5",
-    "explanation": "3² + 4² = 9 + 16 = 25 = 5²이므로 빗변은 5입니다."
+    "answerIndex": 0,
+    "hint": "3² + 4²을 계산한 뒤 제곱해서 그 수가 되는 값을 찾아보세요.",
+    "explanation": "3² + 4² = 9 + 16 = 25 = 5²이므로 빗변의 길이는 5예요."
   },
   {
     "id": "m-2-2-83",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (6~10번)",
     "question": "직각을 낀 두 변이 6, 8일 때, 빗변의 길이는 얼마일까요?",
     "choices": [
       "9",
       "10",
-      "11",
-      "12"
+      "11"
     ],
     "answer": "10",
-    "explanation": "6² + 8² = 36 + 64 = 100 = 10²이므로 빗변은 10입니다."
+    "answerIndex": 1,
+    "hint": "3, 4, 5를 각각 2배 한 직각삼각형이라고 생각해도 좋아요.",
+    "explanation": "6² + 8² = 36 + 64 = 100 = 10²이므로 빗변의 길이는 10이에요."
   },
   {
     "id": "m-2-2-84",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (6~10번)",
     "question": "직각을 낀 두 변이 5, 12일 때, 빗변의 길이는 얼마일까요?",
     "choices": [
       "13",
       "14",
-      "15",
-      "17"
+      "15"
     ],
     "answer": "13",
-    "explanation": "5² + 12² = 25 + 144 = 169 = 13²이므로 빗변은 13입니다."
+    "answerIndex": 0,
+    "hint": "5² + 12²을 차례대로 더해 보세요.",
+    "explanation": "5² + 12² = 25 + 144 = 169 = 13²이므로 빗변의 길이는 13이에요."
   },
   {
     "id": "m-2-2-85",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (6~10번)",
     "question": "다음 세 변의 길이 중 직각삼각형을 만들 수 있는 것은 무엇일까요?",
     "choices": [
       "2, 3, 4",
       "3, 4, 5",
-      "4, 5, 6",
-      "5, 6, 7"
+      "4, 5, 6"
     ],
     "answer": "3, 4, 5",
-    "explanation": "3² + 4² = 5²이 성립하므로 직각삼각형입니다."
+    "answerIndex": 1,
+    "hint": "가장 긴 변의 제곱이 나머지 두 변의 제곱의 합과 같은 것을 찾아보세요.",
+    "explanation": "3² + 4² = 5²이 성립하므로 3, 4, 5로 직각삼각형을 만들 수 있어요."
   },
   {
     "id": "m-2-2-86",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (11~15번)",
     "question": "빗변의 길이가 10이고 다른 한 변이 6인 직각삼각형에서 나머지 한 변의 길이는?",
     "choices": [
       "4",
       "7",
-      "8",
-      "9"
+      "8"
     ],
     "answer": "8",
-    "explanation": "10² - 6² = 100 - 36 = 64 = 8²이므로 나머지 변은 8입니다."
+    "answerIndex": 2,
+    "hint": "빗변의 제곱에서 다른 한 변의 제곱을 빼 보세요.",
+    "explanation": "10² - 6² = 100 - 36 = 64 = 8²이므로 나머지 한 변은 8이에요."
   },
   {
     "id": "m-2-2-87",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (11~15번)",
     "question": "빗변의 길이가 5이고 다른 한 변이 3인 직각삼각형에서 나머지 한 변의 길이는?",
     "choices": [
       "2",
       "4",
-      "6",
-      "7"
+      "6"
     ],
     "answer": "4",
-    "explanation": "5² - 3² = 25 - 9 = 16 = 4²이므로 나머지 변은 4입니다."
+    "answerIndex": 1,
+    "hint": "5² - 3²을 계산해 보면 바로 알 수 있어요.",
+    "explanation": "5² - 3² = 25 - 9 = 16 = 4²이므로 나머지 한 변은 4예요."
   },
   {
     "id": "m-2-2-88",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (11~15번)",
     "question": "피타고라스 정리의 식으로 올바른 것은? (빗변 c, 나머지 두 변 a, b)",
     "choices": [
       "a + b = c",
       "a² + b² = c²",
-      "a² - b² = c²",
-      "2a + 2b = 2c"
+      "a² - b² = c²"
     ],
     "answer": "a² + b² = c²",
-    "explanation": "직각을 낀 두 변의 제곱의 합은 빗변의 제곱과 같습니다."
+    "answerIndex": 1,
+    "hint": "직각을 낀 두 변의 제곱을 더하면 빗변의 제곱과 같아요.",
+    "explanation": "피타고라스 정리는 직각을 낀 두 변 a, b와 빗변 c에 대해 a² + b² = c²이에요."
   },
   {
     "id": "m-2-2-89",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (11~15번)",
     "question": "직각을 낀 두 변이 8, 15일 때, 빗변의 길이는 얼마일까요?",
     "choices": [
       "16",
       "17",
-      "18",
-      "20"
+      "18"
     ],
     "answer": "17",
-    "explanation": "8² + 15² = 64 + 225 = 289 = 17²이므로 빗변은 17입니다."
+    "answerIndex": 1,
+    "hint": "8² = 64, 15² = 225를 더해 보세요.",
+    "explanation": "8² + 15² = 64 + 225 = 289 = 17²이므로 빗변의 길이는 17이에요."
   },
   {
     "id": "m-2-2-90",
-    "subject": "수학",
-    "unit": "피타고라스 정리 (11~15번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 3,
+    "unitName": "도형의 닮음",
+    "bundleLabel": "피타고라스 정리 (11~15번)",
     "question": "삼각형에서 가장 긴 변의 제곱이 나머지 두 변의 제곱의 합보다 작으면 어떤 삼각형일까요?",
     "choices": [
       "예각삼각형",
       "직각삼각형",
-      "둔각삼각형",
-      "알 수 없다"
+      "둔각삼각형"
     ],
     "answer": "예각삼각형",
-    "explanation": "c² < a² + b²이면 예각삼각형입니다."
+    "answerIndex": 0,
+    "hint": "직각일 때보다 가장 긴 변이 더 짧아지면 각이 90°보다 작아져요.",
+    "explanation": "가장 긴 변 c에 대해 c² < a² + b²이면 예각삼각형이에요."
   },
   {
     "id": "m-2-2-91",
-    "subject": "수학",
-    "unit": "경우의 수 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "경우의 수 (6~10번)",
     "question": "동전 1개를 던질 때 나올 수 있는 모든 경우의 수는 몇 가지일까요?",
     "choices": [
       "1가지",
       "2가지",
-      "3가지",
-      "4가지"
+      "3가지"
     ],
     "answer": "2가지",
-    "explanation": "앞면과 뒷면으로 총 2가지입니다."
+    "answerIndex": 1,
+    "hint": "동전에는 앞면과 뒷면 두 가지가 있어요.",
+    "explanation": "동전 1개를 던지면 앞면 또는 뒷면이 나오므로 모두 2가지예요."
   },
   {
     "id": "m-2-2-92",
-    "subject": "수학",
-    "unit": "경우의 수 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "경우의 수 (6~10번)",
     "question": "주사위 1개를 던질 때 짝수의 눈이 나오는 경우의 수는 몇 가지일까요?",
     "choices": [
       "2가지",
       "3가지",
-      "4가지",
-      "6가지"
+      "4가지"
     ],
     "answer": "3가지",
-    "explanation": "2, 4, 6으로 총 3가지입니다."
+    "answerIndex": 1,
+    "hint": "1부터 6까지의 눈 중에서 2로 나누어떨어지는 수를 세어 보세요.",
+    "explanation": "짝수는 2, 4, 6으로 모두 3가지예요."
   },
   {
     "id": "m-2-2-93",
-    "subject": "수학",
-    "unit": "경우의 수 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "경우의 수 (6~10번)",
     "question": "서로 다른 동전 2개를 동시에 던질 때 나오는 모든 경우의 수는?",
     "choices": [
       "2가지",
       "3가지",
-      "4가지",
-      "6가지"
+      "4가지"
     ],
     "answer": "4가지",
-    "explanation": "2 × 2 = 4가지입니다."
+    "answerIndex": 2,
+    "hint": "첫 번째 동전 2가지와 두 번째 동전 2가지를 곱해 보세요.",
+    "explanation": "동전 2개를 동시에 던지면 2 × 2 = 4가지 경우가 나와요."
   },
   {
     "id": "m-2-2-94",
-    "subject": "수학",
-    "unit": "경우의 수 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "경우의 수 (6~10번)",
     "question": "상의 2벌과 하의 3벌 중 하나씩 골라 입는 방법의 수는 몇 가지일까요?",
     "choices": [
       "5가지",
       "6가지",
-      "8가지",
-      "9가지"
+      "8가지"
     ],
     "answer": "6가지",
-    "explanation": "동시에 선택하므로 2 × 3 = 6가지입니다."
+    "answerIndex": 1,
+    "hint": "상의 2가지마다 하의 3가지씩 짝지을 수 있어요.",
+    "explanation": "함께 골라 입으므로 곱의 법칙을 써서 2 × 3 = 6가지예요."
   },
   {
     "id": "m-2-2-95",
-    "subject": "수학",
-    "unit": "경우의 수 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "경우의 수 (6~10번)",
     "question": "주사위 1개를 던질 때 5 이상의 눈이 나오는 경우의 수는 몇 가지일까요?",
     "choices": [
       "1가지",
       "2가지",
-      "3가지",
-      "4가지"
+      "3가지"
     ],
     "answer": "2가지",
-    "explanation": "5와 6으로 총 2가지입니다."
+    "answerIndex": 1,
+    "hint": "주사위 눈 1~6 중에서 5와 같거나 큰 수를 세어 보세요.",
+    "explanation": "5 이상의 눈은 5와 6으로 모두 2가지예요."
   },
   {
     "id": "m-2-2-96",
-    "subject": "수학",
-    "unit": "확률 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "확률 (6~10번)",
     "question": "동전 1개를 던질 때 앞면이 나올 확률은 얼마일까요?",
     "choices": [
       "1/4",
       "1/3",
-      "1/2",
-      "1"
+      "1/2"
     ],
     "answer": "1/2",
-    "explanation": "전체 2가지 중 앞면은 1가지이므로 1/2입니다."
+    "answerIndex": 2,
+    "hint": "전체 경우 2가지 중에서 앞면은 1가지예요.",
+    "explanation": "전체 2가지 중 앞면이 1가지이므로 확률은 1/2이에요."
   },
   {
     "id": "m-2-2-97",
-    "subject": "수학",
-    "unit": "확률 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "확률 (6~10번)",
     "question": "반드시 일어나는 사건의 확률은 얼마일까요?",
     "choices": [
       "0",
       "1/2",
-      "1",
-      "100"
+      "1"
     ],
     "answer": "1",
-    "explanation": "항상 일어나는 사건의 확률은 1입니다."
+    "answerIndex": 2,
+    "hint": "항상 일어나는 일의 확률을 분수나 숫자로 나타내 보세요.",
+    "explanation": "반드시 일어나는 사건의 확률은 1이에요."
   },
   {
     "id": "m-2-2-98",
-    "subject": "수학",
-    "unit": "확률 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "확률 (6~10번)",
     "question": "주사위 1개를 던질 때 짝수의 눈이 나올 확률은 얼마일까요?",
     "choices": [
       "1/6",
       "1/3",
-      "1/2",
-      "2/3"
+      "1/2"
     ],
     "answer": "1/2",
-    "explanation": "3/6을 약분하면 1/2입니다."
+    "answerIndex": 2,
+    "hint": "전체 눈 6가지 중 짝수 3가지의 비율을 약분해 보세요.",
+    "explanation": "짝수 눈이 나올 확률은 3/6을 약분해서 1/2이에요."
   },
   {
     "id": "m-2-2-99",
-    "subject": "수학",
-    "unit": "확률 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "확률 (6~10번)",
     "question": "내일 비가 올 확률이 1/3일 때, 비가 오지 않을 확률은 얼마일까요?",
     "choices": [
       "1/3",
       "1/2",
-      "2/3",
-      "1"
+      "2/3"
     ],
     "answer": "2/3",
-    "explanation": "1 - 1/3 = 2/3입니다."
+    "answerIndex": 2,
+    "hint": "전체 1에서 비가 올 확률 1/3을 빼 보세요.",
+    "explanation": "비가 오지 않을 확률은 1 - 1/3 = 2/3예요."
   },
   {
     "id": "m-2-2-100",
-    "subject": "수학",
-    "unit": "확률 (6~10번)",
+    "subject": "math",
+    "grade": "2-2",
+    "unitOrder": 4,
+    "unitName": "확률",
+    "bundleLabel": "확률 (6~10번)",
     "question": "주사위 1개를 던질 때 7의 눈이 나올 확률은 얼마일까요?",
     "choices": [
       "0",
       "1/6",
-      "1/7",
-      "1"
+      "1/7"
     ],
     "answer": "0",
-    "explanation": "주사위에는 7이 없으므로 절대로 일어나지 않는 사건의 확률은 0입니다."
+    "answerIndex": 0,
+    "hint": "주사위 눈에는 1부터 6까지만 있어요.",
+    "explanation": "주사위에는 7이 없으므로 절대로 일어나지 않는 사건의 확률은 0이에요."
   },
   {
     "id": "e-w-26",
-    "subject": "영어",
-    "unit": "기초 단어 (26~30번)",
-    "word": "important",
-    "pronunciation": "임포턴트",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (26~30번)",
     "question": "important의 뜻은 무엇일까요?",
+    "pronunciation": "임포턴트",
     "choices": [
       "중요한",
       "비싼",
-      "조용한",
-      "무거운"
+      "조용한"
     ],
-    "answer": "중요한"
+    "answer": "중요한",
+    "answerIndex": 0,
+    "hint": "꼭 챙겨야 할 핵심적인 일을 말할 때 써요.",
+    "explanation": "important는 '중요한'이라는 뜻의 형용사예요."
   },
   {
     "id": "e-w-27",
-    "subject": "영어",
-    "unit": "기초 단어 (26~30번)",
-    "word": "remember",
-    "pronunciation": "리멤버",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (26~30번)",
     "question": "remember의 뜻은 무엇일까요?",
+    "pronunciation": "리멤버",
     "choices": [
       "잊다",
       "기억하다",
-      "고치다",
-      "던지다"
+      "고치다"
     ],
-    "answer": "기억하다"
+    "answer": "기억하다",
+    "answerIndex": 1,
+    "hint": "머릿속에 담아 두고 떠올릴 때 쓰는 동사예요.",
+    "explanation": "remember는 '기억하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-28",
-    "subject": "영어",
-    "unit": "기초 단어 (26~30번)",
-    "word": "borrow",
-    "pronunciation": "바로우",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (26~30번)",
     "question": "borrow의 뜻은 무엇일까요?",
+    "pronunciation": "바로우",
     "choices": [
       "빌리다",
       "가르치다",
-      "청소하다",
-      "기다리다"
+      "청소하다"
     ],
-    "answer": "빌리다"
+    "answer": "빌리다",
+    "answerIndex": 0,
+    "hint": "친구나 도서관에서 잠깐 가져다 쓸 때 써요.",
+    "explanation": "borrow는 '빌리다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-29",
-    "subject": "영어",
-    "unit": "기초 단어 (26~30번)",
-    "word": "decide",
-    "pronunciation": "디사이드",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (26~30번)",
     "question": "decide의 뜻은 무엇일까요?",
+    "pronunciation": "디사이드",
     "choices": [
       "도착하다",
       "결정하다",
-      "방문하다",
-      "노래하다"
+      "방문하다"
     ],
-    "answer": "결정하다"
+    "answer": "결정하다",
+    "answerIndex": 1,
+    "hint": "여러 선택 중에서 하나를 딱 정할 때 써요.",
+    "explanation": "decide는 '결정하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-30",
-    "subject": "영어",
-    "unit": "기초 단어 (26~30번)",
-    "word": "explain",
-    "pronunciation": "익스플레인",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (26~30번)",
     "question": "explain의 뜻은 무엇일까요?",
+    "pronunciation": "익스플레인",
     "choices": [
       "설명하다",
       "숨기다",
-      "열다",
-      "보내다"
+      "열다"
     ],
-    "answer": "설명하다"
+    "answer": "설명하다",
+    "answerIndex": 0,
+    "hint": "알기 쉽게 풀어서 말해 줄 때 써요.",
+    "explanation": "explain은 '설명하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-31",
-    "subject": "영어",
-    "unit": "기초 단어 (31~35번)",
-    "word": "answer",
-    "pronunciation": "앤서",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (31~35번)",
     "question": "answer의 뜻은 무엇일까요?",
+    "pronunciation": "앤서",
     "choices": [
       "질문",
       "대답",
-      "숙제",
-      "약속"
+      "숙제"
     ],
-    "answer": "대답"
+    "answer": "대답",
+    "answerIndex": 1,
+    "hint": "질문(question)에 대해 하는 말이에요.",
+    "explanation": "answer는 '대답'이라는 뜻의 명사(또는 '대답하다' 동사)예요."
   },
   {
     "id": "e-w-32",
-    "subject": "영어",
-    "unit": "기초 단어 (31~35번)",
-    "word": "believe",
-    "pronunciation": "빌리브",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (31~35번)",
     "question": "believe의 뜻은 무엇일까요?",
+    "pronunciation": "빌리브",
     "choices": [
       "만들다",
       "믿다",
-      "씻다",
-      "걷다"
+      "씻다"
     ],
-    "answer": "믿다"
+    "answer": "믿다",
+    "answerIndex": 1,
+    "hint": "사실이라고 마음을 두고 신뢰할 때 써요.",
+    "explanation": "believe는 '믿다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-33",
-    "subject": "영어",
-    "unit": "기초 단어 (31~35번)",
-    "word": "change",
-    "pronunciation": "체인지",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (31~35번)",
     "question": "change의 뜻은 무엇일까요?",
+    "pronunciation": "체인지",
     "choices": [
       "바꾸다",
       "지우다",
-      "닫다",
-      "웃다"
+      "닫다"
     ],
-    "answer": "바꾸다"
+    "answer": "바꾸다",
+    "answerIndex": 0,
+    "hint": "다른 모습이나 상태로 고칠 때 써요.",
+    "explanation": "change는 '바꾸다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-34",
-    "subject": "영어",
-    "unit": "기초 단어 (31~35번)",
-    "word": "choose",
-    "pronunciation": "추즈",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (31~35번)",
     "question": "choose의 뜻은 무엇일까요?",
+    "pronunciation": "추즈",
     "choices": [
       "고르다",
       "찾다",
-      "타다",
-      "긋다"
+      "타다"
     ],
-    "answer": "고르다"
+    "answer": "고르다",
+    "answerIndex": 0,
+    "hint": "여러 가지 중에서 마음에 드는 것을 뽑을 때 써요.",
+    "explanation": "choose는 '고르다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-35",
-    "subject": "영어",
-    "unit": "기초 단어 (31~35번)",
-    "word": "arrive",
-    "pronunciation": "어라이브",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (31~35번)",
     "question": "arrive의 뜻은 무엇일까요?",
+    "pronunciation": "어라이브",
     "choices": [
       "출발하다",
       "도착하다",
-      "시작하다",
-      "쉬다"
+      "시작하다"
     ],
-    "answer": "도착하다"
+    "answer": "도착하다",
+    "answerIndex": 1,
+    "hint": "목적지에 마침내 다다를 때 써요.",
+    "explanation": "arrive는 '도착하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-36",
-    "subject": "영어",
-    "unit": "기초 단어 (36~40번)",
-    "word": "prepare",
-    "pronunciation": "프리페어",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (36~40번)",
     "question": "prepare의 뜻은 무엇일까요?",
+    "pronunciation": "프리페어",
     "choices": [
       "준비하다",
       "포기하다",
-      "움직이다",
-      "그리다"
+      "움직이다"
     ],
-    "answer": "준비하다"
+    "answer": "준비하다",
+    "answerIndex": 0,
+    "hint": "미리 필요한 것을 갖추어 놓을 때 써요.",
+    "explanation": "prepare는 '준비하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-37",
-    "subject": "영어",
-    "unit": "기초 단어 (36~40번)",
-    "word": "invite",
-    "pronunciation": "인바이트",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (36~40번)",
     "question": "invite의 뜻은 무엇일까요?",
+    "pronunciation": "인바이트",
     "choices": [
       "거절하다",
       "초대하다",
-      "사다",
-      "팔다"
+      "사다"
     ],
-    "answer": "초대하다"
+    "answer": "초대하다",
+    "answerIndex": 1,
+    "hint": "생일 파티나 집에 오라고 부를 때 써요.",
+    "explanation": "invite는 '초대하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-38",
-    "subject": "영어",
-    "unit": "기초 단어 (36~40번)",
-    "word": "share",
-    "pronunciation": "셰어",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (36~40번)",
     "question": "share의 뜻은 무엇일까요?",
+    "pronunciation": "셰어",
     "choices": [
       "나누다",
       "자르다",
-      "잡다",
-      "읽다"
+      "잡다"
     ],
-    "answer": "나누다"
+    "answer": "나누다",
+    "answerIndex": 0,
+    "hint": "좋은 것이나 물건을 함께 쓸 때 써요.",
+    "explanation": "share는 '나누다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-39",
-    "subject": "영어",
-    "unit": "기초 단어 (36~40번)",
-    "word": "follow",
-    "pronunciation": "팔로우",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (36~40번)",
     "question": "follow의 뜻은 무엇일까요?",
+    "pronunciation": "팔로우",
     "choices": [
       "따르다",
       "멈추다",
-      "밀다",
-      "당기다"
+      "밀다"
     ],
-    "answer": "따르다"
+    "answer": "따르다",
+    "answerIndex": 0,
+    "hint": "앞사람이나 규칙의 뒤를 이어 갈 때 써요.",
+    "explanation": "follow는 '따르다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-40",
-    "subject": "영어",
-    "unit": "기초 단어 (36~40번)",
-    "word": "finish",
-    "pronunciation": "피니시",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (36~40번)",
     "question": "finish의 뜻은 무엇일까요?",
+    "pronunciation": "피니시",
     "choices": [
       "시작하다",
       "끝내다",
-      "열다",
-      "빌려주다"
+      "열다"
     ],
-    "answer": "끝내다"
+    "answer": "끝내다",
+    "answerIndex": 1,
+    "hint": "하던 일이나 숙제를 모두 마칠 때 써요.",
+    "explanation": "finish는 '끝내다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-41",
-    "subject": "영어",
-    "unit": "기초 단어 (41~45번)",
-    "word": "enjoy",
-    "pronunciation": "인조이",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (41~45번)",
     "question": "enjoy의 뜻은 무엇일까요?",
+    "pronunciation": "인조이",
     "choices": [
       "즐기다",
       "걱정하다",
-      "잊다",
-      "피하다"
+      "잊다"
     ],
-    "answer": "즐기다"
+    "answer": "즐기다",
+    "answerIndex": 0,
+    "hint": "기분 좋게 재미를 느낄 때 써요.",
+    "explanation": "enjoy는 '즐기다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-42",
-    "subject": "영어",
-    "unit": "기초 단어 (41~45번)",
-    "word": "happen",
-    "pronunciation": "해픈",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (41~45번)",
     "question": "happen의 뜻은 무엇일까요?",
+    "pronunciation": "해픈",
     "choices": [
       "일어나다",
       "잠자다",
-      "배고프다",
-      "바쁘다"
+      "배고프다"
     ],
-    "answer": "일어나다"
+    "answer": "일어나다",
+    "answerIndex": 0,
+    "hint": "어떤 일이 실제로 벌어질 때 써요.",
+    "explanation": "happen은 '(일이) 일어나다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-43",
-    "subject": "영어",
-    "unit": "기초 단어 (41~45번)",
-    "word": "agree",
-    "pronunciation": "어그리",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (41~45번)",
     "question": "agree의 뜻은 무엇일까요?",
+    "pronunciation": "어그리",
     "choices": [
       "동의하다",
       "화내다",
-      "달리다",
-      "건너다"
+      "달리다"
     ],
-    "answer": "동의하다"
+    "answer": "동의하다",
+    "answerIndex": 0,
+    "hint": "상대방의 생각에 찬성할 때 써요.",
+    "explanation": "agree는 '동의하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-44",
-    "subject": "영어",
-    "unit": "기초 단어 (41~45번)",
-    "word": "understand",
-    "pronunciation": "언더스탠드",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (41~45번)",
     "question": "understand의 뜻은 무엇일까요?",
+    "pronunciation": "언더스탠드",
     "choices": [
       "이해하다",
       "모르다",
-      "연습하다",
-      "계획하다"
+      "연습하다"
     ],
-    "answer": "이해하다"
+    "answer": "이해하다",
+    "answerIndex": 0,
+    "hint": "뜻이나 내용을 알겠다고 고개를 끄덕일 때 써요.",
+    "explanation": "understand는 '이해하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-45",
-    "subject": "영어",
-    "unit": "기초 단어 (41~45번)",
-    "word": "repeat",
-    "pronunciation": "리피트",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (41~45번)",
     "question": "repeat의 뜻은 무엇일까요?",
+    "pronunciation": "리피트",
     "choices": [
       "반복하다",
       "지키다",
-      "고치다",
-      "모으다"
+      "고치다"
     ],
-    "answer": "반복하다"
+    "answer": "반복하다",
+    "answerIndex": 0,
+    "hint": "같은 말이나 행동을 다시 한 번 할 때 써요.",
+    "explanation": "repeat는 '반복하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-46",
-    "subject": "영어",
-    "unit": "기초 단어 (46~50번)",
-    "word": "forget",
-    "pronunciation": "포겟",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (46~50번)",
     "question": "forget의 뜻은 무엇일까요?",
+    "pronunciation": "포겟",
     "choices": [
       "기억하다",
       "잊다",
-      "돕다",
-      "묻다"
+      "돕다"
     ],
-    "answer": "잊다"
+    "answer": "잊다",
+    "answerIndex": 1,
+    "hint": "기억하지 못하고 머릿속에서 놓칠 때 써요.",
+    "explanation": "forget은 '잊다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-47",
-    "subject": "영어",
-    "unit": "기초 단어 (46~50번)",
-    "word": "listen",
-    "pronunciation": "리슨",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (46~50번)",
     "question": "listen의 뜻은 무엇일까요?",
+    "pronunciation": "리슨",
     "choices": [
       "듣다",
       "말하다",
-      "쓰다",
-      "보다"
+      "쓰다"
     ],
-    "answer": "듣다"
+    "answer": "듣다",
+    "answerIndex": 0,
+    "hint": "소리나 이야기에 귀를 기울일 때 써요.",
+    "explanation": "listen은 '듣다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-48",
-    "subject": "영어",
-    "unit": "기초 단어 (46~50번)",
-    "word": "return",
-    "pronunciation": "리턴",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (46~50번)",
     "question": "return의 뜻은 무엇일까요?",
+    "pronunciation": "리턴",
     "choices": [
       "돌아오다",
       "나가다",
-      "사라지다",
-      "떠나다"
+      "사라지다"
     ],
-    "answer": "돌아오다"
+    "answer": "돌아오다",
+    "answerIndex": 0,
+    "hint": "원래 있던 곳으로 다시 올 때 써요.",
+    "explanation": "return은 '돌아오다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-49",
-    "subject": "영어",
-    "unit": "기초 단어 (46~50번)",
-    "word": "protect",
-    "pronunciation": "프로텍트",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (46~50번)",
     "question": "protect의 뜻은 무엇일까요?",
+    "pronunciation": "프로텍트",
     "choices": [
       "보호하다",
       "부수다",
-      "버리다",
-      "잃다"
+      "버리다"
     ],
-    "answer": "보호하다"
+    "answer": "보호하다",
+    "answerIndex": 0,
+    "hint": "위험하지 않게 잘 지켜 줄 때 써요.",
+    "explanation": "protect는 '보호하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-w-50",
-    "subject": "영어",
-    "unit": "기초 단어 (46~50번)",
-    "word": "celebrate",
-    "pronunciation": "셀러브레이트",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 1,
+    "unitName": "기초 단어",
+    "bundleLabel": "기초 단어 (46~50번)",
     "question": "celebrate의 뜻은 무엇일까요?",
+    "pronunciation": "셀러브레이트",
     "choices": [
       "축하하다",
       "사과하다",
-      "연기하다",
-      "검사하다"
+      "연기하다"
     ],
-    "answer": "축하하다"
+    "answer": "축하하다",
+    "answerIndex": 0,
+    "hint": "생일이나 기쁜 날을 함께 기뻐할 때 써요.",
+    "explanation": "celebrate는 '축하하다'라는 뜻의 동사예요."
   },
   {
     "id": "e-i-26",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (26~30번)",
-    "word": "get up",
-    "pronunciation": "겟 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (26~30번)",
     "question": "get up의 뜻은 무엇일까요?",
+    "pronunciation": "겟 업",
     "choices": [
       "일어나다",
       "앉다",
-      "눕다",
-      "나가다"
+      "눕다"
     ],
-    "answer": "일어나다"
+    "answer": "일어나다",
+    "answerIndex": 0,
+    "hint": "아침에 침대에서 몸을 일으키는 모습이에요.",
+    "explanation": "get up은 '(잠자리에서) 일어나다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-27",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (26~30번)",
-    "word": "sit down",
-    "pronunciation": "싯 다운",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (26~30번)",
     "question": "sit down의 뜻은 무엇일까요?",
+    "pronunciation": "싯 다운",
     "choices": [
       "앉다",
       "일어서다",
-      "뛰다",
-      "걷다"
+      "뛰다"
     ],
-    "answer": "앉다"
+    "answer": "앉다",
+    "answerIndex": 0,
+    "hint": "의자나 바닥에 몸을 내려놓는 동작이에요.",
+    "explanation": "sit down은 '앉다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-28",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (26~30번)",
-    "word": "turn on",
-    "pronunciation": "턴 온",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (26~30번)",
     "question": "turn on의 뜻은 무엇일까요?",
+    "pronunciation": "턴 온",
     "choices": [
       "켜다",
       "끄다",
-      "열다",
-      "닫다"
+      "열다"
     ],
-    "answer": "켜다"
+    "answer": "켜다",
+    "answerIndex": 0,
+    "hint": "불이나 TV의 스위치를 올릴 때 써요.",
+    "explanation": "turn on은 '(전원·불을) 켜다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-29",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (26~30번)",
-    "word": "turn off",
-    "pronunciation": "턴 오프",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (26~30번)",
     "question": "turn off의 뜻은 무엇일까요?",
+    "pronunciation": "턴 오프",
     "choices": [
       "끄다",
       "켜다",
-      "올리다",
-      "내리다"
+      "올리다"
     ],
-    "answer": "끄다"
+    "answer": "끄다",
+    "answerIndex": 0,
+    "hint": "다 쓴 전등이나 TV의 스위치를 내릴 때 써요.",
+    "explanation": "turn off는 '(전원·불을) 끄다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-30",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (26~30번)",
-    "word": "stand up",
-    "pronunciation": "스탠드 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (26~30번)",
     "question": "stand up의 뜻은 무엇일까요?",
+    "pronunciation": "스탠드 업",
     "choices": [
       "일어서다",
       "앉다",
-      "멈추다",
-      "돌다"
+      "멈추다"
     ],
-    "answer": "일어서다"
+    "answer": "일어서다",
+    "answerIndex": 0,
+    "hint": "앉아 있다가 두 발로 똑바로 설 때 써요.",
+    "explanation": "stand up은 '일어서다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-31",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (31~35번)",
-    "word": "wake up",
-    "pronunciation": "웨이크 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (31~35번)",
     "question": "wake up의 뜻은 무엇일까요?",
+    "pronunciation": "웨이크 업",
     "choices": [
       "잠에서 깨다",
       "잠들다",
-      "씻다",
-      "먹다"
+      "씻다"
     ],
-    "answer": "잠에서 깨다"
+    "answer": "잠에서 깨다",
+    "answerIndex": 0,
+    "hint": "아침에 눈을 뜨고 잠에서 깨어나는 모습이에요.",
+    "explanation": "wake up은 '잠에서 깨다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-32",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (31~35번)",
-    "word": "look at",
-    "pronunciation": "룩 앳",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (31~35번)",
     "question": "look at의 뜻은 무엇일까요?",
+    "pronunciation": "룩 앳",
     "choices": [
       "~을 보다",
       "~을 찾다",
-      "~을 듣다",
-      "~을 만지다"
+      "~을 듣다"
     ],
-    "answer": "~을 보다"
+    "answer": "~을 보다",
+    "answerIndex": 0,
+    "hint": "눈길을 한곳으로 향하게 할 때 써요.",
+    "explanation": "look at은 '~을 보다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-33",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (31~35번)",
-    "word": "look for",
-    "pronunciation": "룩 포",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (31~35번)",
     "question": "look for의 뜻은 무엇일까요?",
+    "pronunciation": "룩 포",
     "choices": [
       "~을 찾다",
       "~을 보다",
-      "~을 돕다",
-      "~을 기다리다"
+      "~을 돕다"
     ],
-    "answer": "~을 찾다"
+    "answer": "~을 찾다",
+    "answerIndex": 0,
+    "hint": "잃어버린 물건을 여기저기 살필 때 써요.",
+    "explanation": "look for는 '~을 찾다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-34",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (31~35번)",
-    "word": "go out",
-    "pronunciation": "고 아웃",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (31~35번)",
     "question": "go out의 뜻은 무엇일까요?",
+    "pronunciation": "고 아웃",
     "choices": [
       "외출하다",
       "들어오다",
-      "쉬다",
-      "돌아오다"
+      "쉬다"
     ],
-    "answer": "외출하다"
+    "answer": "외출하다",
+    "answerIndex": 0,
+    "hint": "집 밖으로 놀러 가거나 나설 때 써요.",
+    "explanation": "go out은 '외출하다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-35",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (31~35번)",
-    "word": "come in",
-    "pronunciation": "컴 인",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (31~35번)",
     "question": "come in의 뜻은 무엇일까요?",
+    "pronunciation": "컴 인",
     "choices": [
       "들어오다",
       "나가다",
-      "앉다",
-      "서두르다"
+      "앉다"
     ],
-    "answer": "들어오다"
+    "answer": "들어오다",
+    "answerIndex": 0,
+    "hint": "문 밖에서 안쪽으로 걸어 들어올 때 써요.",
+    "explanation": "come in은 '들어오다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-36",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (36~40번)",
-    "word": "come back",
-    "pronunciation": "컴 백",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (36~40번)",
     "question": "come back의 뜻은 무엇일까요?",
+    "pronunciation": "컴 백",
     "choices": [
       "돌아오다",
       "떠나다",
-      "내려오다",
-      "올라가다"
+      "내려오다"
     ],
-    "answer": "돌아오다"
+    "answer": "돌아오다",
+    "answerIndex": 0,
+    "hint": "갔던 곳에서 다시 원래 자리로 올 때 써요.",
+    "explanation": "come back은 '돌아오다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-37",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (36~40번)",
-    "word": "put on",
-    "pronunciation": "풋 온",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (36~40번)",
     "question": "put on의 뜻은 무엇일까요?",
+    "pronunciation": "풋 온",
     "choices": [
       "입다, 쓰다",
       "벗다",
-      "던지다",
-      "놓다"
+      "던지다"
     ],
-    "answer": "입다, 쓰다"
+    "answer": "입다, 쓰다",
+    "answerIndex": 0,
+    "hint": "옷이나 모자, 신발을 몸에 걸칠 때 써요.",
+    "explanation": "put on은 '(옷·모자를) 입다, 쓰다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-38",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (36~40번)",
-    "word": "take off",
-    "pronunciation": "테이크 오프",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (36~40번)",
     "question": "take off의 뜻은 무엇일까요?",
+    "pronunciation": "테이크 오프",
     "choices": [
       "벗다",
       "입다",
-      "사다",
-      "만들다"
+      "사다"
     ],
-    "answer": "벗다"
+    "answer": "벗다",
+    "answerIndex": 0,
+    "hint": "입었던 옷이나 모자를 벗어 놓을 때 써요.",
+    "explanation": "take off는 '(옷·신발을) 벗다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-39",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (36~40번)",
-    "word": "give up",
-    "pronunciation": "기브 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (36~40번)",
     "question": "give up의 뜻은 무엇일까요?",
+    "pronunciation": "기브 업",
     "choices": [
       "포기하다",
       "계속하다",
-      "시작하다",
-      "성공하다"
+      "시작하다"
     ],
-    "answer": "포기하다"
+    "answer": "포기하다",
+    "answerIndex": 0,
+    "hint": "하던 일을 중간에 그만두고 손을 놓을 때 써요.",
+    "explanation": "give up은 '포기하다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-40",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (36~40번)",
-    "word": "find out",
-    "pronunciation": "파인드 아웃",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (36~40번)",
     "question": "find out의 뜻은 무엇일까요?",
+    "pronunciation": "파인드 아웃",
     "choices": [
       "알아내다",
       "숨기다",
-      "잊다",
-      "잃어버리다"
+      "잊다"
     ],
-    "answer": "알아내다"
+    "answer": "알아내다",
+    "answerIndex": 0,
+    "hint": "몰랐던 사실을 새롭게 밝혀낼 때 써요.",
+    "explanation": "find out은 '알아내다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-41",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (41~45번)",
-    "word": "pick up",
-    "pronunciation": "픽 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (41~45번)",
     "question": "pick up의 뜻은 무엇일까요?",
+    "pronunciation": "픽 업",
     "choices": [
       "줍다",
       "버리다",
-      "놓다",
-      "밀다"
+      "놓다"
     ],
-    "answer": "줍다"
+    "answer": "줍다",
+    "answerIndex": 0,
+    "hint": "바닥에 떨어진 물건을 손으로 집어 올릴 때 써요.",
+    "explanation": "pick up은 '줍다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-42",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (41~45번)",
-    "word": "clean up",
-    "pronunciation": "클린 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (41~45번)",
     "question": "clean up의 뜻은 무엇일까요?",
+    "pronunciation": "클린 업",
     "choices": [
       "정리하다, 청소하다",
       "어지럽히다",
-      "요리하다",
-      "공부하다"
+      "요리하다"
     ],
-    "answer": "정리하다, 청소하다"
+    "answer": "정리하다, 청소하다",
+    "answerIndex": 0,
+    "hint": "지저분한 방이나 책상을 깨끗하게 치울 때 써요.",
+    "explanation": "clean up은 '정리하다, 청소하다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-43",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (41~45번)",
-    "word": "hurry up",
-    "pronunciation": "허리 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (41~45번)",
     "question": "hurry up의 뜻은 무엇일까요?",
+    "pronunciation": "허리 업",
     "choices": [
       "서두르다",
       "천천히 하다",
-      "쉬다",
-      "멈추다"
+      "쉬다"
     ],
-    "answer": "서두르다"
+    "answer": "서두르다",
+    "answerIndex": 0,
+    "hint": "늦지 않게 빨리 움직일 때 써요.",
+    "explanation": "hurry up은 '서두르다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-44",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (41~45번)",
-    "word": "cheer up",
-    "pronunciation": "치어 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (41~45번)",
     "question": "cheer up의 뜻은 무엇일까요?",
+    "pronunciation": "치어 업",
     "choices": [
       "기운 내다",
       "울다",
-      "화내다",
-      "놀라다"
+      "화내다"
     ],
-    "answer": "기운 내다"
+    "answer": "기운 내다",
+    "answerIndex": 0,
+    "hint": "힘든 친구에게 응원할 때 자주 써요.",
+    "explanation": "cheer up은 '기운 내다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-45",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (41~45번)",
-    "word": "grow up",
-    "pronunciation": "그로우 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (41~45번)",
     "question": "grow up의 뜻은 무엇일까요?",
+    "pronunciation": "그로우 업",
     "choices": [
       "자라다, 성장하다",
       "작아지다",
-      "아프다",
-      "눕다"
+      "아프다"
     ],
-    "answer": "자라다, 성장하다"
+    "answer": "자라다, 성장하다",
+    "answerIndex": 0,
+    "hint": "어린아이가 키도 크고 어른이 되어 가는 모습이에요.",
+    "explanation": "grow up은 '자라다, 성장하다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-46",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (46~50번)",
-    "word": "stay up",
-    "pronunciation": "스테이 업",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (46~50번)",
     "question": "stay up의 뜻은 무엇일까요?",
+    "pronunciation": "스테이 업",
     "choices": [
       "늦게까지 깨어 있다",
       "일찍 자다",
-      "외출하다",
-      "일어나다"
+      "외출하다"
     ],
-    "answer": "늦게까지 깨어 있다"
+    "answer": "늦게까지 깨어 있다",
+    "answerIndex": 0,
+    "hint": "밤늦게까지 잠들지 않고 눈을 뜨고 있을 때 써요.",
+    "explanation": "stay up은 '늦게까지 깨어 있다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-47",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (46~50번)",
-    "word": "call back",
-    "pronunciation": "콜 백",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (46~50번)",
     "question": "call back의 뜻은 무엇일까요?",
+    "pronunciation": "콜 백",
     "choices": [
       "다시 전화하다",
       "전화를 끊다",
-      "문자를 보내다",
-      "찾아가다"
+      "문자를 보내다"
     ],
-    "answer": "다시 전화하다"
+    "answer": "다시 전화하다",
+    "answerIndex": 0,
+    "hint": "못 받은 전화에 나중에 다시 걸 때 써요.",
+    "explanation": "call back은 '다시 전화하다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-48",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (46~50번)",
-    "word": "go back",
-    "pronunciation": "고 백",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (46~50번)",
     "question": "go back의 뜻은 무엇일까요?",
+    "pronunciation": "고 백",
     "choices": [
       "되돌아가다",
       "앞으로 가다",
-      "멈추다",
-      "점프하다"
+      "멈추다"
     ],
-    "answer": "되돌아가다"
+    "answer": "되돌아가다",
+    "answerIndex": 0,
+    "hint": "왔던 길을 따라 원래 자리로 돌아갈 때 써요.",
+    "explanation": "go back은 '되돌아가다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-49",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (46~50번)",
-    "word": "try on",
-    "pronunciation": "트라이 온",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (46~50번)",
     "question": "try on의 뜻은 무엇일까요?",
+    "pronunciation": "트라이 온",
     "choices": [
       "입어 보다",
       "빨래하다",
-      "다림질하다",
-      "개다"
+      "다림질하다"
     ],
-    "answer": "입어 보다"
+    "answer": "입어 보다",
+    "answerIndex": 0,
+    "hint": "옷가게에서 옷을 몸에 걸쳐 확인할 때 써요.",
+    "explanation": "try on은 '입어 보다'라는 뜻의 숙어예요."
   },
   {
     "id": "e-i-50",
-    "subject": "영어",
-    "unit": "쉬운 숙어 (46~50번)",
-    "word": "hold on",
-    "pronunciation": "홀드 온",
+    "subject": "english",
+    "grade": "basic",
+    "unitOrder": 2,
+    "unitName": "쉬운 숙어",
+    "bundleLabel": "쉬운 숙어 (46~50번)",
     "question": "hold on의 뜻은 무엇일까요?",
+    "pronunciation": "홀드 온",
     "choices": [
       "잠깐 기다리다",
       "서두르다",
-      "도망가다",
-      "놓아주다"
+      "도망가다"
     ],
-    "answer": "잠깐 기다리다"
+    "answer": "잠깐 기다리다",
+    "answerIndex": 0,
+    "hint": "잠시 멈추고 기다려 달라고 할 때 써요.",
+    "explanation": "hold on은 '잠깐 기다리다'라는 뜻의 숙어예요."
   }
 ]
+questions_fixed_200_20261227.json 표시 중입니다.
